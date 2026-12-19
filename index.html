@@ -1,0 +1,757 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B2545">
+<title>期末复习站 · 马原 警察 毛概 道交设</title>
+<style>
+:root{--navy:#0B2545;--navy2:#12345E;--deep:#071A33;--gold:#C9A227;--gold2:#E3C56B;--ivory:#F5F1E8;--ink:#1f2937;--muted:#8a8f98;--line:#e6dfd0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--ivory);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;max-width:100%}
+#app{max-width:760px;margin:0 auto;padding-bottom:90px;min-height:60vh}
+#app.page{animation:pageIn .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* 顶栏 */
+header{position:sticky;top:0;z-index:20;background:linear-gradient(135deg,#071A33,#0B2545 55%,#12345E);color:#fff;padding:12px 14px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;overflow:hidden;border-bottom:2px solid var(--gold)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:linear-gradient(90deg,transparent,var(--gold2),transparent);background-size:200% 100%;animation:shimmer 3s linear infinite}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.brand{display:flex;align-items:center;gap:9px;min-width:0}
+.shield{width:34px;height:38px;background:linear-gradient(160deg,var(--gold2),var(--gold));clip-path:polygon(50% 0,100% 12%,100% 62%,50% 100%,0 62%,0 12%);display:grid;place-items:center;color:var(--navy);font-size:15px;font-weight:900;flex:none}
+header .t1{font-weight:800;font-size:16px;letter-spacing:.5px;white-space:nowrap}
+header .t2{display:block;font-size:10px;color:#d9c58a;margin-top:1px;white-space:nowrap}
+.hbtns{display:flex;gap:6px}
+.hbtn{border:1px solid rgba(227,197,107,.45);background:rgba(255,255,255,.06);color:#f3e7c3;border-radius:10px;padding:5px 9px;font-size:13px;cursor:pointer;transition:transform .15s}
+.hbtn:active{transform:scale(.92)}
+/* 底部导航 */
+nav.tabbar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:30;padding-bottom:env(safe-area-inset-bottom);max-width:760px;margin:0 auto;box-shadow:0 -6px 18px -12px rgba(11,37,69,.4)}
+nav.tabbar button{flex:1;border:0;background:none;padding:8px 0 6px;font-size:11px;color:#7b8088;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;position:relative;transition:transform .15s,color .2s}
+nav.tabbar button:active{transform:scale(.92)}
+nav.tabbar button.on{color:var(--navy);font-weight:800}
+nav.tabbar button.on::before{content:"";position:absolute;top:0;width:22px;height:3px;border-radius:0 0 3px 3px;background:var(--gold)}
+nav.tabbar button i{font-style:normal;font-size:18px;transition:transform .25s}
+nav.tabbar button.on i{transform:translateY(-2px) scale(1.12)}
+.wrap{padding:12px 14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.chips button{border:1px solid #d8d2c4;background:#fff;color:#374151;border-radius:14px;padding:5px 11px;font-size:12px;cursor:pointer;transition:all .18s}
+.chips button:active{transform:scale(.94)}
+.chips button.on{background:var(--navy);color:#fff;border-color:var(--navy);transform:scale(1.04)}
+.card{background:#fff;border-radius:14px;padding:13px 14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 24px -22px rgba(11,37,69,.5);border:1px solid #efeadf}
+.muted{color:var(--muted);font-size:12px}
+.bar{height:6px;background:#e8e3d8;border-radius:3px;overflow:hidden;margin:6px 0 12px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.btn{display:inline-block;border:0;border-radius:10px;padding:10px 15px;font-size:14px;font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .2s,opacity .2s;font-family:inherit}
+.btn:active{transform:scale(.95)}
+.btn.primary{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;box-shadow:0 8px 16px -10px rgba(11,37,69,.7)}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid #d8d2c4}
+.btn.gold{background:linear-gradient(135deg,#B58B1C,var(--gold));color:#fff;box-shadow:0 8px 16px -10px rgba(201,162,39,.7)}
+.btn:disabled{opacity:.4}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.big{font-size:22px;font-weight:900;color:var(--navy)}
+/* 首页 */
+.hero{background:linear-gradient(150deg,#071A33,#0B2545 60%,#163A68);color:#fff;border-radius:18px;padding:15px 16px;margin-bottom:12px;position:relative;overflow:hidden;box-shadow:0 16px 30px -20px rgba(11,37,69,.8)}
+.hero::after{content:"";position:absolute;right:-40px;top:-50px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(227,197,107,.25),transparent 65%)}
+.hero .lbl{font-size:11px;color:#d9c58a;letter-spacing:2px;font-weight:700}
+.hero .cd{display:flex;align-items:flex-end;gap:6px;margin-top:4px}
+.hero .cd b{font-size:44px;line-height:1;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
+.hero .cd span{font-size:13px;color:#c9d3e3;padding-bottom:4px}
+.hero .exrow{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.hero .ex{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:4px 8px;font-size:11px;color:#e5eaf2}
+.hero .ex b{color:var(--gold2);font-weight:800}
+.subgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+.subcard{background:#fff;border-radius:14px;padding:11px 12px;border:1px solid #efeadf;position:relative;overflow:hidden;cursor:pointer;transition:transform .18s,box-shadow .2s;animation:rise .35s backwards}
+.subcard:active{transform:scale(.97)}
+.subcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.subcard .ic{font-size:20px}
+.subcard .nm{font-weight:800;font-size:14px;margin:2px 0 1px}
+.subcard .exd{font-size:10px;color:var(--muted)}
+.subcard .pg{height:5px;background:#efeadd;border-radius:3px;margin-top:7px;overflow:hidden}
+.subcard .pg i{display:block;height:100%;background:var(--c);width:0;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.today h3{margin:0 0 2px;font-size:16px;color:var(--navy)}
+.trow{display:flex;gap:9px;align-items:flex-start;padding:10px 0;border-top:1px dashed #e9e3d5}
+.trow:first-of-type{border-top:0}
+.tick{width:24px;height:24px;border-radius:7px;border:2px solid #c9b27c;display:grid;place-items:center;font-size:13px;color:#fff;flex:none;cursor:pointer;transition:all .25s;margin-top:2px}
+.tick.on{background:var(--gold);border-color:var(--gold);animation:pop .3s}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.trow .tt{flex:1;min-width:0}
+.trow .tt .tm{font-size:11px;color:var(--muted);display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.trow .tt .tp{font-size:13.5px;line-height:1.5;margin-top:1px}
+.schip{display:inline-block;font-size:10px;font-weight:800;color:#fff;border-radius:5px;padding:1px 6px}
+.go{font-size:11px;color:var(--navy);border:1px solid #d8d2c4;border-radius:8px;padding:3px 8px;cursor:pointer;background:#fff;flex:none}
+.quote{background:linear-gradient(135deg,#fffdf6,#f8f2e4);border:1px solid #eadfc6;border-radius:14px;padding:11px 13px;font-size:13px;color:#5b4a2a;margin-bottom:10px}
+.quote b{color:var(--gold);font-size:11px;letter-spacing:1px}
+/* 番茄钟 */
+.pomo{display:flex;align-items:center;gap:14px}
+.pring{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--p,0)*1%),#e8e3d8 0);flex:none}
+.pring .pin{width:68px;height:68px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:900;font-size:15px;color:var(--navy);font-variant-numeric:tabular-nums}
+/* 列表 */
+.list-item{display:flex;align-items:center;gap:10px;padding:11px 12px;background:#fff;border-radius:10px;margin-bottom:8px;cursor:pointer;transition:transform .16s;animation:rise .35s backwards;border:1px solid #f0ebdf}
+.list-item:active{transform:scale(.985)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.list-item .dot{width:22px;height:22px;border-radius:50%;border:2px solid #c9b27c;flex:none;display:grid;place-items:center;font-size:12px;color:var(--navy);transition:all .25s}
+.list-item.done .dot{background:var(--gold);border-color:var(--gold);color:#fff}
+.list-item .tx{flex:1;font-size:14px}
+.list-item .tag{font-size:10px;color:var(--muted)}
+/* 翻卡 */
+.overlay{position:fixed;inset:0;background:var(--ivory);z-index:60;overflow-y:auto;padding:14px 16px 96px;animation:pageIn .25s ease both}
+.overlay .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.overlay .tag{font-size:12px;color:var(--gold);font-weight:700}
+.flipwrap{perspective:1400px;margin:10px 0 4px;height:64vh;max-height:560px;min-height:380px;touch-action:pan-y}
+.flip{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.3,.9,.3,1.05);cursor:pointer}
+.flip.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;border-radius:18px;padding:22px 20px;box-shadow:0 14px 34px -18px rgba(11,37,69,.45);overflow:auto;border:1px solid #ece6d8}
+.face.back{transform:rotateY(180deg)}
+.face .t{font-size:20px;font-weight:900;color:var(--navy);line-height:1.45;margin:8px 0}
+.face .t.small{font-size:15px;margin:4px 0 8px}
+.face .hint{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:12px;color:var(--muted);animation:breathe 1.8s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.45}50%{opacity:1}}
+.face .body{font-size:15px;line-height:1.8;white-space:pre-line;color:#243043}
+.ov-nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;max-width:760px;margin:0 auto}
+.ov-nav .btn{flex:1;text-align:center}
+/* 刷题 */
+.qhead{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+.qbox{font-size:16px;font-weight:700;color:#111827;margin:10px 0 12px;line-height:1.65;white-space:pre-line;animation:qIn .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes qIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+.opt{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1.5px solid #e3ded2;border-radius:10px;padding:11px 12px;margin-bottom:8px;cursor:pointer;font-size:15px;line-height:1.5;animation:optIn .32s cubic-bezier(.2,.8,.2,1) both;transition:border-color .2s,background .2s,transform .15s}
+@keyframes optIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.opt:active{transform:scale(.985)}
+.opt .k{flex:none;width:24px;height:24px;border-radius:50%;background:#f0ece2;display:grid;place-items:center;font-size:12px;font-weight:800;color:#6b7280;transition:all .2s}
+.opt.sel{border-color:var(--navy);background:#f2f5fa}
+.opt.sel .k{background:var(--navy);color:#fff}
+.opt.ok{border-color:#1d9a6c;background:#eefaf4;animation:okPop .45s cubic-bezier(.2,1.4,.4,1)}
+.opt.ok .k{background:#1d9a6c;color:#fff}
+@keyframes okPop{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
+.opt.bad{border-color:#d64545;background:#fdf0f0;animation:shake .42s}
+.opt.bad .k{background:#d64545;color:#fff}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+.exp{background:#faf6ec;border-left:3px solid var(--gold);padding:10px 12px;font-size:14px;border-radius:0 8px 8px 0;margin:8px 0;line-height:1.7;animation:expIn .35s ease both}
+@keyframes expIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.empty{text-align:center;color:var(--muted);padding:40px 10px;font-size:14px}
+/* 结算 */
+.result{max-width:760px;margin:0 auto;text-align:center;padding-top:18px}
+.ring{width:150px;height:150px;border-radius:50%;margin:8px auto 14px;display:grid;place-items:center;background:conic-gradient(var(--gold) calc(var(--p,0)*1%),#e8e3d8 0)}
+.ring .in{width:118px;height:118px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.ring b{font-size:32px;color:var(--navy);line-height:1}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:70;overflow:hidden}
+.confetti i{position:absolute;top:-14px;width:8px;height:12px;border-radius:2px;opacity:.9;animation:fall linear forwards}
+@keyframes fall{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(105vh) rotate(720deg)}}
+/* 统计/徽章 */
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.stat-grid .cell{background:#fff;border-radius:12px;padding:10px 8px;text-align:center;border:1px solid #efeadf;animation:rise .4s backwards}
+.stat-grid .cell b{display:block;font-size:20px;color:var(--navy);font-variant-numeric:tabular-nums}
+.stat-grid .cell span{font-size:11px;color:var(--muted)}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.badge{background:#fff;border:1px solid #efeadf;border-radius:12px;padding:10px 6px;text-align:center;font-size:11px;color:#9aa0a8;position:relative;overflow:hidden}
+.badge .bic{font-size:22px;display:block;filter:grayscale(1);opacity:.35}
+.badge.on{color:var(--navy);border-color:var(--gold2);background:linear-gradient(160deg,#fffdf5,#fbf3dc)}
+.badge.on .bic{filter:none;opacity:1;animation:badgeIn .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes badgeIn{0%{transform:scale(.4) rotate(-12deg)}100%{transform:scale(1) rotate(0)}}
+.badge .bn{font-weight:800;display:block;margin-top:2px;font-size:11px}
+.badge .bd{display:block;font-size:9px;line-height:1.35;margin-top:1px}
+.switch{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px dashed #ece6d8;font-size:14px}
+.switch:last-child{border-bottom:0}
+.tg{width:44px;height:24px;border-radius:12px;background:#d8d2c4;position:relative;cursor:pointer;transition:background .2s;flex:none}
+.tg::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.tg.on{background:var(--gold)}
+.tg.on::after{transform:translateX(20px)}
+@media (max-width:420px){.wrap{padding:10px}.big{font-size:20px}.face{padding:16px 14px}header .t1{font-size:15px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="shield">★</div><div><div class="t1">公大 · 期末复习站</div><div class="t2">马原 · 警察 · 毛概 · 道交设</div></div></div>
+  <div class="hbtns"><button class="hbtn" id="soundBtn" title="音效">🔊</button><button class="hbtn" id="pomoBtn" title="番茄钟">🍅</button></div>
+</header>
+<div id="app"></div>
+<nav class="tabbar">
+  <button data-tab="today" class="on"><i>🏛️</i>今日</button>
+  <button data-tab="memo"><i>📖</i>背诵</button>
+  <button data-tab="quiz"><i>✍️</i>刷题</button>
+  <button data-tab="wrong"><i>⚠️</i>错题</button>
+  <button data-tab="me"><i>🎖️</i>我的</button>
+</nav>
+<script>
+const DB = {"subjects": [{"id": "mayuan", "name": "马原", "short": "马原", "full": "马克思主义基本原理", "exam": "2027-01-04T09:00", "color": "#C0392B", "icon": "📕", "chapters": ["哲学基本问题·唯物论", "辩证法", "认识论", "唯物史观", "资本主义"]}, {"id": "police", "name": "警察行政法学", "short": "警察", "full": "警察行政法学", "exam": "2027-01-06T14:00", "color": "#1F4E8C", "icon": "🛡️", "chapters": ["概述·基本原则", "主体·相对人·警衔", "行政行为（上）", "行政行为（下）", "程序·监督", "救济", "治安处罚（上）", "治安处罚（下）"]}, {"id": "maogai", "name": "毛概", "short": "毛概", "full": "毛泽东思想和中国特色社会主义理论体系概论", "exam": "2027-01-07T14:00", "color": "#B7791F", "icon": "📗", "chapters": ["专题一 导论", "专题二 毛泽东思想", "专题三 新民主主义革命理论", "专题四 社会主义改造理论", "专题五 社会主义建设道路初步探索", "专题六（资料缺失）", "专题七 邓小平理论"]}, {"id": "djs", "name": "道交设", "short": "道交设", "full": "道路与交通管理设施", "exam": "2027-01-08T09:00", "color": "#2E7D6B", "icon": "🛣️", "chapters": ["道路与分级", "平纵横几何", "安全性论述", "城市横断面", "视距", "交通标志", "交通标线", "平面交叉口", "其他设施", "分析题"]}], "cards": [{"s": "mayuan", "c": "哲学基本问题·唯物论", "t": "哲学的基本问题", "b": "哲学的基本问题是思维和存在（意识和物质）的关系问题。\n①何者为第一性：物质第一性、意识第二性的是唯物主义；意识第一性、物质第二性的是唯心主义。这是划分唯物主义和唯心主义的唯一标准。\n②有无同一性：思维能否正确认识存在。承认可知的是可知论，否认的是不可知论。\n唯物主义的三种形态：古代朴素唯物主义、近代形而上学唯物主义、辩证唯物主义和历史唯物主义。"}, {"s": "mayuan", "c": "哲学基本问题·唯物论", "t": "物质、运动与静止", "b": "物质是标志客观实在的哲学范畴，唯一特性是客观实在性。物质的存在方式和根本属性是运动；运动是绝对的、无条件的，静止是相对的、有条件的。\n物质的根本属性与存在方式：运动。时间、空间是物质运动的存在形式。\n世界统一于物质；人类社会是物质世界的一部分，物质资料生产方式是人类社会存在和发展的基础。"}, {"s": "mayuan", "c": "哲学基本问题·唯物论", "t": "意识的本质与能动作用", "b": "意识是物质世界长期发展的产物，是人脑的机能和属性，是客观世界的主观映象。\n意识对物质具有能动反作用：意识活动具有目的性和计划性、创造性；意识能指导实践改造客观世界；意识活动能控制人的行为和生理活动。\n物质决定意识，意识反作用于物质——这一原理要求一切从实际出发、实事求是，同时重视发挥主观能动性。"}, {"s": "mayuan", "c": "辩证法", "t": "联系与发展（两个总特征）", "b": "唯物辩证法的两个总特征是联系和发展。\n联系：普遍性、客观性、多样性、条件性。\n发展：实质是新事物的产生和旧事物的灭亡。发展是前进性与曲折性的统一。\n唯物辩证法三大规律：对立统一规律（实质和核心）、量变质变规律、否定之否定规律。"}, {"s": "mayuan", "c": "辩证法", "t": "量变与质变、否定之否定", "b": "量变质变规律：量变是质变的必要准备，质变是量变的必然结果；质变又为新的量变开辟道路。方法论：重视量的积累，防微杜渐；抓住时机促成飞跃。\n否定之否定规律：事物发展的方向和道路是前进性与曲折性的统一；辩证否定是“扬弃”，既克服又保留。"}, {"s": "mayuan", "c": "辩证法", "t": "对立统一规律（矛盾学说）", "b": "对立统一规律是唯物辩证法的实质和核心。\n①矛盾的同一性和斗争性是矛盾的两种基本属性：同一性指矛盾双方相互依存、相互贯通；斗争性指相互排斥、相互分离。\n②矛盾的普遍性（共性）与特殊性（个性）辩证统一；矛盾普遍性和特殊性关系的原理是矛盾学说的精髓，是“具体问题具体分析”的哲学基础。\n③主要矛盾和次要矛盾、矛盾的主要方面和次要方面——两点论与重点论统一。"}, {"s": "mayuan", "c": "认识论", "t": "实践与认识（实践是认识的基础）", "b": "实践是认识的基础，表现在四个方面：实践是认识的来源、实践是认识发展的动力、实践是检验认识真理性的唯一标准、实践是认识的目的。\n实践的特点：客观性、自觉能动性、社会历史性。\n认识是主体在实践基础上对客体的能动反映；认识运动是“实践—认识—再实践—再认识”的循环往复、不断上升的过程。"}, {"s": "mayuan", "c": "认识论", "t": "感性认识与理性认识、两次飞跃", "b": "感性认识是认识的初级阶段，包括感觉、知觉、表象；理性认识是认识的高级阶段，包括概念、判断、推理。两者辩证统一：理性认识依赖于感性认识，感性认识有待于发展到理性认识。\n两次飞跃：①由感性认识到理性认识的飞跃；②由理性认识到实践的飞跃。第二次飞跃更重要，因为实践是认识的目的和归宿。"}, {"s": "mayuan", "c": "认识论", "t": "真理的属性、真理与价值", "b": "真理是人们对客观事物及其规律的正确反映。真理的属性：客观性（内容客观、检验标准客观）、绝对性（对客观事物的正确反映）、相对性（认识受条件限制）。真理与谬误对立统一，在一定条件下相互转化。\n真理的检验标准：社会实践是检验真理的唯一标准。\n真理与价值：真理原则与价值原则统一；价值具有主体性、社会历史性、多维性。"}, {"s": "mayuan", "c": "唯物史观", "t": "社会存在与社会意识", "b": "两种对立的历史观：唯物史观（社会存在决定社会意识）与唯心史观（社会意识决定社会存在）。\n社会存在包括物质生活资料的生产方式、地理环境、人口因素；其中生产方式是社会发展的决定力量。\n社会意识对社会存在具有反作用，具有相对独立性：与社会存在发展不完全同步、具有历史继承性、各种形式相互影响。"}, {"s": "mayuan", "c": "唯物史观", "t": "社会基本矛盾与人民群众", "b": "社会基本矛盾：生产力和生产关系的矛盾、经济基础和上层建筑的矛盾，是社会发展的根本动力。生产关系一定要适合生产力状况的规律、上层建筑一定要适合经济基础状况的规律，是两条基本规律。\n人民群众是历史的创造者：人民群众是社会物质财富的创造者、社会精神财富的创造者、社会变革的决定力量。群众观点和群众路线。"}, {"s": "mayuan", "c": "资本主义", "t": "商品、劳动二重性与价值规律", "b": "商品二因素：使用价值（自然属性，满足人们某种需要的属性）和价值（社会属性，凝结在商品中的无差别的一般人类劳动）。\n劳动二重性：具体劳动创造使用价值，抽象劳动形成价值。\n价值规律：商品的价值量由生产商品的社会必要劳动时间决定，商品交换以价值量为基础实行等价交换。作用：调节资源配置、刺激技术进步、优胜劣汰；消极作用：盲目性、浪费、两极分化。"}, {"s": "mayuan", "c": "资本主义", "t": "剩余价值与资本积累", "b": "劳动力商品的特殊性：它的使用价值是价值的源泉，能创造出比自身价值更大的价值（剩余价值）。\n剩余价值是雇佣工人创造的、被资本家无偿占有的超过劳动力价值的那部分价值。生产方法：绝对剩余价值、相对剩余价值、超额剩余价值。\n资本划分：不变资本（c，生产资料）和可变资本（v，劳动力）——划分依据是资本在剩余价值生产中的作用不同。剩余价值率 m'=m/v。\n资本积累：剩余价值的资本化；资本有机构成提高；资本主义基本矛盾（生产社会化和生产资料资本主义私人占有之间的矛盾）。"}, {"s": "police", "c": "概述·基本原则", "t": "警察行政法基本原则（含义与作用）", "b": "含义：贯穿警察行政领域法律关系的始终，调整和决定警察行政法主体的行为、指导实践全过程的原理和准则，是执法活动必须遵循的共同准则。\n作用：①有利于警察法制的统一、协调和稳定；②弥补现行法律、法规的不足；③有利于警察行政法的遵守；④有利于学科理论的发展。\n背法：一般原则 4 个（合法、合理、公正公开、效率）+ 特殊原则 3 个（比例、公共、权宜）。"}, {"s": "police", "c": "概述·基本原则", "t": "合法性原则（概念 + 三条要求）", "b": "概念：行政权力的设立、行使必须依据法律，符合法律要求，不能与宪法和法律相抵触。要求实体合法、程序合法。\n三条要求：①职权必须基于法律的授予才能存在；②职权的行使应依据法律、遵守法律；③职权的授予、委托及其运用都必须有法律依据，符合法律要旨。"}, {"s": "police", "c": "概述·基本原则", "t": "合理性原则（概念 + 三条要求）", "b": "概念：警察机关的决定应符合法律的意图和精神，符合公平正义等法律理性，符合社会公理。\n三条要求：①动因符合执法目的（人民利益、国家利益、法律特定目的，出于善意）；②建立在正当考虑基础上（相关因素必须考虑，不相关因素必须排除）；③内容合乎情理、符合公正法则（客观规律、日常准则、社会效果）。"}, {"s": "police", "c": "概述·基本原则", "t": "公正公开原则", "b": "公正原则：体现在执法全过程——执法目的公正、执法过程公正、执法结果公正。严格依法办事，不得以一般公正否定法律；个案不公应通过立法纠正，不由执法纠正。\n公开原则（公民知情原则）：执法依据公开、执法主体和执法人员身份公开、执法程序公开、执法结果公开。"}, {"s": "police", "c": "概述·基本原则", "t": "效率原则", "b": "概念：以尽可能少的时间、尽可能低的资源耗费，取得尽可能大的社会效益和经济效益。\n要求：严格按行政程序、遵守时限；机构组织精干；节约资金。"}, {"s": "police", "c": "概述·基本原则", "t": "比例原则（概念 + 三性 + 功能 + 意义）", "b": "概念：实施行政行为应兼顾行政目标的实现和保护相对人权益；对相对人权益造成不利影响的，应限制在尽可能小的范围和限度，使二者处于适当比例。\n三性：①妥当性（手段对实现目的是适当的）；②必要性（最小侵害）；③比例性/均衡性（法益相称：目的利益重于被侵害权益）。\n功能五项：正义、规制（约束自由裁量权）、节约（效益）、秩序、保护（立法、执法、监督）。\n意义四条：依法治国、保护相对人、准确执法司法、节约行政资源。"}, {"s": "police", "c": "概述·基本原则", "t": "公共原则（三方面 + 三个例外条件）", "b": "概念：警察权的行使须有目的性和边界性，以维护公共秩序为必要，除此之外不得随意干涉。\n三方面：①私人生活不可侵犯；②私人住宅不可侵犯；③不干涉民事关系。\n例外（介入私权争执的条件）：不可迟延性（危害紧急且无法短期恢复）；辅助性（无法即时获得司法保护）；被动性（需权利人请求，情况紧急除外）。"}, {"s": "police", "c": "主体·相对人·警衔", "t": "警察行政主体（概念 + 三特征 + 五类 + 派出所权限）", "b": "概念：享有警察行政职权、能以自己名义实施警察行政管理活动、并能独立承担由此产生法律责任的组织。\n三特征：依法享有职权（是组织不是个人）；以自己名义作出行为；能独立承担责任。内设机构（法制科、治安管理部门）不是主体。\n五类：县级以上公安机关、公安派出所、公安交通管理部门、国家移民管理部门、行业公安机关（铁路、交通、民航、森林、海警）。\n派出所权限：新法为警告 + 1000 元以下罚款（旧法 500 元）。"}, {"s": "police", "c": "主体·相对人·警衔", "t": "警察行政相对人（范围 + 地位 + 权利 + 义务）", "b": "范围：公民、法人、其他组织、外国人、无国籍人和外国组织。\n法律地位：①行政管理的对象；②治安行政管理的参与人；③在救济和监督关系中可转化为救济对象和监督主体。\n权利五项：参与权、知情权、协助权、监督救济权、获得保护权。\n义务五条：履行警察行政法义务；协助公务执行；提供真实信息；遵守行政程序；接受监督和调查。"}, {"s": "police", "c": "主体·相对人·警衔", "t": "警衔（五等十三级）", "b": "五等十三级：总警监、副总警监；一级、二级、三级警监；一级、二级、三级警督；一级、二级、三级警司；一级、二级警员。\n专业技术职务警衔分高级、中级、初级三级。警衔由公安部主管。"}, {"s": "police", "c": "行政行为（上）", "t": "警察行政行为合法要件（权限 + 程序 + 实体）", "b": "概念：警察行政行为在成立的基础上，必须具备一定的规范性要素，法律才赋予其法律效力。\n①权限：完全无权限→当然无效；一般超越职权→经复议或诉讼撤销后才被认定无效。\n②程序：程序违法或重大缺陷→无效/可撤销；轻微瑕疵→可事后补救。\n③实体：行为对象、构成要件、法律适用等符合法律规定。"}, {"s": "police", "c": "行政行为（上）", "t": "警察行政行为的效力（四力）", "b": "公定力（先定力）：一经作出，除自始无效外推定有效，要求所有机关组织承认、尊重、服从。与成立要件有关、与合法要件无关；完全无权限的行为不产生公定力。\n确定力：不受任意改变——形式确定力（不可争力，针对相对人，复议或诉讼期限届满后）；实质确定力（不可变更力，针对行政主体）。体现信赖保护：存续保护、财产保护。\n拘束力：对行政主体和相对人有约束力，并及于相关第三人。\n执行力：要求实现已生效行为的内容——自行履行、强制履行。"}, {"s": "police", "c": "行政行为（上）", "t": "警察行政行为的变动（无效 / 撤销 / 变更 / 废止）", "b": "无效：重大、明显违法；明显超越职权；受胁迫作出；客观上不可能实施。自始不发生法律效力，造成损失的赔偿或补偿。有权宣告：司法机关、上级行政机关（上一级公安机关、同级人民政府）。\n撤销：合法要件缺损（部分包括不适当），追溯至作出时无效，赔偿。\n变更：内容部分改变。\n废止：事实条件或法律依据重大变化，基于公共利益，自废止时失效，补偿，一般是合法的。\n失效：因无效、撤销、变更、废止、无法履行或期限经过等原因失去效力。"}, {"s": "police", "c": "行政行为（下）", "t": "行政命令（概念 + 特征）", "b": "概念：行政主体赋予一定范围内单个或多个相对人作为或不作为义务的行为。\n特征四项：非处分性、义务设定性、间接强制性、较弱的独立性。\n种类：口头命令、书面命令、标志、自动化行政命令。"}, {"s": "police", "c": "行政行为（下）", "t": "行政处罚（概念 + 四类）", "b": "概念：行政机关依法对违反行政管理秩序的公民、法人或者其他组织，以减损权益或者增加义务的方式予以惩戒的行为。\n申诫罚：警告、通报批评。\n财产罚：罚款、没收违法所得、没收非法财物。\n行为罚（能力罚）：责令停产停业、责令关闭、限制从业、暂扣或吊销许可证执照。\n人身罚（自由罚）：行政拘留、驱逐出境、禁止或限制出入境。"}, {"s": "police", "c": "行政行为（下）", "t": "行政处罚设定权限（口诀）", "b": "法律：各种处罚都可设定；限制人身自由只能由法律设定。\n行政法规：除限制人身自由以外。\n地方性法规：除限制人身自由、吊销企业营业执照以外。\n部门规章、地方政府规章：只能在法律、法规规定的行为、种类、幅度范围内作具体规定。\n其他规范性文件：不得设定。规章是最低位阶。"}, {"s": "police", "c": "行政行为（下）", "t": "行政许可（概念 + 可设定五类 + 不宜五类）", "b": "概念：法律规范一般禁止的情况下，行政主体依相对人申请、依法审查，通过颁发许可证或执照等形式，作出准予或不准予从事特定活动的行政行为。\n可设定五类：普通许可、特许、认可、核准、登记。\n不宜设定五类：自主决定、市场有效调节、行业自律、事后监督能解决、民事责任能解决。"}, {"s": "police", "c": "行政行为（下）", "t": "行政强制（措施 vs 执行 + 设定）", "b": "行政强制措施：为制止违法、防止证据损毁、避免危害发生、控制危险扩大等，对人身的暂时性限制或对财物的暂时性控制。五类：限制人身自由、查封、扣押、冻结存款汇款、其他。\n行政强制执行：对不履行行政决定的义务人强制履行。直接强制 / 间接强制（代履行、执行罚）；行政性执行 / 司法性执行。\n设定口诀：法律可以定所有；行政法规不拘冻（限制人身自由、冻结除外）；地方性法规只查扣（查封、扣押）；其他规范性文件不得设定。\n紧急程序：24 小时内报告并补办批准手续。"}, {"s": "police", "c": "程序·监督", "t": "警察行政程序五项基本制度", "b": "①表明身份：实施行为前出示证件；②听取意见：包括立法听证与执法行为听证；③回避：近亲属、利害关系、证人鉴定人辩护人诉讼代理人、其他关系。方式：自行、申请、指令；④说明理由：事实原因、法律原因、裁量考虑因素；⑤时效（期间）：主体逾期不得再行使并担责，相对人逾期丧失权利。"}, {"s": "police", "c": "程序·监督", "t": "警察行政执法监督（内部 / 外部）", "b": "内部：警务督察部门、公安法制部门、公安信访部门、组织管理监督。\n外部：权力机关（人大）、行政机关（监察、审计、行政复议）、司法机关（法院、检察）、监察机关、社会监督（民主党派、媒体、群众组织、公民）。"}, {"s": "police", "c": "救济", "t": "行政复议（范围 + 管辖 + 程序）", "b": "特征：审查合法性与合理性、审查抽象与具体行为、依申请；原则：合法、公正、公开、及时、便民；制度：一级复议、书面复议、复议不停止执行。\n不可复议：行政法规规章、内部行为、民事调解、刑事强制措施、鉴定意见等。\n管辖：公安部→公安部；地方公安机关→上一级；交警支队大队→上一级交警机构；派出所→设立它的公安机关；边防检查站→总站。\n程序：申请 60 日；受理 5 日；决定 60 日（可延长 30 日）。"}, {"s": "police", "c": "救济", "t": "行政诉讼被告（复议后）", "b": "复议维持原行为：原机关和复议机关为共同被告。\n复议改变原行为：复议机关为被告。\n复议机关逾期未决定：起诉原行为的，原机关为被告；起诉复议机关不作为的，复议机关为被告。"}, {"s": "police", "c": "救济", "t": "行政赔偿（归责原则 + 义务机关）", "b": "归责原则：违法原则。\n义务机关：机关及其工作人员侵权的，该机关；共同侵权，共同为义务机关；授权组织侵权的，被授权组织；受委托的，委托机关；义务机关被撤销的，继续行使其职权的机关，无则由撤销它的机关；经复议的，最初侵权机关，复议加重部分由复议机关赔偿。"}, {"s": "police", "c": "治安处罚（上）", "t": "治安管理处罚（原则 + 种类 + 适用规则）", "b": "原则：处罚法定、罚责相当、公开公正、尊重和保障人权、教育与处罚相结合。\n种类：警告、罚款、行政拘留、吊销许可证、限制出境和驱逐出境。\n不予处罚：不满 14 周岁；不能辨认或控制的精神病人；调解达成协议。\n14—18 周岁：从轻或减轻；盲人、又聋又哑：可以从轻、减轻或不予。\n从重：严重后果、教唆胁迫诱骗、打击报复报案人证人、6 个月内曾受处罚。追究时效：6 个月。\n当场处罚：违法事实清楚、证据确凿，处警告或者 500 元以下罚款的，可以当场作出（新法第 119 条）。"}, {"s": "police", "c": "治安处罚（上）", "t": "不执行行政拘留的四种人", "b": "①已满 14 不满 16 周岁；②已满 16 不满 18 周岁，初次违反治安管理；③70 周岁以上；④怀孕或者哺乳自己不满 1 周岁婴儿。\n例外：情节严重、影响恶劣，或一年内二次以上违反的，不受限制。"}, {"s": "police", "c": "治安处罚（下）", "t": "治安管理处罚程序（简易 + 快速 + 普通）", "b": "简易程序：事实清楚、证据确凿；有法定依据；数额较小的罚款和警告。\n快速办理：不适用简易程序；事实清楚；自愿认错认罚；对事实和法律适用无异议；书面同意。\n普通程序：受案—调查—告知—陈述申辩—听证—审查决定—送达。\n治安调解：民间纠纷引起的打架斗殴或损毁财物，情节较轻，可以调解；达成协议不予处罚，未达成或不履行则处罚并告知可提民事诉讼。"}, {"s": "police", "c": "治安处罚（下）", "t": "暂缓执行行政拘留（条件 + 担保）", "b": "①被处罚人不服处罚决定，申请行政复议或提起行政诉讼（前提）；②公安机关审查认为暂缓执行不致发生社会危险；③提供符合条件的担保人，或按每日 200 元交纳保证金；④担保人条件：与本案无牵连、享有政治权利、人身自由未受限制、当地有常住户口和固定住所、有能力履行担保义务；⑤保证金银行代收，非营业时间可先收，3 日内存入；处罚决定被撤销或拘留开始执行时退还。"}, {"s": "police", "c": "治安处罚（下）", "t": "传唤与询问（时限 + 注意点）", "b": "传唤：经办案部门负责人批准，使用传唤证；现场发现的可出示工作证件口头传唤，并在笔录中注明；应告知原因和依据；无正当理由不接受或逃避的，可强制传唤；应及时将传唤原因和处所通知家属。\n询问查证：一般不超过 8 小时；情况复杂、依法可能适用行政拘留的，不超过 24 小时。\n继续盘问：24 小时内；特殊情况经县级以上公安机关批准，可延长至 48 小时。"}, {"s": "maogai", "c": "专题一 导论", "t": "马克思主义中国化时代化的必要性", "b": "①是中国选择并运用马克思主义的内在逻辑（鸦片战争后各种救亡图存尝试失败，先进分子选择马克思主义，与中国工人运动相结合创立中国共产党）；\n②是解决中国实际问题的客观需要（中国特殊国情决定不能照搬理论，必须具体化）；\n③是马克思主义理论自身发展的内在要求（科学性、开放性、实践性）。\n总之，既是改造中国的实践需要，也是发展马克思主义的必然要求。"}, {"s": "maogai", "c": "专题一 导论", "t": "马克思主义中国化时代化的科学内涵与历史阶段", "b": "内涵：立足中国国情和时代特点，坚持把马克思主义基本原理同中国具体实际相结合、同中华优秀传统文化相结合，解决中国革命、建设、改革不同历史时期的实际问题，科学回答时代课题，创造新的理论成果。三层：运用立场观点方法解决实际问题；总结实践经验上升为理论；用民族语言阐述，使之具有中国特色、中国风格、中国气派。\n历史阶段：新民主主义革命时期（毛泽东思想）、社会主义革命和建设时期、改革开放和社会主义现代化建设新时期（中国特色社会主义理论体系）、中国特色社会主义新时代（习近平新时代中国特色社会主义思想）。\n理论成果一脉相承又与时俱进。"}, {"s": "maogai", "c": "专题二 毛泽东思想", "t": "毛泽东思想形成发展的过程", "b": "①形成：大革命时期提出新民主主义革命基本思想，开始萌芽；土地革命战争时期开辟农村包围城市、武装夺取政权的道路，初步形成。\n②成熟：抗日战争时期系统总结革命经验，提出新民主主义革命总路线，阐述统一战线、武装斗争、党的建设三大法宝；1945年党的七大把毛泽东思想确立为党的指导思想。\n③继续发展：解放战争时期和新中国成立后，提出人民民主专政理论、社会主义改造理论等（《论人民民主专政》《论十大关系》）。"}, {"s": "maogai", "c": "专题二 毛泽东思想", "t": "毛泽东思想的主要内容与活的灵魂", "b": "主要内容六个方面：新民主主义革命理论；社会主义革命和社会主义建设理论；革命军队建设和军事战略的理论；政策和策略的理论；思想政治工作和文化工作的理论；党的建设理论。\n活的灵魂：①实事求是（一切从实际出发，理论联系实际，在实践中检验和发展真理）；②群众路线（一切为了群众，一切依靠群众，从群众中来，到群众中去）；③独立自主（坚持独立思考，走自己的路，把立足点放在依靠自己力量的基础上）。"}, {"s": "maogai", "c": "专题二 毛泽东思想", "t": "毛泽东思想的历史地位与科学评价", "b": "历史地位：马克思主义中国化时代化的第一个重大理论成果；中国革命和建设的科学指南；中国共产党和中国人民宝贵的精神财富。\n科学评价：①完整准确地理解毛泽东思想，反对教条僵化和全盘否定两种错误倾向；②坚持历史唯物主义，把作为科学理论的毛泽东思想同毛泽东个人的晚年错误严格区别开来；③毛泽东思想是马列主义在中国的运用和发展，是被实践证明了的关于中国革命和建设的正确的理论原则和经验总结，是中国共产党集体智慧的结晶。"}, {"s": "maogai", "c": "专题三 新民主主义革命理论", "t": "形成的国情依据与总路线", "b": "国情依据：近代中国逐步沦为半殖民地半封建社会；主要矛盾是帝国主义和中华民族的矛盾、封建主义和人民大众的矛盾；根本任务是推翻帝国主义、封建主义和官僚资本主义的统治，争取民族独立和人民解放。\n总路线：无产阶级领导的，人民大众的，反对帝国主义、封建主义和官僚资本主义的革命。\n对象：帝国主义、封建主义、官僚资本主义；动力：无产阶级、农民阶级、城市小资产阶级、民族资产阶级；领导力量：无产阶级及其政党；性质：资产阶级民主主义革命；前途：社会主义。"}, {"s": "maogai", "c": "专题三 新民主主义革命理论", "t": "基本纲领、革命道路、三大法宝", "b": "政治纲领：推翻帝国主义、封建主义统治，建立无产阶级领导的、以工农联盟为基础的、各革命阶级联合专政的新民主主义共和国。\n经济纲领：没收封建地主阶级的土地归农民所有、没收官僚资本归新民主主义国家所有、保护民族工商业。\n文化纲领：民族的、科学的、大众的文化。\n道路：农村包围城市、武装夺取政权（土地革命是基本内容，农村革命根据地是战略阵地，武装斗争是主要形式）。\n三大法宝：统一战线、武装斗争、党的建设；统一战线和武装斗争是战胜敌人的两个基本武器，党的组织是掌握这两个武器的战士。"}, {"s": "maogai", "c": "专题四 社会主义改造理论", "t": "新民主主义社会性质与过渡时期总路线", "b": "新民主主义社会是一个过渡性的社会形态（不是独立的社会形态），由新民主主义向社会主义转变。\n过渡时期总路线：“一化三改”——社会主义工业化，以及对农业、手工业、资本主义工商业的社会主义改造。\n农业、手工业：合作化道路（互助组—初级社—高级社）。资本主义工商业：和平赎买，国家资本主义形式（委托加工、计划订货、统购包销、经销代销→公私合营）。\n经验：坚持社会主义工业化与改造并举；采取逐步过渡的办法；用和平方法改造资本主义工商业（和平赎买）；把对经济制度的改造和对人的改造结合起来。"}, {"s": "maogai", "c": "专题五 社会主义建设道路初步探索", "t": "初步探索的理论成果", "b": "①调动一切积极因素为社会主义事业服务（必须坚持党的领导，发展社会主义民主政治）；\n②正确认识和处理社会主义社会矛盾：基本矛盾仍是生产关系与生产力、上层建筑与经济基础的矛盾；主要矛盾是人民对经济文化迅速发展的需要同当前经济文化不能满足人民需要的矛盾；主要任务是集中力量发展社会生产力；区分敌我矛盾和人民内部矛盾，分别用专政和民主方法解决；\n③走中国工业化道路：以农业为基础、以工业为主导，以农轻重为序发展国民经济，“两条腿走路”；\n④其他：社会主义发展阶段（不发达、比较发达两个阶段）、四个现代化、“向科学进军”、百花齐放百家争鸣、三线建设、一纲四目等。"}, {"s": "maogai", "c": "专题五 社会主义建设道路初步探索", "t": "初步探索的意义与经验教训", "b": "意义：巩固和发展了我国的社会主义制度；为新的历史时期开创中国特色社会主义提供了宝贵经验、理论准备和物质基础；丰富了科学社会主义的理论和实践。\n经验教训：把马克思主义与中国实际相结合；正确认识主要矛盾和根本任务，集中力量发展生产力；从实际出发，建设规模和速度要与国力相适应，不能急于求成；发展社会主义民主、健全社会主义法制；坚持民主集中制和集体领导，加强执政党建设；坚持对外开放，借鉴吸收人类文明成果。"}, {"s": "maogai", "c": "专题六（资料缺失）", "t": "专题六：你的重点文档里没有", "b": "你发的毛概重点从专题五直接跳到专题七，缺少专题六。请对照课件/课堂笔记补上。按《毛概》教材结构，专题六大概率对应“三个代表”重要思想、科学发展观一类内容（以你们老师课件为准，不要凭猜测背）。"}, {"s": "maogai", "c": "专题七 邓小平理论", "t": "邓小平理论的形成与首要基本理论问题", "b": "时代背景：和平与发展成为时代主题；国际共产主义运动遭遇挫折促使深刻反思。历史依据：社会主义建设正反两方面经验。现实依据：改革开放和现代化建设实践。\n首要基本理论问题：在这样一个经济文化比较落后的国家“什么是社会主义、怎样建设社会主义”。\n社会主义本质：解放生产力，发展生产力，消灭剥削，消除两极分化，最终达到共同富裕。\n精髓：解放思想、实事求是。"}, {"s": "maogai", "c": "专题七 邓小平理论", "t": "邓小平理论的主要内容", "b": "①社会主义初级阶段理论和党的基本路线（一个中心、两个基本点；三步走战略）；\n②社会主义改革开放理论（改革是社会主义社会发展的直接动力；对外开放）；\n③社会主义市场经济理论（计划经济和市场经济不是社会制度标志；计划和市场都是经济手段）；\n④“两手抓，两手都要硬”（物质文明和精神文明）；\n⑤“一国两制”与祖国统一；\n⑥中国特色社会主义外交和国际战略（独立自主、和平共处五项原则）；\n⑦党的建设理论。"}, {"s": "maogai", "c": "专题七 邓小平理论", "t": "邓小平理论的重要意义", "b": "①是马克思列宁主义、毛泽东思想的继承和发展；\n②是中国特色社会主义理论体系的开篇之作；\n③是改革开放和社会主义现代化建设的科学指南。"}, {"s": "djs", "c": "道路与分级", "t": "道路、公路、城市道路", "b": "道路：供车辆和行人通行的工程设施。\n公路：连接各城镇、乡村和工矿基地之间，主要供汽车行驶的郊外道路。\n城市道路：城市供车辆、行人通行的，具备一定技术条件的道路、桥梁及其附属设施。\n城市道路交通特点：吸引点多，流量流向复杂；车辆构成复杂、车速差别大；交叉点多、交通干扰大；附属交通设施种类齐全、规格要求高。"}, {"s": "djs", "c": "道路与分级", "t": "城市道路功能等级（表 2-1）", "b": "四级：快速路、主干路、次干路、支路。\n快速路：I 级 80-100km/h、3000-12000pcu；II 级 60-80、2400-9600pcu；为长距离机动车出行服务。\n主干路：I 级 60、2400-5600pcu；II 级 50-60、1200-3600；III 级 40-50、1000-3000；为分区（组团）间中长距离联系服务。\n次干路：30-50、300-2000pcu；为干线道路与支线道路转换及中短距离地方性活动组织服务。\n支路：I 级 20-30km/h，为短距离地方性活动组织服务；II 级为街坊内道路、步行、非机动车专用道路。"}, {"s": "djs", "c": "道路与分级", "t": "城市道路网五种结构型式及优缺点", "b": "①方格网式：布局整齐，利建筑布置和方向识别，平行道路多、组织灵活；缺点是对角线方向交通不便。\n②环形放射式：有利于市中心与各分区、郊区、外围区联系，非直线系数小；缺点交通组织不够灵活、不利建筑布置、易沿环道发展。\n③自由式：充分结合自然地形，线形生动活泼，对环境和景观破坏少、造价低；缺点非直线系数大、绕行距离长、街区不规则、用地分散。\n④混合式：结合各种类型优点，对原有道路调整改造。\n⑤链式：以一条主干路为轴、两侧支路接入，顺应带状地形；缺点横向联系弱、交通集中在主轴。"}, {"s": "djs", "c": "平纵横几何", "t": "超高、超高缓和段、加宽、合成坡度", "b": "超高：当圆曲线半径小于不设超高的最小半径时，为抵消车辆在曲线上行驶的离心力，将曲线做成外侧高于内侧的单向横坡。\n超高横坡 i超 = V²/(127R) − μ（V km/h，R m，μ 横向力系数）；当计算值小于路拱横坡时取路拱横坡。\n超高缓和段：从直线段路拱双向坡断面过渡到小半径曲线单向超高横坡的渐变区段。\n加宽：为保证汽车在曲线上不侵占相邻车道，在曲线内侧增加的路面宽度。双车道 e = L²/R + 0.1V/√R；单车道 e = L²/(2R) + 0.05V/√R（L 为汽车后轴至前保险杠距离）。\n合成坡度：有超高的平曲线上，路线纵坡与超高横坡的矢量和。"}, {"s": "djs", "c": "平纵横几何", "t": "缓和曲线、竖曲线、变坡角", "b": "缓和曲线：曲率由零渐变到定值或由定值渐变到零、插在直线与圆曲线之间的曲线。作用：①使曲率连续变化；②使离心加速度逐渐变化；③作为超高和加宽的缓和段；④增加线形美观。\n竖曲线：在纵断面设计线变坡点处，为保证行车安全、缓和纵坡折线而设置的曲线。\n变坡角：变坡点处的转角（相邻两纵坡之差）。"}, {"s": "djs", "c": "平纵横几何", "t": "平纵线形组合设计原则", "b": "①平、纵线形组合应在视觉上能自然地引导驾驶人视线，并保持视觉连续性；\n②平、纵线形的技术指标大小应均衡，使线形在视觉上、心理上保持协调；\n③应选择得当的合成坡度，以利于路面排水和行车安全；\n④与自然环境和景观的配合与协调。"}, {"s": "djs", "c": "安全性论述", "t": "平纵线形组合与交通安全（论述）", "b": "定义：平面线形（直线、圆曲线、缓和曲线）与纵断面线形（纵坡、竖曲线）的三维组合。\n组合不当的问题：①凸形竖曲线顶部接小半径平曲线——看不见前方线形和对向来车，视距不足，迎面碰撞或冲出路外；②凹形竖曲线底部接平曲线——夜间车灯照射方向变化、排水不畅，视认性差；③长直线接陡下坡再接急弯——车速高、制动距离长、离心力大，侧滑、翻车或冲出弯道；④同向曲线间直线过短产生“断背曲线”视错觉，反向曲线间直线过短来不及转向；⑤平曲线半径与竖曲线半径不匹配——线形不连续、“跳车”“视线中断”。\n改善：合理匹配平纵指标，避免凸形竖曲线顶部设小半径平曲线；保证停车视距；控制合成坡度；事故多发段设限速、警告标志、减速标线、线形诱导标、护栏；必要时增大曲线半径或调整线形。"}, {"s": "djs", "c": "城市横断面", "t": "中间带、路肩、侧向净空", "b": "中间带：由中央分隔带及两侧左侧路缘带组成。作用：①分隔车流；②便于安设交通标志；③美化路容和环境；④提供侧向余宽。\n路肩：公路和郊区道路上位于车行道外缘至路基外缘、具有一定宽度的带状部分。作用：①供故障车辆临时停放，避免交通紊乱、预防事故；②保护和支撑路面结构；③增加驾驶安全与舒适感，为养护作业、埋设管线提供场地；④增加公路美观。\n侧向净空（道路建筑限界）：为保证车辆、行人正常通行与安全，一定高度和宽度范围内不允许有任何障碍物侵入的空间界限。"}, {"s": "djs", "c": "城市横断面", "t": "城市道路横断面四种基本形式（表 3-33）", "b": "单幅路（一块板）：无物理分隔，机动车中间、非机动车靠边；适用于机动车量不大、非机动车少、红线较窄的次干路和支路，以及用地不足、拆迁困难的老城区道路。\n两幅路（两块板）：用中央分隔带分隔对向车流；适用于机动车量不大、非机动车较少的主干路及红线较宽的次干路。\n三幅路（三块板）：两条分隔带使机非分行；适用于机非交通量较大的主干路，红线宽度≥40m；主辅路断面适用于红线宽度≥50m。\n四幅路（四块板）：在三块板基础上再把对向机动车分开；适用于车速高、单向机动车道2条以上、非机动车较多的快速路和主干路。"}, {"s": "djs", "c": "安全性论述", "t": "城市道路横断面与交通安全（论述）", "b": "横断面组成：机动车道、非机动车道、人行道、分隔带、路缘石等；按分隔带数量分一块板、两块板、三块板、四块板。\n安全影响：①一块板机非混行，冲突点多、事故隐患大；②两块板分隔对向车流、减少对向冲突，但机非仍混行；③三块板机非分离，降低机非冲突，但占地较宽、行人过街距离长；④四块板进一步分隔对向机动车，安全性最高，但造价高、行人过街不便。横断面过宽→行人过街时间不足、中间无安全岛；无中央分隔带→对向车辆易越线碰撞；路侧无护栏或路肩过窄→车辆易冲出路外；分隔带绿化过高→遮挡视线；人行道、非机动车道被占→行人和非机动车进入机动车道。\n改善：按等级和交通组成选择合理横断面；主干路宜三块板或四块板；设中央分隔带、行人安全岛、二次过街；控制分隔带绿化和设施高度；设路缘石、护栏、照明、标志标线；加强占道管理。"}, {"s": "djs", "c": "视距", "t": "行车视距（停车、会车、超车）", "b": "行车视距：驾驶人能看清前方道路情况并及时采取措施所需的距离。三种：\n停车视距：发现前方障碍物后，从开始反应到制动停车所需的最短距离。\n会车视距：两对向车辆在同一车道相遇，双方制动停车而不相撞所需的最短距离。\n超车视距：在保证安全前提下，驾驶人超越前方车辆后驶回原车道所需的最短距离。\n视距保证：应在平面弯道、纵断面变坡点、交叉口、进出口保证视距，视距范围内障碍物高度不应超过1.2m，或采取相应措施。"}, {"s": "djs", "c": "安全性论述", "t": "路段视距与交通安全（论述）", "b": "三种视距：停车视距（发现障碍→反应→制动停车）、会车视距（对向两车双方制动停车不相撞）、超车视距（超越前车并驶回原车道）。\n视距不足的危害：弯道内侧山体、建筑、树木、边坡遮挡视线；凸形竖曲线顶部视距不足；夜间、雨雾视距更短；制动距离不够导致正面碰撞、追尾、冲出路外；陡下坡接急弯处制动距离长、视距差，事故集中。\n保证措施：①清除弯道内侧横净距内障碍物；②增大平曲线半径、减小纵坡、设置合适竖曲线半径；③设线形诱导标、凸面镜、限速、警告标志、禁止超车标线；④设减速标线、护栏、照明；⑤无法满足视距的路段限速、单向通行或改线。"}, {"s": "djs", "c": "视距", "t": "视距三角形与交叉口视距", "b": "视距三角形：为保证交叉口行车安全，驾驶人在进入交叉口前一段距离内应能看清相交道路行车情况；由相交道路上的停车视距所构成的三角形区域。三角形内不得有高于1.2m的障碍物（建筑、绿化、广告、停车等）。\n横净距：道路曲线最内侧车道中心线行车轨迹由安全视距两端点连线所构成的曲线内侧空间的界限线的距离。保证弯道视距就是消除横净距内障碍物。"}, {"s": "djs", "c": "安全性论述", "t": "交叉口视距与交通安全（论述）", "b": "交叉口视距：驾驶人在进入交叉口前能看清相交道路车辆、行人情况，以便及时停车或通过的距离；由相交道路停车视距构成视距三角形，三角形内不得有高于1.2m的障碍物。\n视距不足的危害：看不到相交道路来车和过街行人，冲突点集中，容易发生侧面碰撞、右转车与行人/非机动车碰撞；转角绿化、广告、违停遮挡视线；无信号路口路权不清、抢行严重；大型车右转内轮差与行人冲突。\n保证措施：①控制转角建筑退线和绿化高度，清除视距三角形内障碍物；②合理确定转角缘石半径，既保证大型车转弯又控制右转车速；③设停止线、人行横道、导向箭头、信号灯、让行标志；④渠化（左转专用道、导流岛、右转专用道）；⑤设行人安全岛、二次过街、机非隔离；⑥事故多发路口改造，加强照明和监控。"}, {"s": "djs", "c": "交通标志", "t": "道路交通标志定义、四类与设置原则", "b": "定义：用颜色、形状、字符、图形等向道路使用者传递交通控制、引导信息，用于管理交通的设施。\n四类：警告标志（黄底黑边黑图案、等边三角形）、禁令标志（白底红圈红杠黑图案、圆形或顶角向下三角形）、指示标志（蓝底白图案）、指路标志（蓝/绿底白字）。\n设置原则：①满足道路使用者需求；②引领道路使用者注意力；③传递明确、简洁的信息；④提高道路使用者遵从度；⑤给合理反应提供充足时间；⑥防止信息不足或过载；⑦重要信息可合理重复；⑧与其他设施配合使用、含义一致、互为补充、不产生歧义。"}, {"s": "djs", "c": "交通标线", "t": "交通标线定义与分类", "b": "定义：由施划或安装于道路上的各种线条、箭头、文字、图案及立面标记、实体标记、突起路标和轮廓标等所构成的交通设施。\n按功能分：警告标线、指示标线、禁止标线。警告标线分纵向、横向和其他警告标线；禁止标线分纵向、横向和其他禁止标线。\n设置原则：与交通运行状况相协调；与其他交通设施相匹配；与交叉口交通渠化一致；适当设置。"}, {"s": "djs", "c": "交通标线", "t": "人行横道设置要求", "b": "①交叉口处应设置人行横道；路段内设于人流集中、通视良好处，设醒目标志，间距宜250-300m。\n②人行横道长度大于16m时，应在分隔带或道路中心线附近设置行人二次过街安全岛，宽度不应小于2.0m（困难时≥1.5m）。\n③宽度按过街人数和信号控制方案确定：主干路不宜小于5m，其他等级道路不宜小于3m，宜以1m为单位增减。\n④视距受限、危险路段及车行道宽度渐变路段不应设人行横道。\n⑤有中央分隔带时，人行横道设在分隔带端部向后1-2m处。\n⑥无信号及让行交叉口须设条纹状人行横道，并设“让行人先行”禁令标志。"}, {"s": "djs", "c": "平面交叉口", "t": "平面交叉口设计原则与应考虑因素", "b": "型式选择与设计原则：①有利于车流的安全性和连续性；②形式简单，尽量选用接近90°的十字形或T字形；③相邻交叉口之间道路直通，避免近距离错位交叉；④正交为宜，斜交时交叉角≥45°；⑤主流交通道路线形顺直，任一侧不宜有两条以上道路交汇；⑥避免或简化畸形交叉和多路交叉；⑦交叉口间距按城市规模、路网规划、道路类型和位置确定，干路交叉口间距宜大致相等，最小间距不宜小于150m，且满足变道、排队和进出口道总长要求；⑧桥梁、隧道两端不宜设交叉口。\n应考虑因素：交叉口设计速度、转角缘石半径、交叉口间距、视距及视距保障、进口道设计。"}, {"s": "djs", "c": "交通标线", "t": "潮汐车道线", "b": "潮汐车道线：车道行驶方向随交通管理需要变化的车道线。设置：设于潮汐车道两侧；车道数为偶数时可将一个或两个方向最内侧车道设为潮汐车道，奇数时设中间车道；配合设车道信号灯、可变车道行驶方向标志、注意潮汐车道标志、物理隔离；交叉口出入端设停止线，用白色虚实线；起点前200m、150m、50m设警告标志；入口设可变信息板双面显示方向；方向改变时先清空车道（合理清空时间、分段清空、清空阶段禁止车辆进入）。"}, {"s": "djs", "c": "其他设施", "t": "护栏、减速标线、待行区线、让行线", "b": "护栏：一种纵向吸能结构，通过自身变形或车辆爬高吸收碰撞能量，改变车辆行驶方向、阻止车辆越出路外或进入对向车道、最大限度减少对乘员伤害的设施。功能：阻止越出路外/穿越中央分隔带；使车辆恢复正常方向；碰撞时乘员损伤最小；诱导视线。设置原则：顺应护栏碰撞条件发展趋势，确保85%-90%以上失控车辆不会越出、冲断或下穿护栏；最大限度降低事故严重度、减少二次事故；坚持经济、实用原则。\n停车让行线：两条平行白色实线和一个白色“停”字；车辆须停车确认后进入交叉口。\n减速让行线：两条平行白色虚线和一个白色倒三角；车辆须减速慢行，确认优先车辆安全后通行。\n潮汐车道线、待行区线：见对应卡片。"}, {"s": "djs", "c": "分析题", "t": "分析题 1：二级公路分离式隧道进口路段", "b": "场景：设计速度60km/h，进口2车道，路面平坦；由路基段进入隧道，洞口明暗过渡、横断面收窄、视距受限，易产生“黑洞效应”。\n交通标志：①隧道标志（名称、长度）；②限速标志（洞口60km/h，洞内可适当降低）；③禁止超车、禁止变道、禁止停车、禁止掉头；④开启前照灯标志；⑤限高、限宽；⑥危险品车辆禁行（按规定）；⑦紧急电话、消防设施、紧急出口/疏散指示；⑧事故多发/注意隧道标志。位置：隧道前200m、100m、50m分级预告；洞门前设限速、开灯、禁超。\n交通标线：①车道边缘线（白色实线）、车道分界线（白色虚线，洞口前后可设白色实线禁止变道）；②洞口前导流线/渐变段标线，使车道顺适收窄；③横向减速标线设于洞门前；④双向时中心黄色实线；⑤立面标记、轮廓标、百米标；⑥洞内应急车道/检修道标线。\n其他设施：洞口防撞护栏、线形诱导标、反光轮廓标、照明、应急广播、监控、可变信息板、消防设备、通风设施。\n画图：道路由路基段进入隧道，标出洞门、车道线、洞口渐变段、导流线；洞口前依次标“隧道”“限速”“开灯”“禁超”标志位置；洞内画车道线、轮廓标、应急设施；图例说明。"}, {"s": "djs", "c": "分析题", "t": "分析题 4：双向两车道公路，陡下坡向左急转弯，内侧靠山体、外侧临水临崖，事故多发", "b": "场景：长陡下坡+小半径左急弯+内侧山体遮挡视距+外侧临水临崖；视距差、车速高、制动距离长、离心力大，易越线碰撞、侧滑、翻车、冲出路外坠崖。\n交通标志：①警告标志：连续下坡/陡坡、向左急转弯、傍山险路、临水临崖、注意落石、事故多发路段、注意行人（如有村庄）；②限速（下坡、弯道分段限速）；③禁止超车；④禁止停车；⑤鸣喇叭标志；⑥线形诱导标（弯道外侧连续设置）；⑦必要时“慢行”“让行”标志。位置：下坡起点前设“连续下坡”“限速”“禁止超车”；弯道前100m、50m设“向左急弯”“事故多发”。\n交通标线：①中心黄色实线（禁止越线超车）；②车道边缘线（白色实线）；③横向减速标线/震动标线（下坡段、弯道前）；④导向箭头、车距确认标线；⑤路面防滑处理；⑥弯道外侧轮廓标、示警桩。\n其他设施：弯道外侧防撞护栏（临水临崖段必备）；内侧挡土墙/护坡并保证视距；弯道外侧凸面镜；线形诱导标、警示桩、太阳能爆闪灯；长陡下坡设避险车道；照明、监控；事故多发段减速带/减速标线。\n画图：道路从右上向左下，在转弯处画左弯弧线；内侧画山体（斜线），外侧画临水/临崖符号；沿外侧画护栏；中心黄实线、车道内减速标线和导向箭头；弯道前依次标“连续下坡”“限速”“禁止超车”“向左急弯”“事故多发”标志；弯道外侧标线形诱导标和凸面镜；图例说明。"}], "questions": [{"s": "mayuan", "c": "哲学基本问题·唯物论", "ty": "single", "q": "哲学的基本问题是（ ）。", "o": ["物质和运动的关系问题", "思维和存在的关系问题", "理论和实践的关系问题", "主观和客观的关系问题"], "a": 1, "e": "哲学的基本问题是思维和存在（意识和物质）的关系问题。"}, {"s": "mayuan", "c": "哲学基本问题·唯物论", "ty": "single", "q": "物质的唯一特性是（ ）。", "o": ["运动", "客观实在性", "可知性", "社会性"], "a": 1, "e": "物质是标志客观实在的哲学范畴，唯一特性是客观实在性。"}, {"s": "mayuan", "c": "哲学基本问题·唯物论", "ty": "single", "q": "运动是物质的（ ）。", "o": ["唯一特性", "存在方式和根本属性", "外在形式", "主观映象"], "a": 1, "e": "运动是物质的存在方式和根本属性。"}, {"s": "mayuan", "c": "哲学基本问题·唯物论", "ty": "single", "q": "划分唯物主义和唯心主义的唯一标准是（ ）。", "o": ["对世界本原问题的回答", "对物质和意识何者为第一性的回答", "是否承认可知", "是否承认矛盾"], "a": 1, "e": "对物质和意识何者为第一性的回答，是划分唯物主义和唯心主义的唯一标准。"}, {"s": "mayuan", "c": "哲学基本问题·唯物论", "ty": "single", "q": "世界统一于（ ）。", "o": ["意识", "物质", "精神", "运动"], "a": 1, "e": "世界的真正统一性在于它的物质性。"}, {"s": "mayuan", "c": "哲学基本问题·唯物论", "ty": "single", "q": "意识的本质是（ ）。", "o": ["物质世界长期发展的产物", "人脑的机能和属性，是客观世界的主观映象", "一种特殊物质", "主观自生的"], "a": 1, "e": "意识是人脑的机能和属性，是客观世界的主观映象。"}, {"s": "mayuan", "c": "辩证法", "ty": "single", "q": "唯物辩证法的总特征是（ ）。", "o": ["量变质变", "联系和发展", "对立统一", "否定之否定"], "a": 1, "e": "联系和发展是唯物辩证法的两个总特征。"}, {"s": "mayuan", "c": "辩证法", "ty": "single", "q": "唯物辩证法的实质和核心是（ ）。", "o": ["质量互变规律", "否定之否定规律", "对立统一规律", "普遍联系"], "a": 2, "e": "对立统一规律是唯物辩证法的实质和核心。"}, {"s": "mayuan", "c": "辩证法", "ty": "single", "q": "矛盾的两种基本属性是（ ）。", "o": ["普遍性和特殊性", "同一性和斗争性", "主要方面和次要方面", "内因和外因"], "a": 1, "e": "同一性和斗争性是矛盾的两种基本属性。"}, {"s": "mayuan", "c": "辩证法", "ty": "single", "q": "矛盾普遍性和特殊性关系的原理是（ ）。", "o": ["唯物论的基础", "矛盾学说的精髓", "辩证法的唯一规律", "认识论的起点"], "a": 1, "e": "矛盾普遍性与特殊性关系的原理是矛盾学说的精髓。"}, {"s": "mayuan", "c": "辩证法", "ty": "single", "q": "量变与质变的关系是（ ）。", "o": ["量变是质变的必要准备，质变是量变的必然结果", "质变是量变的必要准备", "二者互相等同", "质变与量变无关"], "a": 0, "e": "量变是质变的必要准备，质变是量变的必然结果；质变又为新的量变开辟道路。"}, {"s": "mayuan", "c": "辩证法", "ty": "single", "q": "否定之否定规律揭示的是（ ）。", "o": ["事物发展的动力", "事物发展的方向和道路", "认识的来源", "世界的本原"], "a": 1, "e": "否定之否定规律揭示了事物发展的方向和道路：前进性与曲折性的统一。"}, {"s": "mayuan", "c": "认识论", "ty": "single", "q": "实践是认识的基础，不表现在（ ）。", "o": ["实践是认识的来源", "实践是认识发展的动力", "实践是检验认识真理性的唯一标准", "实践是认识的唯一起点"], "a": 3, "e": "实践是认识的来源、动力、检验标准和目的。"}, {"s": "mayuan", "c": "认识论", "ty": "single", "q": "认识运动的两次飞跃是（ ）。", "o": ["由实践到认识、由认识到实践", "由感性认识到理性认识、由理性认识到实践", "由实践到实践、由认识到认识", "由具体到抽象、由抽象到具体"], "a": 1, "e": "认识运动中的两次飞跃：由感性认识到理性认识，由理性认识到实践。"}, {"s": "mayuan", "c": "认识论", "ty": "single", "q": "检验认识真理性的唯一标准是（ ）。", "o": ["多数人的意见", "社会实践", "逻辑证明", "权威判断"], "a": 1, "e": "实践是检验真理的唯一标准。"}, {"s": "mayuan", "c": "认识论", "ty": "single", "q": "真理的客观性是指（ ）。", "o": ["真理的形式是客观的", "真理的内容和检验标准是客观的", "真理不需要实践检验", "真理是主观自生的"], "a": 1, "e": "真理的客观性：内容客观，检验标准客观。"}, {"s": "mayuan", "c": "唯物史观", "ty": "single", "q": "社会存在决定社会意识，社会意识（ ）。", "o": ["没有相对独立性", "具有相对独立性并反作用于社会存在", "与社会存在完全同步", "决定社会存在"], "a": 1, "e": "社会意识由社会存在决定，又具有相对独立性，并反作用于社会存在。"}, {"s": "mayuan", "c": "唯物史观", "ty": "single", "q": "社会基本矛盾是（ ）。", "o": ["生产力和生产关系的矛盾、经济基础和上层建筑的矛盾", "社会存在和社会意识的矛盾", "主要矛盾和次要矛盾", "人民内部矛盾"], "a": 0, "e": "社会基本矛盾是生产力和生产关系、经济基础和上层建筑的矛盾。"}, {"s": "mayuan", "c": "唯物史观", "ty": "single", "q": "人民群众是（ ）。", "o": ["社会发展的被动力量", "历史的创造者", "社会意识的决定者", "历史发展的外部条件"], "a": 1, "e": "人民群众是历史的创造者：物质财富创造者、精神财富创造者、社会变革的决定力量。"}, {"s": "mayuan", "c": "资本主义", "ty": "single", "q": "商品的二因素是（ ）。", "o": ["使用价值和价值", "使用价值和交换价值", "价值和货币", "具体劳动和抽象劳动"], "a": 0, "e": "商品二因素：使用价值和价值。"}, {"s": "mayuan", "c": "资本主义", "ty": "single", "q": "劳动二重性是指（ ）。", "o": ["具体劳动和抽象劳动", "必要劳动和剩余劳动", "简单劳动和复杂劳动", "脑力劳动和体力劳动"], "a": 0, "e": "劳动二重性：具体劳动创造使用价值，抽象劳动形成价值。"}, {"s": "mayuan", "c": "资本主义", "ty": "single", "q": "价值规律的基本内容是（ ）。", "o": ["价格围绕价值波动", "商品价值量由社会必要劳动时间决定，实行等价交换", "供求决定价值", "个别劳动时间决定价值"], "a": 1, "e": "价值规律：商品价值量由生产商品的社会必要劳动时间决定，商品交换以价值量为基础实行等价交换。"}, {"s": "mayuan", "c": "资本主义", "ty": "single", "q": "剩余价值是（ ）。", "o": ["雇佣工人创造的、被资本家无偿占有的超过劳动力价值的那部分价值", "资本家的全部利润", "工人必要劳动创造的价值", "商品的价值"], "a": 0, "e": "剩余价值是雇佣工人创造的、被资本家无偿占有的超过劳动力价值的那部分价值。"}, {"s": "mayuan", "c": "资本主义", "ty": "single", "q": "不变资本与可变资本划分的依据是（ ）。", "o": ["资本的物质形态", "资本在剩余价值生产中的作用不同", "资本周转速度", "资本的所有制形式"], "a": 1, "e": "依据是资本在剩余价值生产中的作用不同：不变资本（c）转移价值，可变资本（v）带来剩余价值。"}, {"s": "mayuan", "c": "资本主义", "ty": "single", "q": "资本积累是（ ）。", "o": ["剩余价值的资本化", "资本的原始积累", "资本家的个人消费", "资本输出"], "a": 0, "e": "资本积累是剩余价值的资本化。"}, {"s": "mayuan", "c": "辩证法", "ty": "multi", "q": "唯物辩证法的三大规律是（ ）。", "o": ["对立统一规律", "量变质变规律", "否定之否定规律", "价值规律"], "a": [0, 1, 2], "e": "唯物辩证法三大规律：对立统一、量变质变、否定之否定。价值规律是政治经济学规律。"}, {"s": "mayuan", "c": "认识论", "ty": "multi", "q": "实践的特点包括（ ）。", "o": ["客观性", "自觉能动性", "社会历史性", "抽象性"], "a": [0, 1, 2], "e": "实践的特点：客观性、自觉能动性、社会历史性。"}, {"s": "mayuan", "c": "认识论", "ty": "multi", "q": "实践是认识的基础，表现在（ ）。", "o": ["实践是认识的来源", "实践是认识发展的动力", "实践是检验认识真理性的唯一标准", "实践是认识的目的"], "a": [0, 1, 2, 3], "e": "实践是认识的来源、动力、检验标准和目的。"}, {"s": "mayuan", "c": "认识论", "ty": "multi", "q": "真理的属性包括（ ）。", "o": ["客观性", "绝对性", "相对性", "主观自生性"], "a": [0, 1, 2], "e": "真理的属性：客观性、绝对性、相对性。"}, {"s": "mayuan", "c": "唯物史观", "ty": "multi", "q": "社会意识相对独立性的表现有（ ）。", "o": ["与社会存在发展不完全同步", "具有历史继承性", "各种形式相互影响", "反作用于社会存在"], "a": [0, 1, 2, 3], "e": "社会意识相对独立性的四个表现。"}, {"s": "mayuan", "c": "资本主义", "ty": "multi", "q": "剩余价值的生产方法包括（ ）。", "o": ["绝对剩余价值", "相对剩余价值", "超额剩余价值", "资本积累"], "a": [0, 1, 2], "e": "剩余价值生产方法：绝对剩余价值、相对剩余价值（以及超额剩余价值）。资本积累是剩余价值的资本化，不是生产方法。"}, {"s": "mayuan", "c": "哲学基本问题·唯物论", "ty": "judge", "q": "意识是人脑的机能，因此意识是人脑分泌的一种特殊物质。", "o": ["正确", "错误"], "a": 1, "e": "错误。意识是人脑的机能和属性，是客观世界的主观映象，不是物质。"}, {"s": "mayuan", "c": "哲学基本问题·唯物论", "ty": "judge", "q": "运动是绝对的，静止是相对的。", "o": ["正确", "错误"], "a": 0, "e": "正确。运动是绝对的、无条件的，静止是相对的、有条件的。"}, {"s": "mayuan", "c": "认识论", "ty": "judge", "q": "真理是主观的，因人而异。", "o": ["正确", "错误"], "a": 1, "e": "错误。真理具有客观性，内容是客观的，检验标准也是客观的。"}, {"s": "mayuan", "c": "资本主义", "ty": "judge", "q": "商品的价值量由生产商品的个别劳动时间决定。", "o": ["正确", "错误"], "a": 1, "e": "错误。商品的价值量由社会必要劳动时间决定。"}, {"s": "police", "c": "概述·基本原则", "ty": "single", "q": "警察行政法是调整（ ）的法律规范的总称。", "o": ["警察与公民的关系", "警察行政关系", "刑事侦查关系", "公安机关内部管理关系"], "a": 1, "e": "警察行政法的概念：调整警察行政关系的法律规范的总称。"}, {"s": "police", "c": "概述·基本原则", "ty": "single", "q": "下列属于警察行政法一般原则的是（ ）。", "o": ["比例原则", "公共原则", "合法性原则", "权宜原则"], "a": 2, "e": "一般原则四个：合法性、合理性、公正公开、效率。比例、公共、权宜是特殊原则。"}, {"s": "police", "c": "概述·基本原则", "ty": "single", "q": "合法性原则要求警察行政职权必须基于（ ）才能存在。", "o": ["领导指示", "法律的授予", "内部文件", "惯例"], "a": 1, "e": "合法性原则第一条要求：职权必须基于法律的授予才能存在。"}, {"s": "police", "c": "概述·基本原则", "ty": "single", "q": "在能够达成行政目的的手段中，选择对相对人权利侵害最小的手段，这是（ ）。", "o": ["妥当性原则", "必要性原则", "比例性原则", "公开原则"], "a": 1, "e": "必要性（最小侵害）原则的含义。"}, {"s": "police", "c": "概述·基本原则", "ty": "single", "q": "比例原则的三项内容不包括（ ）。", "o": ["妥当性", "必要性", "均衡性", "公开性"], "a": 3, "e": "比例原则三性：妥当性、必要性、比例性（均衡性）。公开性是公正公开原则的内容。"}, {"s": "police", "c": "概述·基本原则", "ty": "single", "q": "公共原则的三方面规则不包括（ ）。", "o": ["私人生活不可侵犯", "私人住宅不可侵犯", "不干涉民事关系", "不干涉刑事关系"], "a": 3, "e": "公共原则三方面：私人生活、私人住宅不可侵犯，不干涉民事关系。"}, {"s": "police", "c": "概述·基本原则", "ty": "single", "q": "警察介入私权争执的条件不包括（ ）。", "o": ["不可迟延性", "辅助性", "被动性", "强制性"], "a": 3, "e": "三个条件：不可迟延性、辅助性、被动性。"}, {"s": "police", "c": "概述·基本原则", "ty": "single", "q": "公开原则的内容不包括（ ）。", "o": ["执法依据公开", "执法主体和执法人员身份公开", "执法程序公开", "执法过程保密"], "a": 3, "e": "公开原则：执法依据公开、执法主体和执法人员身份公开、执法程序公开、执法结果公开。"}, {"s": "police", "c": "概述·基本原则", "ty": "single", "q": "效率原则的要求不包括（ ）。", "o": ["严格按行政程序、遵守时限", "机构组织精干", "节约资金", "回避法定程序"], "a": 3, "e": "效率原则要求：按程序守时限、机构精干、节约资金。"}, {"s": "police", "c": "概述·基本原则", "ty": "single", "q": "合理性原则的要求之一是（ ）。", "o": ["决定可以基于私人关系", "动因符合执法目的", "只考虑社会地位", "以领导意见为准"], "a": 1, "e": "合理性原则三要求：动因符合执法目的、正当考虑、内容合乎情理。"}, {"s": "police", "c": "概述·基本原则", "ty": "single", "q": "公共原则的核心是（ ）。", "o": ["警察权可以随时介入私人生活", "警察权的行使以维护公共秩序为必要", "警察权优先于法律", "警察权不受限制"], "a": 1, "e": "公共原则：警察权以维护公共秩序为必要，不得随意干涉。"}, {"s": "police", "c": "概述·基本原则", "ty": "judge", "q": "合法性原则只要求实体合法，不要求程序合法。", "o": ["正确", "错误"], "a": 1, "e": "错误。合法性原则包括实体合法和程序合法两方面。"}, {"s": "police", "c": "概述·基本原则", "ty": "judge", "q": "比例原则的均衡性要求行政目的所获利益重于相对人权益的损害。", "o": ["正确", "错误"], "a": 0, "e": "正确。"}, {"s": "police", "c": "概述·基本原则", "ty": "judge", "q": "公正原则要求个案不公通过执法活动纠正。", "o": ["正确", "错误"], "a": 1, "e": "错误。个案不公应通过立法纠正，不由执法纠正。"}, {"s": "police", "c": "概述·基本原则", "ty": "multi", "q": "比例原则的功能包括（ ）。", "o": ["正义功能", "规制功能", "节约功能", "秩序功能", "保护功能"], "a": [0, 1, 2, 3, 4], "e": "比例原则五个功能：正义、规制、节约、秩序、保护。"}, {"s": "police", "c": "概述·基本原则", "ty": "multi", "q": "警察行政法基本原则的作用包括（ ）。", "o": ["有利于警察法制的统一、协调和稳定", "弥补现行法律、法规的不足", "有利于警察行政法的遵守", "有利于学科理论的发展"], "a": [0, 1, 2, 3], "e": "四项作用。"}, {"s": "police", "c": "概述·基本原则", "ty": "multi", "q": "合法性原则的具体要求包括（ ）。", "o": ["职权必须基于法律授予才能存在", "职权行使应依据法律、遵守法律", "职权的授予、委托及运用必须有法律依据", "可以由领导口头授权代替法律"], "a": [0, 1, 2], "e": "前三条是合法性原则要求；领导口头授权不能代替法律。"}, {"s": "police", "c": "主体·相对人·警衔", "ty": "single", "q": "下列不具有警察行政主体资格的是（ ）。", "o": ["县公安局", "县公安局法制科", "公安派出所", "县公安局交警大队"], "a": 1, "e": "法制科属于公安局内设机构，不能以自己名义作出行为、承担责任，不具有行政主体资格。"}, {"s": "police", "c": "主体·相对人·警衔", "ty": "single", "q": "新《治安管理处罚法》下，公安派出所可以作出警告和（ ）以下罚款。", "o": ["200 元", "500 元", "1000 元", "2000 元"], "a": 2, "e": "新法：派出所可作出警告和 1000 元以下罚款。旧法为 500 元。"}, {"s": "police", "c": "主体·相对人·警衔", "ty": "single", "q": "警察行政主体的特征不包括（ ）。", "o": ["依法享有警察行政职权", "以自己的名义作出行为", "能够承担法律责任", "以警察个人名义执法"], "a": 3, "e": "行政主体是组织而不是个人。"}, {"s": "police", "c": "主体·相对人·警衔", "ty": "single", "q": "人民警察警衔最高等级是（ ）。", "o": ["一级警监", "总警监", "一级警督", "警务专员"], "a": 1, "e": "警衔五等十三级，最高为总警监、副总警监。"}, {"s": "police", "c": "主体·相对人·警衔", "ty": "single", "q": "警衔由（ ）主管。", "o": ["公安部", "司法部", "人社部", "国家安全部"], "a": 0, "e": "警衔由公安部主管。"}, {"s": "police", "c": "主体·相对人·警衔", "ty": "multi", "q": "下列具有警察行政主体资格的有（ ）。", "o": ["县级以上公安机关", "公安派出所", "公安交通管理部门", "国家移民管理部门", "公安机关法制科"], "a": [0, 1, 2, 3], "e": "前四类为警察行政主体；法制科为内设机构，不是。"}, {"s": "police", "c": "主体·相对人·警衔", "ty": "multi", "q": "警察行政相对人包括（ ）。", "o": ["公民", "法人", "其他组织", "外国人、无国籍人和外国组织"], "a": [0, 1, 2, 3], "e": "相对人范围：公民、法人、其他组织、外国人、无国籍人和外国组织。"}, {"s": "police", "c": "主体·相对人·警衔", "ty": "judge", "q": "警察个人可以成为警察行政主体。", "o": ["正确", "错误"], "a": 1, "e": "错误。行政主体是组织，不是警察个人。"}, {"s": "police", "c": "行政行为（上）", "ty": "single", "q": "警察行政行为的合法要件不包括（ ）。", "o": ["权限要件", "程序要件", "实体要件", "效率要件"], "a": 3, "e": "合法要件：权限、程序、实体。"}, {"s": "police", "c": "行政行为（上）", "ty": "single", "q": "行政主体完全无权限作出的行为（ ）。", "o": ["当然无效", "经撤销后才无效", "有效", "可补正"], "a": 0, "e": "完全无权限情形，行为当然无效；一般超越职权的，经复议或诉讼撤销后才被认定无效。"}, {"s": "police", "c": "行政行为（上）", "ty": "single", "q": "公定力与下列哪一项有关（ ）。", "o": ["合法要件", "成立要件", "执行要件", "程序要件"], "a": 1, "e": "公定力与成立要件有关，与合法要件无关；完全无权限的行为不产生公定力。"}, {"s": "police", "c": "行政行为（上）", "ty": "single", "q": "形式确定力又称（ ）。", "o": ["不可争力", "不可变更力", "拘束力", "执行力"], "a": 0, "e": "形式确定力又称不可争力，针对相对人；实质确定力又称不可变更力，针对行政主体。"}, {"s": "police", "c": "行政行为（上）", "ty": "single", "q": "实质确定力又称（ ）。", "o": ["不可争力", "不可变更力", "公定力", "拘束力"], "a": 1, "e": "实质确定力又称不可变更力。"}, {"s": "police", "c": "行政行为（上）", "ty": "single", "q": "体现信赖保护原则的行政行为效力是（ ）。", "o": ["公定力", "确定力", "拘束力", "执行力"], "a": 1, "e": "确定力体现信赖保护，包括存续保护和财产保护。"}, {"s": "police", "c": "行政行为（上）", "ty": "single", "q": "警察行政行为被撤销的法律效果是（ ）。", "o": ["自撤销时失效", "追溯至作出时无效", "自始无效", "自废止时失效"], "a": 1, "e": "撤销：追溯至作出时无效，恢复原状；造成损失依法赔偿。"}, {"s": "police", "c": "行政行为（上）", "ty": "single", "q": "警察行政行为被废止的法律效果是（ ）。", "o": ["追溯至作出时无效", "自废止时失去法律效力", "自始无效", "不产生任何影响"], "a": 1, "e": "废止：自废止时失效，造成损失予以补偿；被废止的行为一般是合法的。"}, {"s": "police", "c": "行政行为（上）", "ty": "single", "q": "拘束力的效力范围是（ ）。", "o": ["仅及于行政主体", "仅及于相对人", "及于行政主体、相对人及相关第三人", "仅及于司法机关"], "a": 2, "e": "拘束力及于行政主体和相对人，并及于与该行为有关的第三人。"}, {"s": "police", "c": "行政行为（上）", "ty": "multi", "q": "警察行政行为无效的情形包括（ ）。", "o": ["成立时具有重大、明显违法情形", "行政主体明显超越职权", "行政主体受胁迫作出", "客观上不可能实施"], "a": [0, 1, 2, 3], "e": "四种无效情形。"}, {"s": "police", "c": "行政行为（上）", "ty": "multi", "q": "警察行政行为执行力的实现方式包括（ ）。", "o": ["自行履行", "行政主体强制相对人履行", "通过非诉程序申请人民法院强制执行", "相对人拒绝即可不履行"], "a": [0, 1, 2], "e": "执行力：自行履行、强制履行（行政强制或申请法院）。"}, {"s": "police", "c": "行政行为（上）", "ty": "judge", "q": "完全无权限的行为也产生公定力。", "o": ["正确", "错误"], "a": 1, "e": "错误。完全无权限的行为不能产生公定力。"}, {"s": "police", "c": "行政行为（上）", "ty": "judge", "q": "确定力仅针对行政相对人。", "o": ["正确", "错误"], "a": 1, "e": "错误。确定力对行政主体和相对人都有约束。"}, {"s": "police", "c": "行政行为（上）", "ty": "judge", "q": "被废止的警察行政行为一般是合法的。", "o": ["正确", "错误"], "a": 0, "e": "正确。"}, {"s": "police", "c": "行政行为（下）", "ty": "single", "q": "行政命令的特征不包括（ ）。", "o": ["非处分性", "义务设定性", "处分性", "较弱的独立性"], "a": 2, "e": "行政命令特征：非处分性、义务设定性、间接强制性、较弱的独立性。"}, {"s": "police", "c": "行政行为（下）", "ty": "single", "q": "“警告”属于行政处罚中的（ ）。", "o": ["申诫罚", "财产罚", "行为罚", "人身罚"], "a": 0, "e": "申诫罚（精神罚）：警告、通报批评。"}, {"s": "police", "c": "行政行为（下）", "ty": "single", "q": "“吊销许可证”属于（ ）。", "o": ["申诫罚", "财产罚", "行为罚", "人身罚"], "a": 2, "e": "行为罚（能力罚）：责令停产停业、责令关闭、限制从业、暂扣或吊销许可证执照。"}, {"s": "police", "c": "行政行为（下）", "ty": "single", "q": "“行政拘留”属于（ ）。", "o": ["申诫罚", "财产罚", "行为罚", "人身罚"], "a": 3, "e": "人身罚（自由罚）：行政拘留、驱逐出境等。"}, {"s": "police", "c": "行政行为（下）", "ty": "single", "q": "限制人身自由的行政处罚只能由（ ）设定。", "o": ["法律", "行政法规", "地方性法规", "规章"], "a": 0, "e": "限制人身自由的行政处罚只能由法律设定。"}, {"s": "police", "c": "行政行为（下）", "ty": "single", "q": "地方性法规不得设定的行政处罚是（ ）。", "o": ["罚款", "暂扣许可证", "吊销企业营业执照", "警告"], "a": 2, "e": "地方性法规：除限制人身自由、吊销企业营业执照以外。"}, {"s": "police", "c": "行政行为（下）", "ty": "single", "q": "其他规范性文件（ ）。", "o": ["可以设定行政处罚", "可以设定罚款", "不得设定行政处罚", "可以设定警告"], "a": 2, "e": "其他规范性文件不得设定行政处罚；规章是最低位阶。"}, {"s": "police", "c": "行政行为（下）", "ty": "single", "q": "有限自然资源开发利用、公共资源配置等事项的许可属于（ ）。", "o": ["普通许可", "特许", "认可", "核准"], "a": 1, "e": "特许：有限自然资源开发利用、公共资源配置以及垄断行业市场准入。"}, {"s": "police", "c": "行政行为（下）", "ty": "single", "q": "企业设立登记属于行政许可中的（ ）。", "o": ["普通许可", "特许", "认可", "登记"], "a": 3, "e": "登记：企业或其他组织的设立等需要国家确定主体资格的事项。"}, {"s": "police", "c": "行政行为（下）", "ty": "single", "q": "下列不属于行政强制措施的是（ ）。", "o": ["查封场所、设施或财物", "扣押财物", "冻结存款、汇款", "代履行"], "a": 3, "e": "代履行属于行政强制执行中的间接强制。"}, {"s": "police", "c": "行政行为（下）", "ty": "single", "q": "行政强制执行中，通过间接手段迫使义务人履行义务，包括（ ）。", "o": ["代履行和执行罚", "查封和扣押", "警告和罚款", "冻结和划拨"], "a": 0, "e": "间接强制：代履行、执行罚。"}, {"s": "police", "c": "行政行为（下）", "ty": "single", "q": "行政法规可以设定的行政强制措施，除限制人身自由外，还可以设定（ ）。", "o": ["冻结存款、汇款", "查封、扣押", "个人自由限制", "任何强制措施"], "a": 1, "e": "行政法规：尚未制定法律且属国务院行政管理职权事项的，可设定除限制人身自由、冻结存款汇款以外的强制措施。"}, {"s": "police", "c": "行政行为（下）", "ty": "single", "q": "地方性法规可以设定的行政强制措施是（ ）。", "o": ["限制人身自由", "冻结存款、汇款", "查封、扣押", "其他所有强制措施"], "a": 2, "e": "地方性法规只能设定查封场所设施财物、扣押财物。"}, {"s": "police", "c": "行政行为（下）", "ty": "multi", "q": "可以设定行政许可的事项包括（ ）。", "o": ["普通许可", "特许", "认可", "核准", "登记"], "a": [0, 1, 2, 3, 4], "e": "可设定许可的五类事项。"}, {"s": "police", "c": "行政行为（下）", "ty": "multi", "q": "不宜或不应设定行政许可的事项包括（ ）。", "o": ["公民、组织能够自主决定的", "市场竞争机制能够有效调节的", "行业组织或中介机构能够自律管理的", "通过民事责任可以解决的"], "a": [0, 1, 2, 3], "e": "还有行政机关采用事后监督等能解决的。"}, {"s": "police", "c": "行政行为（下）", "ty": "multi", "q": "行政强制措施包括（ ）。", "o": ["限制公民人身自由", "查封场所、设施或者财物", "扣押财物", "冻结存款、汇款", "其他行政强制措施"], "a": [0, 1, 2, 3, 4], "e": "五类强制措施。"}, {"s": "police", "c": "行政行为（下）", "ty": "judge", "q": "其他规范性文件可以设定行政强制措施。", "o": ["正确", "错误"], "a": 1, "e": "错误。其他规范性文件不得设定行政强制措施。"}, {"s": "police", "c": "行政行为（下）", "ty": "judge", "q": "行政强制措施紧急程序下，执法人员应在 24 小时内向负责人报告并补办批准手续。", "o": ["正确", "错误"], "a": 0, "e": "正确。"}, {"s": "police", "c": "行政行为（下）", "ty": "judge", "q": "行政强制措施应由两名以上行政执法人员实施。", "o": ["正确", "错误"], "a": 0, "e": "正确。一般程序要求。"}, {"s": "police", "c": "程序·监督", "ty": "single", "q": "办案人员是本案当事人的近亲属，应当（ ）。", "o": ["回避", "继续办理", "由领导决定是否回避", "先办完再补办手续"], "a": 0, "e": "应当回避情形：当事人或近亲属、利害关系、其他关系可能影响公正处理。"}, {"s": "police", "c": "程序·监督", "ty": "single", "q": "回避的提出方式不包括（ ）。", "o": ["自行回避", "申请回避", "指令回避", "指定管辖"], "a": 3, "e": "回避三种方式：自行、申请、指令。"}, {"s": "police", "c": "程序·监督", "ty": "single", "q": "说明理由制度中需要说明的内容不包括（ ）。", "o": ["事实原因", "法律原因", "裁量权行使的关键考虑因素", "执法人员的家庭情况"], "a": 3, "e": "说明理由：事实原因、法律原因、裁量考虑因素。"}, {"s": "police", "c": "程序·监督", "ty": "multi", "q": "警察行政程序五项基本制度包括（ ）。", "o": ["表明身份制度", "听取意见制度", "回避制度", "说明理由制度", "时效制度"], "a": [0, 1, 2, 3, 4], "e": "五项基本制度。"}, {"s": "police", "c": "程序·监督", "ty": "multi", "q": "属于警察行政执法外部监督的有（ ）。", "o": ["权力机关监督", "行政机关监督（监察、审计、复议）", "司法机关监督", "公民和社会团体监督"], "a": [0, 1, 2, 3], "e": "外部监督还包括监察机关、新闻媒体。"}, {"s": "police", "c": "程序·监督", "ty": "judge", "q": "时效制度只约束行政相对人，不约束行政主体。", "o": ["正确", "错误"], "a": 1, "e": "错误。时效对行政主体和相对人双方都有约束。"}, {"s": "police", "c": "程序·监督", "ty": "judge", "q": "警务督察部门属于外部监督。", "o": ["正确", "错误"], "a": 1, "e": "错误。警务督察属于内部监督。"}, {"s": "police", "c": "救济", "ty": "single", "q": "行政复议申请的期限一般为（ ）。", "o": ["30 日", "60 日", "90 日", "6 个月"], "a": 1, "e": "行政复议申请期限为 60 日（特殊情况可延长 30 日）。"}, {"s": "police", "c": "救济", "ty": "single", "q": "行政复议机关对申请的受理审查期限是（ ）。", "o": ["3 日", "5 日", "7 日", "10 日"], "a": 1, "e": "5 日内进行审查。"}, {"s": "police", "c": "救济", "ty": "single", "q": "行政复议机关作出复议决定的期限一般为（ ）。", "o": ["30 日", "60 日", "90 日", "6 个月"], "a": 1, "e": "收到申请之日起 60 日内作出，可延长 30 日。"}, {"s": "police", "c": "救济", "ty": "single", "q": "对公安部作出的具体行政行为不服，应向（ ）申请行政复议。", "o": ["国务院", "公安部", "最高人民法院", "全国人大常委会"], "a": 1, "e": "对公安部行为不服，向公安部申请复议。"}, {"s": "police", "c": "救济", "ty": "single", "q": "对公安派出所作出的行政行为不服，向（ ）申请复议。", "o": ["上一级公安机关", "设立该派出所的公安机关", "同级人民政府", "省公安厅"], "a": 1, "e": "对派出所行为不服，向设立它的公安机关申请复议。"}, {"s": "police", "c": "救济", "ty": "single", "q": "对公安交通警察大队作出的行政行为不服，可以向（ ）申请复议。", "o": ["同级人民政府", "其上一级公安交通管理机构", "公安厅", "公安部"], "a": 1, "e": "对交警支队、大队行为不服，可向上一级公安交通管理机构申请复议。"}, {"s": "police", "c": "救济", "ty": "single", "q": "复议机关维持原行政行为的，行政诉讼的被告是（ ）。", "o": ["原机关和复议机关共同被告", "复议机关", "原机关", "原机关或复议机关任选其一"], "a": 0, "e": "复议维持：原机关和复议机关是共同被告；复议改变：复议机关为被告。"}, {"s": "police", "c": "救济", "ty": "single", "q": "复议机关改变原行政行为的，行政诉讼的被告是（ ）。", "o": ["复议机关", "原机关", "复议机关和原机关", "原机关和复议机关的共同上级"], "a": 0, "e": "复议改变：复议机关为被告。"}, {"s": "police", "c": "救济", "ty": "single", "q": "复议机关在法定期限内未作复议决定，当事人起诉原行政行为的，被告是（ ）。", "o": ["复议机关", "原机关", "原机关和复议机关", "人民法院"], "a": 1, "e": "起诉原行为的，原机关为被告；起诉复议机关不作为的，复议机关为被告。"}, {"s": "police", "c": "救济", "ty": "single", "q": "国家赔偿的归责原则是（ ）。", "o": ["违法原则", "过错原则", "无过错原则", "公平原则"], "a": 0, "e": "行政赔偿的归责原则是违法原则。"}, {"s": "police", "c": "救济", "ty": "single", "q": "受行政机关委托的组织在行使受委托职权时侵权的，赔偿义务机关是（ ）。", "o": ["受委托的组织", "委托的行政机关", "两者共同", "国家财政部门"], "a": 1, "e": "受委托的组织或个人侵权的，委托行政机关为赔偿义务机关。"}, {"s": "police", "c": "救济", "ty": "single", "q": "经复议的案件，复议机关的决定加重损害的，对加重部分由（ ）赔偿。", "o": ["最初造成侵权的机关", "复议机关", "两者共同", "复议机关和最初机关共同"], "a": 1, "e": "最初侵权的机关为义务机关，复议机关对加重部分履行赔偿义务。"}, {"s": "police", "c": "救济", "ty": "multi", "q": "不能申请行政复议的事项包括（ ）。", "o": ["行政法规和规章", "行政机关内部行政行为", "对民事纠纷的调解", "对刑事强制措施、刑事侦查措施不服", "对交通事故处理中鉴定意见不服"], "a": [0, 1, 2, 3, 4], "e": "均属于不可申请复议的事项。"}, {"s": "police", "c": "救济", "ty": "judge", "q": "行政复议既审查行政行为的合法性，也审查合理性。", "o": ["正确", "错误"], "a": 0, "e": "正确。"}, {"s": "police", "c": "救济", "ty": "judge", "q": "复议机关在法定期限内未作出复议决定，当事人起诉复议机关不作为的，复议机关为被告。", "o": ["正确", "错误"], "a": 0, "e": "正确。"}, {"s": "police", "c": "治安处罚（上）", "ty": "single", "q": "治安管理处罚的种类不包括（ ）。", "o": ["警告", "罚款", "行政拘留", "罚金"], "a": 3, "e": "罚金是刑罚，不是治安管理处罚。治安处罚：警告、罚款、行政拘留、吊销许可证、限制出境和驱逐出境。"}, {"s": "police", "c": "治安处罚（上）", "ty": "single", "q": "行政拘留合并执行的最长期限是（ ）。", "o": ["15 日", "20 日", "30 日", "60 日"], "a": 1, "e": "合并执行最长不超过 20 日。"}, {"s": "police", "c": "治安处罚（上）", "ty": "single", "q": "违反治安管理行为的追究时效是（ ）。", "o": ["3 个月", "6 个月", "1 年", "2 年"], "a": 1, "e": "追究时效 6 个月。"}, {"s": "police", "c": "治安处罚（上）", "ty": "single", "q": "已满 14 周岁不满 18 周岁的人违反治安管理的，应当（ ）。", "o": ["不予处罚", "从轻或者减轻处罚", "从重处罚", "一律不予处罚"], "a": 1, "e": "已满 14 不满 18 周岁：从轻或者减轻处罚；不满 14 周岁：不予处罚，责令监护人严加管教。"}, {"s": "police", "c": "治安处罚（上）", "ty": "single", "q": "不满 14 周岁的人违反治安管理的（ ）。", "o": ["从轻处罚", "不予处罚，责令监护人严加管教", "减轻处罚", "可以从轻处罚"], "a": 1, "e": "不满 14 周岁：不予处罚，责令监护人严加管教。"}, {"s": "police", "c": "治安处罚（上）", "ty": "single", "q": "盲人或者又聋又哑的人违反治安管理的（ ）。", "o": ["应当从重处罚", "可以从轻、减轻或者不予处罚", "一律不予处罚", "应当减轻处罚"], "a": 1, "e": "盲人、又聋又哑的人：可以从轻、减轻或者不予处罚。"}, {"s": "police", "c": "治安处罚（上）", "ty": "single", "q": "治安管理处罚中，治安调解达成协议的，（ ）。", "o": ["不予处罚", "从轻处罚", "减轻处罚", "仍应处罚"], "a": 0, "e": "经公安机关调解达成协议的，不予处罚。"}, {"s": "police", "c": "治安处罚（上）", "ty": "single", "q": "治安调解不适用下列哪种情形（ ）。", "o": ["因民间纠纷引起的打架斗殴", "损毁他人财物", "情节较轻的违反治安管理行为", "雇凶打架、结伙斗殴"], "a": 3, "e": "治安调解适用于因民间纠纷引起、情节较轻的行为；雇凶结伙等不适用。"}, {"s": "police", "c": "治安处罚（上）", "ty": "single", "q": "新《治安管理处罚法》下，当场作出治安管理处罚决定适用于警告或者（ ）以下罚款。", "o": ["200 元", "300 元", "500 元", "1000 元"], "a": 2, "e": "新法第 119 条：违法事实清楚、证据确凿，处警告或者 500 元以下罚款的，可以当场作出治安管理处罚决定。"}, {"s": "police", "c": "治安处罚（上）", "ty": "single", "q": "精神病人、智力残疾人在不能辨认或者不能控制自己行为的时候违反治安管理的（ ）。", "o": ["应当处罚", "从轻处罚", "不予处罚，责令监护人加强看护管理和治疗", "减轻处罚"], "a": 2, "e": "不予处罚，责令监护人加强看护管理和治疗；精神正常时违反的应当处罚。"}, {"s": "police", "c": "治安处罚（上）", "ty": "multi", "q": "不执行行政拘留的四种人包括（ ）。", "o": ["已满 14 周岁不满 16 周岁的", "已满 16 周岁不满 18 周岁，初次违反治安管理的", "70 周岁以上的", "怀孕或者哺乳自己不满 1 周岁婴儿的"], "a": [0, 1, 2, 3], "e": "四种情形；情节严重、影响恶劣或一年内二次以上违反的，不受限制。"}, {"s": "police", "c": "治安处罚（上）", "ty": "multi", "q": "可以从重处罚的情形包括（ ）。", "o": ["有较严重后果的", "教唆、胁迫、诱骗他人违反治安管理的", "对报案人、控告人、举报人、证人打击报复的", "六个月内曾受过治安管理处罚的"], "a": [0, 1, 2, 3], "e": "四种从重情形。"}, {"s": "police", "c": "治安处罚（上）", "ty": "multi", "q": "应当给予治安管理处罚的情形包括（ ）。", "o": ["经调解未达成协议或达成协议后不履行的", "精神正常时违反治安管理的精神病人", "醉酒的人违反治安管理", "不满 14 周岁的人违反治安管理"], "a": [0, 1, 2], "e": "不满 14 周岁不予处罚。"}, {"s": "police", "c": "治安处罚（上）", "ty": "judge", "q": "醉酒的人违反治安管理的，不予处罚。", "o": ["正确", "错误"], "a": 1, "e": "错误。醉酒的人违反治安管理的，应当给予处罚。"}, {"s": "police", "c": "治安处罚（上）", "ty": "judge", "q": "治安调解达成协议后，当事人不履行的，公安机关应当依法处罚，并告知当事人可以就民事争议向人民法院提起民事诉讼。", "o": ["正确", "错误"], "a": 0, "e": "正确。"}, {"s": "police", "c": "治安处罚（下）", "ty": "single", "q": "公安机关传唤后询问查证的时间一般不得超过（ ）。", "o": ["4 小时", "8 小时", "12 小时", "24 小时"], "a": 1, "e": "一般不超过 8 小时；情况复杂、依法可能适用行政拘留的不超过 24 小时。"}, {"s": "police", "c": "治安处罚（下）", "ty": "single", "q": "情况复杂、可能适用行政拘留的，询问查证时间不得超过（ ）。", "o": ["8 小时", "12 小时", "24 小时", "48 小时"], "a": 2, "e": "情况复杂、依法可能适用行政拘留的，不超过 24 小时。"}, {"s": "police", "c": "治安处罚（下）", "ty": "single", "q": "继续盘问的时间一般不超过 24 小时，特殊情况经批准可延长至（ ）。", "o": ["36 小时", "48 小时", "72 小时", "96 小时"], "a": 1, "e": "继续盘问：24 小时，特殊情况经县级以上公安机关批准可延长至 48 小时。"}, {"s": "police", "c": "治安处罚（下）", "ty": "single", "q": "口头传唤适用于（ ）。", "o": ["任何违反治安管理行为人", "现场发现的违反治安管理行为人", "所有嫌疑人", "有固定住所的人"], "a": 1, "e": "对现场发现的违反治安管理行为人，人民警察出示工作证件可以口头传唤，并在笔录中注明。"}, {"s": "police", "c": "治安处罚（下）", "ty": "single", "q": "适用简易程序的条件不包括（ ）。", "o": ["事实清楚、证据确凿", "有法定依据", "数额较小的罚款和警告", "可能适用行政拘留"], "a": 3, "e": "简易程序适用于事实清楚、证据确凿、有法定依据、数额较小的罚款和警告。"}, {"s": "police", "c": "治安处罚（下）", "ty": "single", "q": "申请暂缓执行行政拘留的前提条件是（ ）。", "o": ["被处罚人表示不服", "申请行政复议或提起行政诉讼", "交纳保证金", "提供担保人"], "a": 1, "e": "申请复议或提起诉讼是暂缓执行的前提。"}, {"s": "police", "c": "治安处罚（下）", "ty": "single", "q": "暂缓执行行政拘留的保证金标准是（ ）。", "o": ["每日 100 元", "每日 200 元", "每日 300 元", "每日 500 元"], "a": 1, "e": "保证金按每日行政拘留 200 元的标准交纳。"}, {"s": "police", "c": "治安处罚（下）", "ty": "single", "q": "暂缓执行行政拘留的保证金应在收到后（ ）内交指定银行账户。", "o": ["1 日", "2 日", "3 日", "7 日"], "a": 2, "e": "银行非营业时间先行收取的，应在 3 日内存入指定账户。"}, {"s": "police", "c": "治安处罚（下）", "ty": "multi", "q": "适用快速办理程序的条件包括（ ）。", "o": ["不适用简易程序", "案件事实清楚", "违法嫌疑人自愿认错认罚", "对违法事实和法律适用没有异议", "书面同意快速办理"], "a": [0, 1, 2, 3, 4], "e": "五项条件同时具备。"}, {"s": "police", "c": "治安处罚（下）", "ty": "multi", "q": "不得扣押或者扣留的物品包括（ ）。", "o": ["与案件无关的物品", "公民个人及其扶养家属的生活必需品", "被侵害人或者善意第三人合法占有的财产", "违禁物品"], "a": [0, 1, 2], "e": "前三项不得扣押；违禁物品应当扣押。"}, {"s": "police", "c": "治安处罚（下）", "ty": "multi", "q": "暂缓执行行政拘留的担保人应当具备的条件包括（ ）。", "o": ["与本案无牵连", "享有政治权利，人身自由未受到限制", "在当地有常住户口和固定住所", "有能力履行担保义务"], "a": [0, 1, 2, 3], "e": "四项担保条件。"}, {"s": "police", "c": "治安处罚（下）", "ty": "judge", "q": "当事人对治安管理处罚决定申请行政复议或者提起行政诉讼的，处罚停止执行。", "o": ["正确", "错误"], "a": 1, "e": "错误。治安管理处罚执行实行申诉不停止执行原则。"}, {"s": "police", "c": "治安处罚（下）", "ty": "judge", "q": "行政拘留处罚决定被撤销时，公安机关应当退还已收取的保证金。", "o": ["正确", "错误"], "a": 0, "e": "正确。"}, {"s": "maogai", "c": "专题一 导论", "ty": "single", "q": "马克思主义中国化时代化第一次历史性飞跃产生的理论成果是（ ）。", "o": ["毛泽东思想", "邓小平理论", "“三个代表”重要思想", "科学发展观"], "a": 0, "e": "毛泽东思想是马克思主义中国化时代化第一次历史性飞跃的理论成果。"}, {"s": "maogai", "c": "专题一 导论", "ty": "single", "q": "马克思主义中国化时代化，就是坚持把马克思主义基本原理同中国具体实际相结合、同（ ）相结合。", "o": ["中国传统文化", "中华优秀传统文化", "世界文明成果", "民族特色文化"], "a": 1, "e": "两个结合：同中国具体实际相结合、同中华优秀传统文化相结合。"}, {"s": "maogai", "c": "专题一 导论", "ty": "single", "q": "毛泽东思想被确立为党的指导思想是在（ ）。", "o": ["党的六大", "党的七大", "党的八大", "遵义会议"], "a": 1, "e": "1945年党的七大把毛泽东思想确立为党的指导思想。"}, {"s": "maogai", "c": "专题二 毛泽东思想", "ty": "single", "q": "毛泽东思想的活的灵魂是（ ）。", "o": ["解放思想、实事求是、与时俱进", "实事求是、群众路线、独立自主", "理论联系实际、密切联系群众、批评与自我批评", "独立自主、自力更生、艰苦奋斗"], "a": 1, "e": "毛泽东思想活的灵魂：实事求是、群众路线、独立自主。"}, {"s": "maogai", "c": "专题二 毛泽东思想", "ty": "single", "q": "毛泽东思想开始萌芽的标志是（ ）。", "o": ["新民主主义革命基本思想的提出", "农村包围城市道路的确立", "新民主主义革命总路线的提出", "《论十大关系》的发表"], "a": 0, "e": "大革命时期，新民主主义革命基本思想的提出标志着毛泽东思想开始萌芽。"}, {"s": "maogai", "c": "专题二 毛泽东思想", "ty": "single", "q": "毛泽东思想初步形成的标志是（ ）。", "o": ["新民主主义革命基本思想的提出", "农村包围城市、武装夺取政权道路的确立", "新民主主义革命总路线的提出", "人民民主专政理论的提出"], "a": 1, "e": "土地革命战争时期，农村包围城市、武装夺取政权道路的确立，标志着毛泽东思想的初步形成。"}, {"s": "maogai", "c": "专题三 新民主主义革命理论", "ty": "single", "q": "新民主主义革命总路线的内容是（ ）。", "o": ["无产阶级领导的，人民大众的，反对帝国主义、封建主义和官僚资本主义的革命", "无产阶级领导的社会主义革命", "资产阶级领导的民主革命", "农民阶级领导的土地革命"], "a": 0, "e": "新民主主义革命总路线：无产阶级领导的，人民大众的，反对帝国主义、封建主义和官僚资本主义的革命。"}, {"s": "maogai", "c": "专题三 新民主主义革命理论", "ty": "single", "q": "新民主主义革命的领导力量是（ ）。", "o": ["资产阶级", "无产阶级及其政党", "农民阶级", "城市小资产阶级"], "a": 1, "e": "中国无产阶级及其政党是新民主主义革命的领导力量。"}, {"s": "maogai", "c": "专题三 新民主主义革命理论", "ty": "single", "q": "新民主主义革命的道路是（ ）。", "o": ["农村包围城市、武装夺取政权", "城市中心论", "和平过渡", "议会斗争"], "a": 0, "e": "农村包围城市、武装夺取政权是中国革命道路。"}, {"s": "maogai", "c": "专题三 新民主主义革命理论", "ty": "single", "q": "毛泽东把统一战线、武装斗争、党的建设称为党战胜敌人的三个（ ）。", "o": ["法宝", "主要矛盾", "基本纲领", "活的灵魂"], "a": 0, "e": "统一战线、武装斗争、党的建设是党战胜敌人的三大法宝。"}, {"s": "maogai", "c": "专题三 新民主主义革命理论", "ty": "single", "q": "新民主主义的文化纲领是（ ）。", "o": ["无产阶级领导的、人民大众的、民族的科学的大众的文化", "全盘西化的文化", "封建主义文化", "资本主义文化"], "a": 0, "e": "新民主主义文化纲领：民族的、科学的、大众的文化。"}, {"s": "maogai", "c": "专题四 社会主义改造理论", "ty": "single", "q": "过渡时期总路线的主要内容是（ ）。", "o": ["“一化三改”", "“两步走”", "“三大改造”", "“一纲四目”"], "a": 0, "e": "过渡时期总路线是一化三改：社会主义工业化，以及对农业、手工业、资本主义工商业的社会主义改造。"}, {"s": "maogai", "c": "专题四 社会主义改造理论", "ty": "single", "q": "对资本主义工商业改造采取的方式是（ ）。", "o": ["没收", "和平赎买", "强制征收", "合作化"], "a": 1, "e": "对资本主义工商业实行和平赎买，采取国家资本主义形式逐步改造。"}, {"s": "maogai", "c": "专题四 社会主义改造理论", "ty": "single", "q": "我国社会主义制度基本确立的标志是（ ）。", "o": ["中华人民共和国成立", "社会主义改造基本完成", "党的八大召开", "十一届三中全会"], "a": 1, "e": "1956年社会主义改造基本完成，标志着我国社会主义基本制度确立。"}, {"s": "maogai", "c": "专题五 社会主义建设道路初步探索", "ty": "single", "q": "毛泽东提出正确认识和处理社会主义社会矛盾，认为社会主义社会的主要矛盾是（ ）。", "o": ["人民对于经济文化迅速发展的需要同当前经济文化不能满足人民需要状况之间的矛盾", "无产阶级和资产阶级的矛盾", "人民内部矛盾", "生产力与生产关系的矛盾"], "a": 0, "e": "党的八大指出主要矛盾是人民对于经济文化迅速发展的需要同当前经济文化不能满足人民需要状况之间的矛盾。"}, {"s": "maogai", "c": "专题五 社会主义建设道路初步探索", "ty": "single", "q": "走中国工业化道路，毛泽东提出的总方针是（ ）。", "o": ["以农业为基础、以工业为主导，以农轻重为序", "优先发展重工业", "以工业为基础", "大炼钢铁"], "a": 0, "e": "以农业为基础、以工业为主导，以农轻重为序发展国民经济的总方针。"}, {"s": "maogai", "c": "专题五 社会主义建设道路初步探索", "ty": "single", "q": "“四个现代化”是指（ ）。", "o": ["工业、农业、国防和科学技术现代化", "农业、工业、国防和商业现代化", "工业、农业、交通和国防现代化", "农业、工业、教育、科技现代化"], "a": 0, "e": "四个现代化：现代农业、现代工业、现代国防、现代科学技术。"}, {"s": "maogai", "c": "专题七 邓小平理论", "ty": "single", "q": "邓小平理论首要的基本理论问题是（ ）。", "o": ["什么是社会主义、怎样建设社会主义", "建设什么样的党、怎样建设党", "实现什么样的发展、怎样发展", "新时代坚持和发展什么样的中国特色社会主义"], "a": 0, "e": "邓小平理论首要的基本理论问题是“什么是社会主义、怎样建设社会主义”。"}, {"s": "maogai", "c": "专题七 邓小平理论", "ty": "single", "q": "社会主义的本质是（ ）。", "o": ["解放生产力，发展生产力，消灭剥削，消除两极分化，最终达到共同富裕", "公有制和按劳分配", "计划经济", "人民当家作主"], "a": 0, "e": "邓小平概括的社会主义本质。"}, {"s": "maogai", "c": "专题七 邓小平理论", "ty": "single", "q": "邓小平理论的精髓是（ ）。", "o": ["解放思想、实事求是", "实事求是、群众路线", "改革、开放", "独立自主、自力更生"], "a": 0, "e": "解放思想、实事求是是邓小平理论的精髓。"}, {"s": "maogai", "c": "专题七 邓小平理论", "ty": "single", "q": "党在社会主义初级阶段的基本路线是（ ）。", "o": ["一个中心、两个基本点", "“三步走”战略", "“两手抓，两手都要硬”", "共同富裕"], "a": 0, "e": "基本路线：以经济建设为中心，坚持四项基本原则、坚持改革开放（一个中心、两个基本点）。"}, {"s": "maogai", "c": "专题七 邓小平理论", "ty": "single", "q": "“一国两制”的核心是（ ）。", "o": ["坚持一个中国", "两制并存", "高度自治", "寄希望于台湾人民"], "a": 0, "e": "“一国两制”基本内容的第一条是坚持一个中国。"}, {"s": "maogai", "c": "专题二 毛泽东思想", "ty": "multi", "q": "毛泽东思想活的灵魂包括（ ）。", "o": ["实事求是", "群众路线", "独立自主", "改革开放"], "a": [0, 1, 2], "e": "毛泽东思想活的灵魂：实事求是、群众路线、独立自主。"}, {"s": "maogai", "c": "专题三 新民主主义革命理论", "ty": "multi", "q": "新民主主义革命的对象包括（ ）。", "o": ["帝国主义", "封建主义", "官僚资本主义", "民族资本主义"], "a": [0, 1, 2], "e": "新民主主义革命的对象是帝国主义、封建主义、官僚资本主义。"}, {"s": "maogai", "c": "专题三 新民主主义革命理论", "ty": "multi", "q": "新民主主义革命的动力包括（ ）。", "o": ["无产阶级", "农民阶级", "城市小资产阶级", "民族资产阶级"], "a": [0, 1, 2, 3], "e": "动力：无产阶级、农民阶级、城市小资产阶级、民族资产阶级。"}, {"s": "maogai", "c": "专题三 新民主主义革命理论", "ty": "multi", "q": "新民主主义革命的三大法宝是（ ）。", "o": ["统一战线", "武装斗争", "党的建设", "土地革命"], "a": [0, 1, 2], "e": "三大法宝：统一战线、武装斗争、党的建设。"}, {"s": "maogai", "c": "专题四 社会主义改造理论", "ty": "multi", "q": "对资本主义工商业改造的国家资本主义形式包括（ ）。", "o": ["委托加工、计划订货", "统购包销", "经销代销", "公私合营"], "a": [0, 1, 2, 3], "e": "由低级到高级的国家资本主义形式。"}, {"s": "maogai", "c": "专题五 社会主义建设道路初步探索", "ty": "multi", "q": "社会主义建设道路初步探索的重要理论成果包括（ ）。", "o": ["调动一切积极因素为社会主义事业服务", "正确认识和处理社会主义社会矛盾", "走中国工业化道路", "社会主义市场经济理论"], "a": [0, 1, 2], "e": "社会主义市场经济理论是邓小平理论的内容。"}, {"s": "maogai", "c": "专题七 邓小平理论", "ty": "multi", "q": "邓小平理论的主要内容有（ ）。", "o": ["社会主义初级阶段理论和党的基本路线", "社会主义改革开放理论", "社会主义市场经济理论", "“一国两制”与祖国统一"], "a": [0, 1, 2, 3], "e": "邓小平理论主要内容包括上述各项。"}, {"s": "maogai", "c": "专题二 毛泽东思想", "ty": "judge", "q": "毛泽东思想就是毛泽东个人的思想。", "o": ["正确", "错误"], "a": 1, "e": "错误。毛泽东思想是被实践证明了的关于中国革命和建设的正确的理论原则和经验总结，是中国共产党集体智慧的结晶。"}, {"s": "maogai", "c": "专题三 新民主主义革命理论", "ty": "judge", "q": "新民主主义革命的性质是无产阶级社会主义革命。", "o": ["正确", "错误"], "a": 1, "e": "错误。新民主主义革命的性质是资产阶级民主主义革命，前途是社会主义。"}, {"s": "maogai", "c": "专题四 社会主义改造理论", "ty": "judge", "q": "新民主主义社会是一个独立的社会形态。", "o": ["正确", "错误"], "a": 1, "e": "错误。新民主主义社会是一个过渡性的社会形态。"}, {"s": "maogai", "c": "专题五 社会主义建设道路初步探索", "ty": "judge", "q": "毛泽东提出社会主义社会存在敌我矛盾和人民内部矛盾两类不同性质的矛盾。", "o": ["正确", "错误"], "a": 0, "e": "正确。分别采用专政和民主的方法解决。"}, {"s": "maogai", "c": "专题七 邓小平理论", "ty": "judge", "q": "计划经济和市场经济是区分社会主义和资本主义的标志。", "o": ["正确", "错误"], "a": 1, "e": "错误。计划经济和市场经济不是社会制度的标志，计划和市场都是经济手段。"}, {"s": "djs", "c": "道路与分级", "ty": "single", "q": "连接各城镇、乡村和工矿基地之间，主要供汽车行驶的郊外道路是（ ）。", "o": ["城市道路", "公路", "厂矿道路", "乡村道路"], "a": 1, "e": "公路的定义。"}, {"s": "djs", "c": "道路与分级", "ty": "single", "q": "城市道路功能等级中，设计速度为 80-100km/h 的是（ ）。", "o": ["I 级快速路", "I 级主干路", "次干路", "I 级支路"], "a": 0, "e": "表 2-1：快速路 I 级 80-100km/h。"}, {"s": "djs", "c": "道路与分级", "ty": "single", "q": "表 2-1 中，次干路的设计速度范围是（ ）。", "o": ["20-30km/h", "30-50km/h", "40-60km/h", "60-80km/h"], "a": 1, "e": "次干路 30-50km/h，高峰小时服务交通量 300-2000pcu。"}, {"s": "djs", "c": "道路与分级", "ty": "multi", "q": "城市道路网布局结构型式包括（ ）。", "o": ["方格网式", "环形放射式", "自由式", "混合式", "链式"], "a": [0, 1, 2, 3, 4], "e": "五种：方格网式、环形放射式、自由式、混合式、链式。"}, {"s": "djs", "c": "道路与分级", "ty": "single", "q": "以一条主干路为轴、两侧支路接入、顺应带状地形的路网型式是（ ）。", "o": ["方格网式", "环形放射式", "自由式", "链式"], "a": 3, "e": "链式道路网（带状、鱼骨式）。"}, {"s": "djs", "c": "平纵横几何", "ty": "single", "q": "超高横坡的计算公式是（ ）。", "o": ["i = V²/(127R) − μ", "i = V²/(254R) − μ", "i = V²/(127R) + μ", "i = V/(127R) − μ"], "a": 0, "e": "超高：i超 = V²/(127R) − μ。"}, {"s": "djs", "c": "平纵横几何", "ty": "single", "q": "双车道公路曲线加宽值的公式是（ ）。", "o": ["e = L²/R + 0.1V/√R", "e = L²/(2R) + 0.05V/√R", "e = L²/R + 0.05V/√R", "e = L²/(2R) + 0.1V/√R"], "a": 0, "e": "双车道 e = L²/R + 0.1V/√R；单车道 e = L²/(2R) + 0.05V/√R。"}, {"s": "djs", "c": "平纵横几何", "ty": "single", "q": "从直线段双向路拱断面逐渐过渡到曲线单向超高横坡的区段称为（ ）。", "o": ["超高", "超高缓和段", "加宽", "合成坡度"], "a": 1, "e": "超高缓和段。"}, {"s": "djs", "c": "平纵横几何", "ty": "single", "q": "缓和曲线的作用不包括（ ）。", "o": ["使曲率连续变化", "使离心加速度逐渐变化", "作为超高和加宽的缓和段", "增加路面抗滑能力"], "a": 3, "e": "缓和曲线作用四条：曲率连续、离心加速度渐变、超高加宽缓和段、增加线形美观。"}, {"s": "djs", "c": "平纵横几何", "ty": "multi", "q": "平、纵线形组合的设计原则包括（ ）。", "o": ["视觉上自然引导驾驶人视线，保持视觉连续性", "平纵线形技术指标大小均衡", "选择得当的合成坡度，利于路面排水和行车安全", "与自然环境和景观的配合与协调"], "a": [0, 1, 2, 3], "e": "四条原则。"}, {"s": "djs", "c": "平纵横几何", "ty": "judge", "q": "平纵线形组合中，凸形竖曲线顶部接小半径平曲线容易导致视距不足。", "o": ["正确", "错误"], "a": 0, "e": "正确。凸形竖曲线顶部视距差，接小半径平曲线时看不见前方线形和对向来车。"}, {"s": "djs", "c": "城市横断面", "ty": "single", "q": "中间带由（ ）组成。", "o": ["中央分隔带及两侧左侧路缘带", "两侧人行道", "非机动车道", "绿化带和路肩"], "a": 0, "e": "中间带：中央分隔带及两侧左侧路缘带。"}, {"s": "djs", "c": "城市横断面", "ty": "single", "q": "三幅路（三块板）横断面的特点是（ ）。", "o": ["机非混行", "对向分隔、机非混行", "机非分行、对向机动车同幅", "对向机动车也分隔"], "a": 2, "e": "三块板：两条分隔带使机非分行，机动车居中、非机动车在两侧。"}, {"s": "djs", "c": "城市横断面", "ty": "single", "q": "适用于车速高、单向机动车道2条以上、非机动车较多道路的横断面是（ ）。", "o": ["单幅路", "两幅路", "三幅路", "四幅路"], "a": 3, "e": "四幅路（四块板）。"}, {"s": "djs", "c": "城市横断面", "ty": "multi", "q": "路肩的作用包括（ ）。", "o": ["供发生故障的车辆临时停放", "保护和支撑路面结构", "增加驾驶人行车安全与舒适感", "为道路养护作业、埋设地下管线提供场地"], "a": [0, 1, 2, 3], "e": "还有增加公路美观。"}, {"s": "djs", "c": "视距", "ty": "single", "q": "汽车发现前方障碍物后，从开始反应到制动停车所需的最短距离是（ ）。", "o": ["停车视距", "会车视距", "超车视距", "视距三角形"], "a": 0, "e": "停车视距。"}, {"s": "djs", "c": "视距", "ty": "single", "q": "交叉口视距三角形内障碍物的高度不应超过（ ）。", "o": ["1.0m", "1.2m", "1.5m", "2.0m"], "a": 1, "e": "视距范围内障碍物高度不应超过1.2m。"}, {"s": "djs", "c": "视距", "ty": "single", "q": "弯道视距保证的方法是（ ）。", "o": ["清除横净距内的障碍物", "增加车道数", "设置人行横道", "提高路面等级"], "a": 0, "e": "消除视距区段内侧横净距内的障碍物，或加大半径、设凸面镜等。"}, {"s": "djs", "c": "交通标志", "ty": "single", "q": "警告标志的颜色、形状是（ ）。", "o": ["黄底黑边黑图案、等边三角形", "白底红圈红杠黑图案、圆形", "蓝底白图案、方形", "绿底白字、长方形"], "a": 0, "e": "警告标志：黄底黑边黑图案、等边三角形。"}, {"s": "djs", "c": "交通标志", "ty": "single", "q": "禁令标志的颜色、形状是（ ）。", "o": ["黄底黑边黑图案、等边三角形", "白底红圈红杠黑图案、圆形或顶角向下三角形", "蓝底白图案", "绿底白字"], "a": 1, "e": "禁令标志：白底红圈红杠黑图案，圆形或顶角向下三角形。"}, {"s": "djs", "c": "交通标线", "ty": "single", "q": "交通标线按功能分为（ ）。", "o": ["警告标线、指示标线、禁止标线", "纵向标线、横向标线", "白色标线、黄色标线", "实线、虚线"], "a": 0, "e": "按功能分：警告标线、指示标线、禁止标线。"}, {"s": "djs", "c": "交通标线", "ty": "single", "q": "人行横道的间距宜为（ ）。", "o": ["100-150m", "150-200m", "250-300m", "400-500m"], "a": 2, "e": "人行横道间距宜250-300m。"}, {"s": "djs", "c": "交通标线", "ty": "single", "q": "人行横道长度大于 16m 时应设置行人二次过街安全岛，宽度不应小于（ ）。", "o": ["1.0m", "1.5m", "2.0m", "2.5m"], "a": 2, "e": "宽度不应小于2.0m，困难情况下不应小于1.5m。"}, {"s": "djs", "c": "平面交叉口", "ty": "single", "q": "交叉口最小间距一般不宜小于（ ）。", "o": ["100m", "150m", "200m", "300m"], "a": 1, "e": "交叉口最小间距不宜小于150m。"}, {"s": "djs", "c": "平面交叉口", "ty": "single", "q": "斜交交叉口的交叉角应大于或等于（ ）。", "o": ["30°", "45°", "60°", "90°"], "a": 1, "e": "斜交时交叉角应≥45°。"}, {"s": "djs", "c": "平面交叉口", "ty": "multi", "q": "交叉口型式选择和设计的原则包括（ ）。", "o": ["尽量选用接近90°的十字形或T字形", "避免或简化畸形交叉和多路交叉", "桥梁、隧道两端不宜设置平面交叉口", "交叉口间距不宜小于150m"], "a": [0, 1, 2, 3], "e": "还包括主流交通线形顺直、避免错位交叉等。"}, {"s": "djs", "c": "交通标线", "ty": "single", "q": "潮汐车道起点前设置警告标志的位置是（ ）。", "o": ["100m、50m、20m", "200m、150m、50m", "300m、200m、100m", "500m、300m、100m"], "a": 1, "e": "起点前200m、150m、50m设警告标志。"}, {"s": "djs", "c": "交通标线", "ty": "judge", "q": "潮汐车道方向改变时，应先进行车道清空。", "o": ["正确", "错误"], "a": 0, "e": "正确。应先设合理清空时间、分段清空，清空阶段禁止车辆进入。"}, {"s": "djs", "c": "其他设施", "ty": "single", "q": "护栏的功能不包括（ ）。", "o": ["阻止车辆越出路外或进入对向车道", "使车辆恢复正常行驶方向", "碰撞时使乘员损伤最小", "提高路面抗滑能力"], "a": 3, "e": "护栏功能：阻止越出路外或进入对向车道、恢复方向、乘员损伤最小、诱导视线。"}, {"s": "djs", "c": "其他设施", "ty": "judge", "q": "护栏设置应确保85%-90%以上失控车辆不会越出、冲断或下穿护栏。", "o": ["正确", "错误"], "a": 0, "e": "正确。"}, {"s": "djs", "c": "交通标志", "ty": "judge", "q": "交通标志设置应防止信息不足或过载。", "o": ["正确", "错误"], "a": 0, "e": "正确。设置原则之一。"}], "plan": [{"d": "2026-12-19", "w": "六", "b": [{"t": "19:00-22:00", "s": "any", "n": "熟悉本站：四门目录、考试倒计时；试刷10题；把12/20计划看一遍"}]}, {"d": "2026-12-20", "w": "日", "b": [{"t": "08:30-11:00", "s": "mayuan", "n": "唯物论（物质、意识、世界的物质统一性）"}, {"t": "14:30-16:30", "s": "maogai", "n": "专题三 收尾 + 默写"}, {"t": "19:00-21:00", "s": "police", "n": "背诵手册 概述·基本原则"}]}, {"d": "2026-12-21", "w": "一", "b": [{"t": "08:30-11:00", "s": "mayuan", "n": "辩证法（联系、发展、矛盾）"}, {"t": "14:30-16:30", "s": "maogai", "n": "专题四 上半（社会主义改造）"}, {"t": "19:00-21:00", "s": "djs", "n": "道路概念、城市道路分级（表2-1）、五类路网"}]}, {"d": "2026-12-22", "w": "二", "b": [{"t": "08:30-11:00", "s": "mayuan", "n": "认识论（实践与认识、真理）"}, {"t": "14:30-16:30", "s": "maogai", "n": "专题四 下半 + 默写"}, {"t": "19:00-21:00", "s": "police", "n": "行政主体、行政相对人"}]}, {"d": "2026-12-23", "w": "三", "b": [{"t": "08:30-11:00", "s": "mayuan", "n": "人类社会及其发展规律（唯物史观）"}, {"t": "14:30-16:30", "s": "maogai", "n": "专题五 上半"}, {"t": "19:00-21:00", "s": "djs", "n": "超高与加宽公式、平纵线形组合设计原则"}]}, {"d": "2026-12-24", "w": "四", "b": [{"t": "08:30-11:00", "s": "mayuan", "n": "资本主义的本质和规律（剩余价值、资本积累）"}, {"t": "14:30-16:30", "s": "maogai", "n": "专题五 下半 + 默写"}, {"t": "19:00-21:00", "s": "police", "n": "行政行为合法要件、效力四力、变动"}]}, {"d": "2026-12-25", "w": "五", "b": [{"t": "08:30-11:00", "s": "mayuan", "n": "一轮总复盘（五部分框架 + 错题）"}, {"t": "14:30-16:30", "s": "maogai", "n": "专题六 上半（资料缺，按课件补）"}, {"t": "19:00-21:00", "s": "djs", "n": "平纵线形组合与交通安全（重中之重）"}]}, {"d": "2026-12-26", "w": "六", "b": [{"t": "08:30-11:00", "s": "mayuan", "n": "二轮：唯物论 + 辩证法 背诵默写"}, {"t": "14:30-16:30", "s": "maogai", "n": "专题六 下半"}, {"t": "19:00-21:00", "s": "police", "n": "行政处罚、行政许可、行政强制"}]}, {"d": "2026-12-27", "w": "日", "b": [{"t": "08:30-11:00", "s": "mayuan", "n": "二轮：认识论 + 唯物史观"}, {"t": "14:30-16:30", "s": "maogai", "n": "专题七 上半"}, {"t": "19:00-21:00", "s": "djs", "n": "中间带、路肩、横断面 + 横断面与交通安全"}]}, {"d": "2026-12-28", "w": "一", "b": [{"t": "08:30-11:00", "s": "mayuan", "n": "二轮：资本主义 + 练一道论述"}, {"t": "14:30-16:30", "s": "maogai", "n": "专题七 下半（一轮完成）"}, {"t": "19:00-21:00", "s": "police", "n": "程序五项制度 + 救济（复议/诉讼/赔偿）"}]}, {"d": "2026-12-29", "w": "二", "b": [{"t": "08:30-11:00", "s": "mayuan", "n": "三轮：错题 + 模拟选择"}, {"t": "14:30-16:30", "s": "maogai", "n": "二轮：专题一、二"}, {"t": "19:00-21:00", "s": "djs", "n": "视距 + 路段视距与交通安全"}]}, {"d": "2026-12-30", "w": "三", "b": [{"t": "08:30-11:00", "s": "mayuan", "n": "模拟卷一套"}, {"t": "14:30-16:30", "s": "maogai", "n": "二轮：专题三、四"}, {"t": "19:00-21:00", "s": "police", "n": "治安处罚（上）种类 + 适用规则"}]}, {"d": "2026-12-31", "w": "四", "b": [{"t": "08:30-11:00", "s": "mayuan", "n": "错题 + 论述题模板"}, {"t": "14:30-16:30", "s": "maogai", "n": "二轮：专题五、六"}, {"t": "19:00-21:00", "s": "djs", "n": "交叉口视距与交通安全 + 标志设置原则"}]}, {"d": "2027-01-01", "w": "五", "b": [{"t": "08:30-11:00", "s": "mayuan", "n": "大题背诵（唯物论/辩证法/认识论）"}, {"t": "14:30-16:30", "s": "maogai", "n": "二轮：专题七 + 七专题框架默写"}, {"t": "19:00-21:00", "s": "police", "n": "治安处罚（下）程序/调解/暂缓执行"}]}, {"d": "2027-01-02", "w": "六", "b": [{"t": "08:30-11:00", "s": "mayuan", "n": "全真模拟（含主观题）"}, {"t": "14:30-16:30", "s": "maogai", "n": "三轮：专题一—三"}, {"t": "19:00-21:00", "s": "djs", "n": "标线概念与分类 + 全部重点回看"}]}, {"d": "2027-01-03", "w": "日", "b": [{"t": "08:30-11:00", "s": "mayuan", "n": "最后冲刺：易错点 + 大题口述"}, {"t": "14:30-16:30", "s": "maogai", "n": "三轮：专题四—七"}, {"t": "19:00-21:00", "s": "police", "n": "全手册过一遍 + 错题重做"}]}, {"d": "2027-01-04", "w": "一", "b": [{"t": "09:00-11:00", "s": "exam", "n": "【马原考试】"}, {"t": "14:30-16:30", "s": "police", "n": "警察手册一轮（重点大题）"}, {"t": "19:00-21:00", "s": "police", "n": "警察刷题 50 道 + 错题"}]}, {"d": "2027-01-05", "w": "二", "b": [{"t": "08:30-11:00", "s": "police", "n": "原则、主体、行为（大题骨架）"}, {"t": "14:30-16:30", "s": "police", "n": "刷题 + 模拟 + 错题"}, {"t": "19:00-21:00", "s": "police", "n": "程序/救济/治安（大题骨架）+ 临睡前毛概专题一、二 1h"}]}, {"d": "2027-01-06", "w": "三", "b": [{"t": "08:30-11:00", "s": "police", "n": "错题速览 + 大题框架"}, {"t": "14:00-16:00", "s": "exam", "n": "【警察行政法学考试】"}, {"t": "19:00-21:00", "s": "maogai", "n": "专题三、四 + 五（冲刺）"}]}, {"d": "2027-01-07", "w": "四", "b": [{"t": "08:30-11:00", "s": "maogai", "n": "专题六、七 + 全框架默写"}, {"t": "14:00-16:00", "s": "exam", "n": "【毛概考试】"}, {"t": "19:00-21:00", "s": "djs", "n": "全部重点过一遍（平纵/横断面/视距/标志标线）"}]}, {"d": "2027-01-08", "w": "五", "b": [{"t": "07:00-08:30", "s": "djs", "n": "道交设速记（公式/表2-1/组合问题）"}, {"t": "09:00-11:00", "s": "exam", "n": "【道路与交通管理设施考试】"}]}]};
+const SUB = {}; DB.subjects.forEach(s => SUB[s.id] = s);
+const KEY = "studyhub-v1";
+let S = load();
+let tab = "today";
+const _q = new URLSearchParams(location.search);
+if (_q.get("tab") && ["today","memo","quiz","wrong","me"].includes(_q.get("tab"))) tab = _q.get("tab");
+const FORCE_DATE = _q.get("date");
+let memoSub = "all", memoChap = "all";
+let quizSub = "all", quizChap = "all", quizType = "all";
+let quizOrder = [], quizIdx = 0, quizAnswered = false, quizSel = [], quizSession = {done: 0, right: 0}, wrongMode = false;
+let flip = {list: [], idx: 0, flipped: false};
+let pomo = {sec: 25 * 60, total: 25 * 60, running: false, mode: "work", timer: null};
+
+function load() {
+  let x = {};
+  try { x = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+  const base = {memo: {}, wrong: {}, seen: {}, right: {}, check: {}, pomo: {count: 0}, settings: {sound: true, vibrate: true, notif: false}};
+  if (!x.memo) {
+    // 从旧的警察刷题页迁移进度
+    try {
+      const old = JSON.parse(localStorage.getItem("police-study-v1") || "{}");
+      if (old && old.memo) {
+        base.memo = old.memo || {}; base.wrong = old.wrong || {}; base.seen = old.seen || {}; base.right = old.right || {};
+      }
+    } catch (e) {}
+    return base;
+  }
+  return Object.assign(base, x, {settings: Object.assign(base.settings, x.settings || {}), pomo: Object.assign(base.pomo, x.pomo || {})});
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function h(t) { return String(t).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+function qid(q) { let x = 0; for (let i = 0; i < q.length; i++) x = (x * 31 + q.charCodeAt(i)) >>> 0; return "q" + x; }
+function cardId(c) { let x = 0; for (let i = 0; i < c.t.length; i++) x = (x * 31 + c.t.charCodeAt(i)) >>> 0; return "c" + x; }
+function todayStr() {
+  if (FORCE_DATE) return FORCE_DATE;
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+function dateAdd(s, n) { const d = new Date(s + "T00:00:00"); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function planOf(dstr) { return DB.plan.find(p => p.d === dstr); }
+function subName(id) { return SUB[id] ? SUB[id].name : (id === "exam" ? "考试" : "综合"); }
+function subColor(id) { return SUB[id] ? SUB[id].color : "#8a8a8a"; }
+
+/* ---------- 音效 / 震动 ---------- */
+let AC = null;
+function beep(freq, dur, type) {
+  if (!S.settings.sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = type || "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.12, AC.currentTime + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + dur);
+    o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime + dur + 0.02);
+  } catch (e) {}
+}
+function vib(ms) { if (S.settings.vibrate) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} } }
+function soundOk() { beep(880, .12); setTimeout(() => beep(1175, .16), 90); vib(12); }
+function soundBad() { beep(200, .22, "sawtooth"); vib(40); }
+function soundDone() { [660, 880, 1100].forEach((f, i) => setTimeout(() => beep(f, .18), i * 110)); vib([20, 40, 20]); }
+
+/* ---------- 统计 ---------- */
+function dayComplete(dstr) {
+  const p = planOf(dstr); if (!p) return false;
+  const c = S.check[dstr] || [];
+  return p.b.length > 0 && p.b.every((_, i) => c[i]);
+}
+function streak() {
+  let d = todayStr();
+  if (!dayComplete(d)) d = dateAdd(d, -1);
+  let n = 0;
+  while (dayComplete(d)) { n++; d = dateAdd(d, -1); }
+  return n;
+}
+function doneDays() { return DB.plan.filter(p => dayComplete(p.d)).length; }
+function countMemo(sub) { return DB.cards.filter(c => (sub === "all" || c.s === sub) && S.memo[cardId(c)]).length; }
+function countSeen(sub) { return DB.questions.filter(q => (sub === "all" || q.s === sub) && S.seen[qid(q.q)]).length; }
+function countRight(sub) { return DB.questions.filter(q => (sub === "all" || q.s === sub) && S.right[qid(q.q)]).length; }
+function countWrong(sub) { return DB.questions.filter(q => (sub === "all" || q.s === sub) && S.wrong[qid(q.q)]).length; }
+
+const BADGES = [
+  {id: "first", ic: "🃏", nm: "初识卡面", ds: "背过第一张卡", ok: () => Object.keys(S.memo).length >= 1},
+  {id: "q50", ic: "⚔️", nm: "五十斩", ds: "刷过 50 题", ok: () => Object.keys(S.seen).length >= 50},
+  {id: "q100", ic: "🗡️", nm: "百题斩", ds: "刷过 100 题", ok: () => Object.keys(S.seen).length >= 100},
+  {id: "d3", ic: "🔥", nm: "三日不断", ds: "连续打卡 3 天", ok: () => streak() >= 3},
+  {id: "d7", ic: "🏅", nm: "七日之约", ds: "连续打卡 7 天", ok: () => streak() >= 7},
+  {id: "all4", ic: "🎯", nm: "四科通吃", ds: "四门都背过或刷过", ok: () => DB.subjects.every(s => DB.cards.some(c => c.s === s.id && S.memo[cardId(c)]) || DB.questions.some(q => q.s === s.id && S.seen[qid(q.q)]))},
+  {id: "allday", ic: "✅", nm: "全天打卡", ds: "完成一整天三块任务", ok: () => DB.plan.some(p => dayComplete(p.d))},
+  {id: "pomo1", ic: "🍅", nm: "番茄初体验", ds: "完成 1 个番茄钟", ok: () => S.pomo.count >= 1},
+  {id: "pomo10", ic: "🍅", nm: "番茄达人", ds: "完成 10 个番茄钟", ok: () => S.pomo.count >= 10},
+  {id: "early", ic: "🌅", nm: "早起鸟", ds: "上午 9 点前完成一个任务块", ok: () => Object.keys(S.check).some(d => { const p = planOf(d); return p && p.b.some((b, i) => (S.check[d] || [])[i] && b.t.split("-")[0] < "09:00"); })},
+  {id: "d14", ic: "🗓️", nm: "十四连击", ds: "连续打卡 14 天", ok: () => streak() >= 14},
+  {id: "night", ic: "🌙", nm: "夜战到熄灯", ds: "晚上完成一个任务块", ok: () => Object.keys(S.check).some(d => { const p = planOf(d); return p && p.b.some((b, i) => (S.check[d] || [])[i] && b.t.split("-")[0] >= "19:00"); })},
+];
+
+const QUOTES = [
+  "路是一步一步走出来的，期末也是。",
+  "合上书能说出来的，才是自己的。",
+  "今天多背一页，考场上少慌一分钟。",
+  "法条记不熟，就多翻一遍卡。",
+  "错过一天不可怕，第二天回来就行。",
+  "61 分和 90 分的差距，是今天这 2.5 小时。",
+  "先完成，再完美。",
+  "你不是在背书，你是在给考场上的自己铺路。",
+  "四门考试五天内考完，稳住节奏最重要。",
+  "背到最后一刻，都还有用。",
+  "少想结果，先把眼前这一块做完。",
+  "你是预备警官，纪律和执行力就是优势。",
+];
+function quoteToday() { const d = todayStr().replace(/-/g, ""); return QUOTES[parseInt(d, 10) % QUOTES.length]; }
+
+function nextExam() {
+  const now = new Date();
+  const list = DB.subjects.map(s => ({s, t: new Date(s.exam)})).sort((a, b) => a.t - b.t);
+  for (const x of list) if (x.t > now) return x;
+  return null;
+}
+
+/* ---------- 渲染 ---------- */
+function render() {
+  const app = document.getElementById("app");
+  app.className = "page";
+  if (tab === "today") app.innerHTML = viewToday();
+  else if (tab === "memo") app.innerHTML = viewMemo();
+  else if (tab === "quiz") app.innerHTML = viewQuiz();
+  else if (tab === "wrong") app.innerHTML = viewWrong();
+  else app.innerHTML = viewMe();
+  app.classList.remove("page"); void app.offsetWidth; app.classList.add("page");
+  document.querySelectorAll("nav.tabbar button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  bind();
+  if (tab === "today") updateCountdown();
+}
+
+/* ---------- 今日 ---------- */
+function viewToday() {
+  const d = todayStr();
+  const p = planOf(d);
+  const ne = nextExam();
+  let hero = "";
+  if (ne) {
+    hero = `<div class="hero">
+      <div class="lbl">距离下一场考试</div>
+      <div class="cd"><b id="cdD">--</b><span>天</span><b id="cdH" style="font-size:24px">--</b><span>小时</span></div>
+      <div class="muted" style="color:#c9d3e3;margin-top:2px">${ne.s.name} · ${ne.s.exam.replace("T", " ")}</div>
+      <div class="exrow">${DB.subjects.map(s => `<div class="ex"><span style="color:${s.color}">●</span>${s.name} <b>${s.exam.slice(5, 10).replace("-", "/")}</b></div>`).join("")}</div>
+    </div>`;
+  } else {
+    hero = `<div class="hero"><div class="lbl">考试全部结束</div><div class="cd"><b style="font-size:28px">辛苦了</b></div></div>`;
+  }
+  const cards = DB.subjects.map((s, i) => {
+    const total = DB.cards.filter(c => c.s === s.id).length;
+    const m = countMemo(s.id);
+    const q = DB.questions.filter(x => x.s === s.id).length;
+    const seen = countSeen(s.id);
+    return `<div class="subcard" data-goto="${s.id}" style="--c:${s.color};animation-delay:${i * 60}ms">
+      <div class="row" style="justify-content:space-between"><span class="ic">${s.icon}</span><span class="exd">${s.exam.slice(5, 10).replace("-", "/")} ${s.exam.slice(11)}</span></div>
+      <div class="nm">${s.name}</div>
+      <div class="exd">背 ${m}/${total} · 刷 ${seen}/${q}</div>
+      <div class="pg"><i style="width:${total ? Math.round(m / total * 100) : 0}%"></i></div>
+    </div>`;
+  }).join("");
+
+  let todayHtml = "";
+  if (p) {
+    const c = S.check[d] || [];
+    const done = p.b.filter((_, i) => c[i]).length;
+    todayHtml = `<div class="card today">
+      <div class="row" style="justify-content:space-between">
+        <h3>${d.slice(5).replace("-", "月")}日 · 周${p.w} 的计划</h3>
+        <span class="muted">${done}/${p.b.length} 块已完成</span>
+      </div>
+      ${dayComplete(d) ? `<div class="quote" style="margin-top:8px"><b>已打卡</b> 今日三块完成，连续 ${streak()} 天 🔥</div>` : ""}
+      ${p.b.map((b, i) => `<div class="trow">
+        <div class="tick ${c[i] ? "on" : ""}" data-check="${i}">${c[i] ? "✓" : ""}</div>
+        <div class="tt"><div class="tm"><span class="schip" style="background:${subColor(b.s)}">${subName(b.s)}</span>${b.t}</div><div class="tp">${h(b.n)}</div></div>
+        ${b.s !== "exam" ? `<button class="go" data-learn="${b.s}">去学</button>` : ""}
+      </div>`).join("")}
+    </div>`;
+  } else if (DB.plan.length && d < DB.plan[0].d) {
+    const first = DB.plan[0];
+    todayHtml = `<div class="card today"><h3>计划从 ${first.d.slice(5).replace("-", "月")}日 开始</h3>
+      <p class="muted">今天是 ${d.slice(5)}。先熟悉一下：背诵页翻几张卡，刷题页随机做 10 题。</p></div>`;
+  } else if (d > DB.plan[DB.plan.length - 1].d) {
+    todayHtml = `<div class="card today"><h3>考试已经结束</h3><p class="muted">不管考得怎样，这关先过了。</p></div>`;
+  }
+
+  return `<div class="wrap">
+    ${hero}
+    <div class="subgrid">${cards}</div>
+    ${todayHtml}
+    ${allPlanHtml()}
+    <div class="quote"><b>今日一句</b><br>${quoteToday()}</div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between;margin-bottom:8px"><b style="color:var(--navy)">🍅 番茄钟</b><span class="muted">今日已专注 ${S.pomo.count || 0} 次 · 25 分钟一个</span></div>
+      <div class="pomo">
+        <div class="pring" id="pring" style="--p:0"><div class="pin" id="pomoTime">25:00</div></div>
+        <div style="flex:1">
+          <div class="row"><button class="btn primary" id="pomoStart">开始</button><button class="btn ghost" id="pomoReset">重置</button></div>
+          <div class="muted" id="pomoStat" style="margin-top:6px">完成一个番茄钟 +1 次，会响铃提醒。</div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function allPlanHtml() {
+  return `<details class="card"><summary style="cursor:pointer;font-weight:800;color:var(--navy)">📅 查看全部 ${DB.plan.length} 天计划</summary>
+  <div style="margin-top:6px">${DB.plan.map(p => {
+    const c = S.check[p.d] || [];
+    const done = p.b.filter((_, i) => c[i]).length;
+    return `<div style="padding:9px 0;border-top:1px dashed #e9e3d5">
+      <div class="row" style="justify-content:space-between"><b style="font-size:13px;color:var(--navy)">${p.d.slice(5).replace("-", "月")}日 · 周${p.w}</b><span class="muted">${done}/${p.b.length}</span></div>
+      ${p.b.map((b, i) => `<div style="font-size:12px;color:#4b5563;margin-top:2px"><span class="schip" style="background:${subColor(b.s)}">${subName(b.s)}</span> ${b.t} ${h(b.n)}</div>`).join("")}
+    </div>`;
+  }).join("")}</div></details>`;
+}
+function updateCountdown() {
+  const ne = nextExam(); if (!ne) return;
+  const ms = ne.t - Date.now();
+  if (ms <= 0) return;
+  const dd = Math.floor(ms / 86400000), hh = Math.floor((ms % 86400000) / 3600000);
+  const a = document.getElementById("cdD"), b = document.getElementById("cdH");
+  if (a) a.textContent = dd; if (b) b.textContent = hh;
+}
+
+/* ---------- 背诵 ---------- */
+function subList(sub) { return DB.subjects.filter(s => sub === "all" || s.id === sub); }
+function chapterList(sub) {
+  const out = [];
+  DB.cards.forEach(c => { if ((sub === "all" || c.s === sub) && !out.includes(c.c)) out.push(c.c); });
+  DB.questions.forEach(q => { if ((sub === "all" || q.s === sub) && !out.includes(q.c)) out.push(q.c); });
+  return out;
+}
+function viewMemo() {
+  const list = DB.cards.filter(c => (memoSub === "all" || c.s === memoSub) && (memoChap === "all" || c.c === memoChap));
+  const done = list.filter(c => S.memo[cardId(c)]).length;
+  const chapters = chapterList(memoSub);
+  return `<div class="wrap">
+    <div class="chips">${["all", ...DB.subjects.map(s => s.id)].map(id => `<button data-msub="${id}" class="${memoSub === id ? "on" : ""}">${id === "all" ? "全部" : SUB[id].name}</button>`).join("")}</div>
+    ${memoSub !== "all" ? `<div class="chips" style="overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px">${["all", ...chapters].map(c => `<button data-mchap="${c}" class="${memoChap === c ? "on" : ""}" style="white-space:nowrap">${c === "all" ? "全部章节" : c}</button>`).join("")}</div>` : ""}
+    <div class="muted">背诵进度 ${done}/${list.length} · 点击卡片翻面</div>
+    <div class="bar"><i style="width:${list.length ? Math.round(done / list.length * 100) : 0}%"></i></div>
+    ${list.map((c, i) => {
+      const id = cardId(c), ok = S.memo[id];
+      return `<div class="list-item ${ok ? "done" : ""}" data-card="${id}" style="animation-delay:${Math.min(i * 25, 300)}ms">
+        <div class="dot" style="border-color:${subColor(c.s)};color:${ok ? "#fff" : subColor(c.s)};${ok ? "background:" + subColor(c.s) + ";border-color:" + subColor(c.s) : ""}">${ok ? "✓" : (i + 1)}</div>
+        <div class="tx">${h(c.t)}<div class="tag">${subName(c.s)} · ${c.c}</div></div>
+        <div class="tag">${ok ? "已背" : "点击"}</div>
+      </div>`;
+    }).join("")}
+  </div>`;
+}
+function openCard(id) {
+  const list = DB.cards.filter(c => (memoSub === "all" || c.s === memoSub) && (memoChap === "all" || c.c === memoChap));
+  const idx = list.findIndex(x => cardId(x) === id);
+  if (idx < 0) return;
+  flip = {list, idx, flipped: false};
+  const ov = document.createElement("div"); ov.className = "overlay"; ov.id = "ov";
+  document.body.appendChild(ov);
+  renderFlip(0);
+}
+function renderFlip(dir) {
+  const ov = document.getElementById("ov"); if (!ov) return;
+  const c = flip.list[flip.idx], id = cardId(c), ok = S.memo[id];
+  ov.innerHTML = `<div class="top"><span class="tag" style="color:${subColor(c.s)}">${subName(c.s)} · ${c.c} · ${flip.idx + 1}/${flip.list.length}</span><button class="btn ghost" id="ovClose">关闭</button></div>
+    <div class="flipwrap" id="flipwrap">
+      <div class="flip ${flip.flipped ? "on" : ""}" id="flipcard">
+        <div class="face front"><span class="tag" style="color:${subColor(c.s)}">${c.c}</span><div class="t">${h(c.t)}</div><div class="hint">轻触卡片翻面</div></div>
+        <div class="face back"><span class="tag" style="color:${subColor(c.s)}">${c.c}</span><div class="t small">${h(c.t)}</div><div class="body">${h(c.b)}</div></div>
+      </div>
+    </div>
+    <div class="ov-nav">
+      <button class="btn ghost" id="ovPrev" ${flip.idx <= 0 ? "disabled" : ""}>上一个</button>
+      <button class="btn ${ok ? "ghost" : "gold"}" id="ovMemo">${ok ? "取消已背" : "标记已背"}</button>
+      <button class="btn ghost" id="ovNext" ${flip.idx >= flip.list.length - 1 ? "disabled" : ""}>下一个</button>
+    </div>`;
+  ov.querySelector("#ovClose").onclick = () => ov.remove();
+  const card = ov.querySelector("#flipcard");
+  card.onclick = () => { flip.flipped = !flip.flipped; card.classList.toggle("on", flip.flipped); beep(660, .05); };
+  const go = d => { const ni = flip.idx + d; if (ni < 0 || ni >= flip.list.length) return; flip.idx = ni; flip.flipped = false; renderFlip(d); };
+  ov.querySelector("#ovPrev").onclick = () => go(-1);
+  ov.querySelector("#ovNext").onclick = () => go(1);
+  ov.querySelector("#ovMemo").onclick = () => {
+    if (S.memo[id]) delete S.memo[id]; else { S.memo[id] = 1; soundOk(); }
+    save(); render(); renderFlip(0);
+  };
+  let sx = 0, sy = 0;
+  const wrap = ov.querySelector("#flipwrap");
+  wrap.ontouchstart = e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; };
+  wrap.ontouchend = e => { const t = e.changedTouches[0]; const dx = t.clientX - sx, dy = t.clientY - sy; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1); };
+}
+
+/* ---------- 刷题 ---------- */
+function filteredQ() { return DB.questions.filter(q => (quizSub === "all" || q.s === quizSub) && (quizChap === "all" || q.c === quizChap) && (quizType === "all" || q.ty === quizType)); }
+function startQuiz(mode, limit) {
+  wrongMode = mode === "wrong";
+  let list = wrongMode ? DB.questions.filter(q => S.wrong[qid(q.q)] && (quizSub === "all" || q.s === quizSub)) : filteredQ();
+  list = list.slice();
+  for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+  if (limit) list = list.slice(0, limit);
+  quizOrder = list; quizIdx = 0; quizSession = {done: 0, right: 0}; resetQ(); render();
+}
+function resetQ() { quizAnswered = false; quizSel = []; }
+function viewQuiz() {
+  const tyName = {single: "单选题", multi: "多选题", judge: "判断题"};
+  if (!quizOrder.length) {
+    const chapters = quizSub === "all" ? [] : chapterList(quizSub);
+    return `<div class="wrap">
+      <div class="chips">${["all", ...DB.subjects.map(s => s.id)].map(id => `<button data-qsub="${id}" class="${quizSub === id ? "on" : ""}">${id === "all" ? "全部" : SUB[id].name}</button>`).join("")}</div>
+      ${quizSub !== "all" ? `<div class="chips" style="overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px">${["all", ...chapters].map(c => `<button data-qchap="${c}" class="${quizChap === c ? "on" : ""}" style="white-space:nowrap">${c === "all" ? "全部章节" : c}</button>`).join("")}</div>` : ""}
+      <div class="chips">${["all","single","multi","judge"].map(t => `<button data-qtype="${t}" class="${quizType === t ? "on" : ""}">${t === "all" ? "全部题型" : tyName[t]}</button>`).join("")}</div>
+      <div class="card"><div class="big">${filteredQ().length} 道题</div>
+        <p class="muted">四门共 ${DB.questions.length} 题。选好科目、章节、题型后开始。</p>
+        <div class="row"><button class="btn primary" id="startQuiz">开始刷题</button><button class="btn gold" id="startQuiz20">随机 20 题</button></div></div>
+    </div>`;
+  }
+  const q = quizOrder[quizIdx];
+  const opts = q.o.map((o, i) => {
+    const k = "ABCDEF"[i];
+    let cls = "opt";
+    if (quizAnswered) {
+      const ans = Array.isArray(q.a) ? q.a : [q.a];
+      if (ans.includes(i)) cls += " ok"; else if (quizSel.includes(i)) cls += " bad";
+    } else if (quizSel.includes(i)) cls += " sel";
+    return `<div class="${cls}" data-opt="${i}" style="animation-delay:${i * 45}ms"><div class="k">${k}</div><div>${h(o)}</div></div>`;
+  }).join("");
+  return `<div class="wrap">
+    <div class="qhead"><span><span class="schip" style="background:${subColor(q.s)}">${subName(q.s)}</span> ${tyName[q.ty] || ""} · ${q.c}</span><span>${quizIdx + 1} / ${quizOrder.length}</span></div>
+    <div class="bar"><i style="width:${Math.round(quizIdx / quizOrder.length * 100)}%"></i></div>
+    <div class="qbox">${h(q.q)}</div>
+    ${opts}
+    ${quizAnswered ? `<div class="exp">${h(q.e)}</div>` : ""}
+    <div class="row" style="margin-top:12px">
+      ${quizAnswered ? `<button class="btn primary" id="nextQ">${quizIdx >= quizOrder.length - 1 ? "看结果" : "下一题"}</button>` : `<button class="btn primary" id="submitQ" ${quizSel.length ? "" : "disabled"}>提交答案</button>`}
+      <button class="btn ghost" id="quitQuiz">退出本组</button>
+      ${q.ty === "multi" && !quizAnswered ? `<span class="muted">多选题：选好后提交</span>` : ""}
+    </div>
+    ${wrongMode ? `<p class="muted">错题练习：答对的题会自动移出错题本。</p>` : ""}
+  </div>`;
+}
+function submitQ() {
+  const q = quizOrder[quizIdx];
+  const ans = Array.isArray(q.a) ? q.a : [q.a];
+  const right = quizSel.length === ans.length && quizSel.every(x => ans.includes(x));
+  quizAnswered = true; quizSession.done++; if (right) quizSession.right++;
+  const id = qid(q.q);
+  S.seen[id] = (S.seen[id] || 0) + 1;
+  if (right) { S.right[id] = (S.right[id] || 0) + 1; if (wrongMode) delete S.wrong[id]; soundOk(); }
+  else { S.wrong[id] = (S.wrong[id] || 0) + 1; soundBad(); }
+  save(); render();
+}
+function nextQ() {
+  quizIdx++;
+  if (quizIdx >= quizOrder.length) { const r = quizSession.right, d = quizSession.done; quizOrder = []; render(); showResult(r, d); return; }
+  resetQ(); render();
+}
+function showResult(r, d) {
+  const ov = document.createElement("div"); ov.className = "overlay"; ov.id = "res";
+  const pct = d ? Math.round(r / d * 100) : 0;
+  ov.innerHTML = `<div class="result">
+    <div class="tag" style="color:var(--gold);font-weight:800">本组完成</div>
+    <div class="ring" id="ring" style="--p:0"><div class="in"><b id="ringNum">0%</b></div></div>
+    <div style="font-size:16px;color:var(--navy);font-weight:800">答对 ${r} / ${d} 题</div>
+    <p class="muted" id="resTip"></p>
+    <div class="row" style="justify-content:center;margin-top:14px">
+      <button class="btn primary" id="againQ">再来一组</button><button class="btn ghost" id="closeRes">返回</button>
+    </div></div>`;
+  document.body.appendChild(ov);
+  const ring = ov.querySelector("#ring"), num = ov.querySelector("#ringNum");
+  let p = 0; const tick = () => { p += 2; if (p > pct) p = pct; ring.style.setProperty("--p", p); num.textContent = p + "%"; if (p < pct) requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+  ov.querySelector("#resTip").textContent = pct >= 90 ? "稳，保持这个手感。" : pct >= 70 ? "不错，错题再过一遍。" : "别慌，错题本里逐题回看解析。";
+  if (pct >= 70) { confetti(); soundDone(); }
+  ov.querySelector("#closeRes").onclick = () => ov.remove();
+  ov.querySelector("#againQ").onclick = () => { ov.remove(); startQuiz(wrongMode ? "wrong" : "normal"); };
+}
+function confetti() {
+  const box = document.createElement("div"); box.className = "confetti";
+  const colors = ["#C9A227","#0B2545","#E3C56B","#1d9a6c","#d64545","#6a8caf"];
+  let html = "";
+  for (let i = 0; i < 46; i++) html += `<i style="left:${Math.random() * 100}%;background:${colors[i % colors.length]};animation-duration:${1.6 + Math.random() * 1.4}s;animation-delay:${Math.random() * .5}s"></i>`;
+  box.innerHTML = html; document.body.appendChild(box); setTimeout(() => box.remove(), 3800);
+}
+
+/* ---------- 错题 ---------- */
+function viewWrong() {
+  const list = DB.questions.filter(q => S.wrong[qid(q.q)] && (quizSub === "all" || q.s === quizSub));
+  return `<div class="wrap">
+    <div class="chips">${["all", ...DB.subjects.map(s => s.id)].map(id => `<button data-qsub="${id}" class="${quizSub === id ? "on" : ""}">${id === "all" ? "全部" : SUB[id].name}</button>`).join("")}</div>
+    ${list.length ? `<div class="row" style="margin-bottom:10px"><button class="btn primary" id="startWrong">随机练全部错题</button><button class="btn ghost" id="clearWrong">清空错题</button></div><div class="muted">共 ${list.length} 题</div>` : ""}
+    ${list.length ? list.map(q => `<div class="card">
+      <div class="tag muted"><span class="schip" style="background:${subColor(q.s)}">${subName(q.s)}</span> ${q.c} · ${({single:"单选",multi:"多选",judge:"判断"})[q.ty]||""}</div>
+      <div style="font-size:14.5px;line-height:1.6;margin-top:4px">${h(q.q)}</div>
+      <div class="muted" style="margin-top:6px">正确答案：${(Array.isArray(q.a) ? q.a : [q.a]).map(i => "ABCDEF"[i]).join("、")}　答错 ${S.wrong[qid(q.q)]} 次</div>
+    </div>`).join("") : `<div class="empty">错题本是空的。<br>刷题时答错的题会自动进来。</div>`}
+  </div>`;
+}
+
+/* ---------- 我的 ---------- */
+function viewMe() {
+  const memoN = countMemo("all"), qN = countSeen("all"), rightN = countRight("all"), wrongN = countWrong("all");
+  const badges = BADGES.map((b, i) => {
+    const on = b.ok();
+    return `<div class="badge ${on ? "on" : ""}" style="animation-delay:${i * 30}ms"><span class="bic">${b.ic}</span><span class="bn">${b.nm}</span><span class="bd">${b.ds}</span></div>`;
+  }).join("");
+  return `<div class="wrap">
+    <div class="stat-grid">
+      <div class="cell" style="animation-delay:0ms"><b>${streak()}</b><span>连续打卡（天）</span></div>
+      <div class="cell" style="animation-delay:60ms"><b>${doneDays()}</b><span>累计打卡（天）</span></div>
+      <div class="cell" style="animation-delay:120ms"><b>${memoN}/${DB.cards.length}</b><span>已背卡片</span></div>
+      <div class="cell" style="animation-delay:180ms"><b>${qN}/${DB.questions.length}</b><span>刷过题目</span></div>
+      <div class="cell" style="animation-delay:240ms"><b>${qN ? Math.round(rightN / qN * 100) : 0}%</b><span>正确率</span></div>
+      <div class="cell" style="animation-delay:300ms"><b>${wrongN}</b><span>错题本</span></div>
+    </div>
+    <div class="card"><b style="color:var(--navy)">🎖️ 徽章墙（${BADGES.filter(b => b.ok()).length}/${BADGES.length}）</b>
+      <div class="badges" style="margin-top:10px">${badges}</div>
+    </div>
+    <div class="card">
+      <b style="color:var(--navy)">⚙️ 设置</b>
+      <div class="switch"><span>音效</span><div class="tg ${S.settings.sound ? "on" : ""}" id="tgSound"></div></div>
+      <div class="switch"><span>震动反馈</span><div class="tg ${S.settings.vibrate ? "on" : ""}" id="tgVib"></div></div>
+      <div class="switch"><span>浏览器通知（需授权）</span><div class="tg ${S.settings.notif ? "on" : ""}" id="tgNotif"></div></div>
+      <div class="switch"><span>导出日历 .ics（考试＋每日计划）</span><button class="btn ghost" id="expIcs">导出</button></div>
+      <div class="switch"><span>备份 / 恢复进度（JSON）</span><div class="row"><button class="btn ghost" id="expJson">导出</button><button class="btn ghost" id="impJson">导入</button></div></div>
+      <div class="switch"><span>清空全部学习记录</span><button class="btn ghost" id="resetAll">清空</button></div>
+    </div>
+    <p class="muted">数据保存在本机浏览器里，不联网、不收集。换手机请在旧手机上导出 JSON 再导入。</p>
+  </div>`;
+}
+
+/* ---------- 导出 ICS / JSON ---------- */
+function icsDate(dstr, tstr) { const dt = new Date(dstr + "T" + tstr + ":00"); return dt.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z"); }
+function exportICS() {
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//DSH//StudyHub//CN"];
+  DB.subjects.forEach(s => {
+    const st = s.exam; const [d, t] = st.split("T");
+    const hh = t.slice(0, 5), eh = String(parseInt(hh.slice(0, 2), 10) + 2).padStart(2, "0") + ":00";
+    lines.push("BEGIN:VEVENT", "UID:exam-" + s.id + "@studyhub", "DTSTAMP:" + icsDate(d, hh), "DTSTART:" + icsDate(d, hh), "DTEND:" + icsDate(d, eh), "SUMMARY:【考试】" + s.name, "DESCRIPTION:" + s.full, "END:VEVENT");
+  });
+  DB.plan.forEach(p => p.b.forEach((b, i) => {
+    if (!b.t.includes("-")) return;
+    const [st, et] = b.t.split("-");
+    lines.push("BEGIN:VEVENT", "UID:plan-" + p.d + "-" + i + "@studyhub", "DTSTAMP:" + icsDate(p.d, st), "DTSTART:" + icsDate(p.d, st), "DTEND:" + icsDate(p.d, et), "SUMMARY:复习｜" + (b.s === "exam" ? b.n : subName(b.s) + "：" + b.n), "DESCRIPTION:来自期末复习站计划", "END:VEVENT");
+  }));
+  lines.push("END:VCALENDAR");
+  const blob = new Blob([lines.join("\r\n")], {type: "text/calendar;charset=utf-8"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "期末复习计划.ics"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  beep(880, .1);
+}
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(S, null, 2)], {type: "application/json"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "复习进度备份.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
+/* ---------- 番茄钟 ---------- */
+function pomoRender() {
+  const t = document.getElementById("pomoTime"), r = document.getElementById("pring");
+  if (!t) return;
+  const mm = Math.floor(pomo.sec / 60), ss = pomo.sec % 60;
+  t.textContent = String(mm).padStart(2, "0") + ":" + String(ss).padStart(2, "0");
+  if (r) r.style.setProperty("--p", Math.round((pomo.total - pomo.sec) / pomo.total * 100));
+  const st = document.getElementById("pomoStat");
+  if (st) st.textContent = (pomo.mode === "work" ? "专注中" : "休息中") + " · 完成次数 " + (S.pomo.count || 0);
+  const b = document.getElementById("pomoStart");
+  if (b) b.textContent = pomo.running ? "暂停" : (pomo.mode === "work" ? "开始" : "休息");
+}
+function pomoTick() {
+  if (!pomo.running) return;
+  pomo.sec--;
+  if (pomo.sec <= 0) {
+    pomo.running = false;
+    if (pomo.mode === "work") {
+      S.pomo.count = (S.pomo.count || 0) + 1; save();
+      soundDone(); confetti();
+      pomo.mode = "break"; pomo.total = 300; pomo.sec = 300;
+    } else { pomo.mode = "work"; pomo.total = 1500; pomo.sec = 1500; }
+    pomoRender();
+    return;
+  }
+  pomoRender();
+}
+function pomoToggle() {
+  pomo.running = !pomo.running;
+  if (pomo.running) { if (!pomo.timer) pomo.timer = setInterval(pomoTick, 1000); if (!pomo.sec) pomo.sec = pomo.total; beep(660, .06); }
+  pomoRender();
+}
+function pomoReset() { pomo.running = false; pomo.mode = "work"; pomo.total = 1500; pomo.sec = 1500; pomoRender(); }
+
+/* ---------- 浏览器通知 ---------- */
+function checkNotif() {
+  if (!S.settings.notif || !("Notification" in window) || Notification.permission !== "granted") return;
+  const d = todayStr(), p = planOf(d); if (!p) return;
+  const now = new Date(); const hhmm = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+  p.b.forEach((b, i) => {
+    const st = b.t.split("-")[0];
+    if (hhmm === st && !S.notifiedDays?.[d + i]) {
+      try { new Notification("该学习了 · " + subName(b.s), {body: b.n}); } catch (e) {}
+      S.notifiedDays = S.notifiedDays || {}; S.notifiedDays[d + i] = 1; save();
+    }
+  });
+}
+
+/* ---------- 绑定 ---------- */
+function bind() {
+  document.querySelectorAll("nav.tabbar button").forEach(btn => {
+    btn.onclick = () => { tab = btn.dataset.tab; if (tab === "quiz") { quizOrder = []; resetQ(); } const ov = document.getElementById("ov"); if (ov) ov.remove(); const rs = document.getElementById("res"); if (rs) rs.remove(); beep(660, .05); render(); window.scrollTo({top: 0, behavior: "smooth"}); };
+  });
+  document.querySelectorAll("[data-goto]").forEach(el => { el.onclick = () => { memoSub = el.dataset.goto; memoChap = "all"; tab = "memo"; render(); window.scrollTo({top: 0}); }; });
+  document.querySelectorAll("[data-learn]").forEach(el => { el.onclick = (e) => { e.stopPropagation(); const s = el.dataset.learn; if (s === "any") { tab = "quiz"; } else { memoSub = s; memoChap = "all"; tab = "memo"; } render(); window.scrollTo({top: 0}); }; });
+  document.querySelectorAll("[data-check]").forEach(el => {
+    el.onclick = () => {
+      const d = todayStr(), p = planOf(d); if (!p) return;
+      const i = Number(el.dataset.check);
+      const arr = S.check[d] || []; arr[i] = !arr[i]; S.check[d] = arr; save();
+      const was = dayComplete(d);
+      render();
+      if (!was && dayComplete(d)) { soundDone(); confetti(); }
+      else if (arr[i]) { beep(700, .07); }
+    };
+  });
+  document.querySelectorAll("[data-msub]").forEach(b => { b.onclick = () => { memoSub = b.dataset.msub; memoChap = "all"; render(); }; });
+  document.querySelectorAll("[data-mchap]").forEach(b => { b.onclick = () => { memoChap = b.dataset.mchap; render(); }; });
+  document.querySelectorAll("[data-card]").forEach(el => { el.onclick = () => openCard(el.dataset.card); });
+  document.querySelectorAll("[data-qsub]").forEach(b => { b.onclick = () => { quizSub = b.dataset.qsub; quizChap = "all"; render(); }; });
+  document.querySelectorAll("[data-qchap]").forEach(b => { b.onclick = () => { quizChap = b.dataset.qchap; render(); }; });
+  document.querySelectorAll("[data-qtype]").forEach(b => { b.onclick = () => { quizType = b.dataset.qtype; render(); }; });
+  const sq = document.getElementById("startQuiz"); if (sq) sq.onclick = () => startQuiz("normal");
+  const sq20 = document.getElementById("startQuiz20"); if (sq20) sq20.onclick = () => startQuiz("normal", 20);
+  const sw = document.getElementById("startWrong"); if (sw) sw.onclick = () => startQuiz("wrong");
+  document.querySelectorAll("[data-opt]").forEach(el => {
+    el.onclick = () => {
+      if (quizAnswered) return;
+      const q = quizOrder[quizIdx], i = Number(el.dataset.opt);
+      beep(600, .04);
+      if (q.ty === "multi") { if (quizSel.includes(i)) quizSel = quizSel.filter(x => x !== i); else quizSel.push(i); quizSel.sort((a, b) => a - b); }
+      else quizSel = [i];
+      render();
+    };
+  });
+  const sub = document.getElementById("submitQ"); if (sub) sub.onclick = () => { const q = quizOrder[quizIdx]; if (q.ty !== "multi") quizAnswered = true; submitQ(); };
+  const nq = document.getElementById("nextQ"); if (nq) nq.onclick = nextQ;
+  const qq = document.getElementById("quitQuiz"); if (qq) qq.onclick = () => { quizOrder = []; resetQ(); render(); };
+  const cw = document.getElementById("clearWrong"); if (cw) cw.onclick = () => { if (confirm("清空错题本？")) { S.wrong = {}; save(); render(); } };
+  const ra = document.getElementById("resetAll"); if (ra) ra.onclick = () => { if (confirm("清空全部学习记录？")) { S = {memo: {}, wrong: {}, seen: {}, right: {}, check: {}, pomo: {count: 0}, settings: {sound: true, vibrate: true, notif: false}}; save(); render(); } };
+  const ps = document.getElementById("pomoStart"); if (ps) ps.onclick = pomoToggle;
+  const pr = document.getElementById("pomoReset"); if (pr) pr.onclick = pomoReset;
+  const tgs = document.getElementById("tgSound"); if (tgs) tgs.onclick = () => { S.settings.sound = !S.settings.sound; save(); render(); };
+  const tgv = document.getElementById("tgVib"); if (tgv) tgv.onclick = () => { S.settings.vibrate = !S.settings.vibrate; save(); render(); };
+  const tgn = document.getElementById("tgNotif");
+  if (tgn) tgn.onclick = async () => {
+    if (S.settings.notif) { S.settings.notif = false; save(); render(); return; }
+    if (!("Notification" in window)) { alert("这个浏览器不支持通知"); return; }
+    const per = await Notification.requestPermission();
+    if (per === "granted") { S.settings.notif = true; save(); render(); alert("已开启。页面打开时，到达计划时间会提醒你。"); }
+    else alert("未授权通知。");
+  };
+  const ei = document.getElementById("expIcs"); if (ei) ei.onclick = exportICS;
+  const ej = document.getElementById("expJson"); if (ej) ej.onclick = exportJSON;
+  const ij = document.getElementById("impJson");
+  if (ij) ij.onclick = () => {
+    const inp = document.createElement("input"); inp.type = "file"; inp.accept = ".json";
+    inp.onchange = () => { const f = inp.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { try { S = Object.assign(S, JSON.parse(r.result)); save(); render(); alert("已导入"); } catch (e) { alert("文件格式不对"); } }; r.readAsText(f); };
+    inp.click();
+  };
+}
+const sb = document.getElementById("soundBtn");
+sb.onclick = () => { S.settings.sound = !S.settings.sound; save(); sb.textContent = S.settings.sound ? "🔊" : "🔇"; if (S.settings.sound) beep(880, .08); };
+document.getElementById("pomoBtn").onclick = () => { tab = "today"; render(); setTimeout(() => { const el = document.getElementById("pomoStart"); if (el) el.scrollIntoView({behavior: "smooth", block: "center"}); }, 100); };
+
+render();
+setInterval(() => { if (tab === "today") updateCountdown(); }, 30000);
+setInterval(checkNotif, 30000);
+if (_q.get("auto") === "1") startQuiz("normal");
+if (_q.get("res") === "1") setTimeout(() => showResult(18, 20), 200);
+if (_q.get("card") === "1") setTimeout(() => openCard(cardId(DB.cards[0])), 150);
+if (_q.get("flip") === "1") setTimeout(() => { const f = document.getElementById("flipcard"); if (f) { flip.flipped = true; f.classList.add("on"); } }, 400);
+if (_q.get("ans") === "1") setTimeout(() => { const q = quizOrder[quizIdx]; if (q) { quizSel = Array.isArray(q.a) ? q.a.slice() : [q.a]; render(); setTimeout(() => { if (q.ty !== "multi") quizAnswered = true; submitQ(); }, 200); } }, 300);
+if (_q.get("msub")) setTimeout(() => { memoSub = _q.get("msub"); render(); }, 80);
+if (_q.get("plan") === "1") setTimeout(() => { const d = document.querySelector("details"); if (d) d.open = true; }, 300);
+if (_q.get("check") === "1") setTimeout(() => { const d = todayStr(), p = planOf(d); if (p) { S.check[d] = p.b.map(() => true); save(); render(); confetti(); soundDone(); } }, 400);
+</script>
+</body>
+</html>
