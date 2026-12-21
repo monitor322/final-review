@@ -7,9 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="期末复习站">
-<meta name="description" content="四门期末复习站：马原、警察行政法学、毛概、道交设。108 张背诵卡、267 道题、21 天计划，间隔复习、错题本、学习教练、模拟考、大题自测和挖空。">
+<meta name="description" content="四门期末复习站：马原、警察行政法学、毛概、道交设。108 张背诵卡、267 道题、21 天计划，漏学实时补课安排，间隔复习、错题本、学习教练、模拟考、大题自测和挖空。">
 <meta property="og:title" content="期末复习站 · 四门期末冲刺">
-<meta property="og:description" content="108 张背诵卡、267 道题、21 天计划，间隔复习、错题本、学习教练、模拟考、大题自测和挖空。">
+<meta property="og:description" content="108 张背诵卡、267 道题、21 天计划，漏学实时补课安排，间隔复习、错题本、学习教练、模拟考、大题自测和挖空。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://monitor322.github.io/final-review/">
 <meta property="og:site_name" content="期末复习站">
@@ -489,6 +489,59 @@ body.reveal nav.tabbar{animation:tabIn .9s .5s both}
 @media (max-width:420px){.wrap{padding:10px}.cd b{font-size:48px}.face{padding:18px 16px}.face .t{font-size:23px}.big{font-size:22px}.subcard{padding:11px}.t2{display:none}nav.tabbar button em{font-size:9px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
+
+/* 自动补课排期 */
+.rplan-note { font-size: 12px; line-height: 1.7; margin: 8px 0 10px; }
+.rplan-day { margin-top: 10px; padding-top: 9px; border-top: 1px dashed rgba(233,196,106,.2); }
+.rplan-date { font-family: var(--fd); font-size: 13px; font-weight: 800; color: #e9d59f; margin-bottom: 2px; }
+.rplan-unscheduled { margin-top: 12px; padding-top: 10px; border-top: 1px dashed rgba(248,113,113,.35); }
+.rplan-unscheduled .rplan-date { color: #f1a7a0; }
+.rplan-day .task, .rplan-unscheduled .task { padding: 9px 0; }
+.plan-extra { margin-top: 4px; padding: 5px 7px; border-left: 2px solid rgba(233,196,106,.45); background: rgba(233,196,106,.055); border-radius: 0 8px 8px 0; font-size: 12px; color: #d9c89e; line-height: 1.55; }
+.plan-extra .pb { display: inline-block; padding: 0 5px; margin-right: 5px; border-radius: 4px; background: #e9c46a; color: #1a1408; font-weight: 800; }
+
+
+/* ===== v9：实时补课安排（按天） ===== */
+.replan-hero { background: linear-gradient(155deg, rgba(20,34,56,.93), rgba(9,13,22,.95)); border-color: rgba(233,196,106,.22); }
+.replan-hero h3 { font-family: var(--fd); font-size: 26px; margin: 2px 0 0; }
+.replan-stats { grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 10px 0 6px; }
+.replan-stats .cell { padding: 9px 4px; border-radius: 12px; }
+.replan-stats .cell b { font-size: 19px; }
+.replan-stats .cell span { font-size: 9.5px; }
+.replan-meta { font-size: 11.5px; color: var(--muted); margin: 4px 0 2px; line-height: 1.7; }
+.replan-meta b { color: #e9d59f; }
+.defer-banner { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; background: rgba(233,196,106,.08); border: 1px dashed rgba(233,196,106,.35); border-radius: 12px; padding: 8px 10px; font-size: 12px; line-height: 1.6; color: #e8d7ae; margin-top: 10px; }
+.defer-row { display: flex; justify-content: flex-end; margin-top: 10px; }
+.rplan-cards { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.rplan-card { border: 1px solid rgba(255,255,255,.075); border-radius: 16px; padding: 10px 12px; background: rgba(10,16,28,.5); }
+.rplan-card.today { border-color: rgba(233,196,106,.35); }
+.rplan-cardhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 3px; font-size: 13px; }
+.rplan-cardhead b { font-family: var(--fd); font-size: 14px; color: #efe1bd; }
+.rplan-cardhead .muted { font-size: 10.5px; }
+.rtag { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 999px; background: rgba(233,196,106,.18); border: 1px solid rgba(233,196,106,.4); color: #e9c46a; font-size: 10px; font-weight: 800; vertical-align: 1px; }
+.rplan-next { font-size: 12px; line-height: 1.7; margin-top: 8px; color: #cdbb8d; }
+.rplan-next.warn { color: #f1a7a0; }
+.rplan-next.warn { color: #f1a7a0; }
+.loadlist { margin-top: 8px; }
+.loadrow { display: grid; grid-template-columns: 82px 1fr 82px; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px dashed rgba(255,255,255,.06); }
+.loadrow:last-child { border-bottom: 0; }
+.ldate { display: flex; flex-direction: column; gap: 1px; line-height: 1.4; }
+.ldate b { font-size: 12px; color: #e6d8b5; }
+.ldate span { font-size: 9.5px; color: var(--muted); }
+.lbar { height: 6px; border-radius: 999px; background: rgba(255,255,255,.06); overflow: hidden; }
+.lbar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #7d6b3c, #e9c46a); }
+.loadrow.heavy .lbar i { background: linear-gradient(90deg, #c98240, #f0a65a); }
+.loadrow.today .ldate b { color: #f6e3ae; }
+.lval { display: flex; flex-direction: column; gap: 1px; text-align: right; line-height: 1.4; }
+.lval b { font-size: 12px; color: #efe1bd; }
+.lval span { font-size: 9px; color: var(--muted); }
+.replan-warn { border-color: rgba(248,113,113,.3); }
+.replan-empty { text-align: left; }
+@media (max-width: 380px) {
+  .replan-stats { grid-template-columns: repeat(2, 1fr); }
+  .loadrow { grid-template-columns: 70px 1fr 70px; }
+}
+
 /* ===== v7 性能优化：高刷/高分屏/低功耗设备适配 ===== */
 /* 去掉全局毛玻璃与全屏模糊：高像素屏/高刷屏上这两项最容易吃 GPU */
 .topbar, nav.tabbar, .panel, .subcard, .ov-nav, .modal {
@@ -572,6 +625,7 @@ body.fx-lite .subcard { will-change: auto; }
 <div id="app"></div>
 <nav class="tabbar">
   <button data-tab="today" class="on"><span class="ico" data-icon="home"></span><em>今日</em></button>
+  <button data-tab="replan"><span class="ico" data-icon="calendar"></span><em>补课</em></button>
   <button data-tab="memo"><span class="ico" data-icon="book"></span><em>背诵</em></button>
   <button data-tab="quiz"><span class="ico" data-icon="edit"></span><em>刷题</em></button>
   <button data-tab="wrong"><span class="ico" data-icon="alert"></span><em>错题</em></button>
@@ -602,8 +656,9 @@ const SUBICON = {mayuan: "book", police: "shield", maogai: "flag", djs: "road"};
 const KEY = "studyhub-v1";
 let S = load();
 let tab = "today";
+let renderedDay = "";
 const _q = new URLSearchParams(location.search);
-if (_q.get("tab") && ["today","memo","quiz","wrong","me"].includes(_q.get("tab"))) tab = _q.get("tab");
+if (_q.get("tab") && ["today","replan","memo","quiz","wrong","me"].includes(_q.get("tab"))) tab = _q.get("tab");
 const FORCE_DATE = _q.get("date");
 let memoSub = "all", memoChap = "all", memoSearch = "";
 let memoDueOnly = false;
@@ -648,7 +703,7 @@ function rgba(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${(n 
 function load() {
   let x = {};
   try { x = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
-  const base = {memo: {}, wrong: {}, seen: {}, right: {}, check: {}, cs: {}, qdue: {}, pomo: {count: 0}, settings: {sound: true, vibrate: true, notif: false, font: 0, focus: false}};
+  const base = {memo: {}, wrong: {}, seen: {}, right: {}, check: {}, defer: {}, cs: {}, qdue: {}, pomo: {count: 0}, settings: {sound: true, vibrate: true, notif: false, font: 0, focus: false, replan: true}};
   if (!x.memo) {
     try {
       const old = JSON.parse(localStorage.getItem("police-study-v1") || "{}");
@@ -751,15 +806,91 @@ function dueQuestions() {
   return DB.questions.filter(q => { const id = qid(q.q); return S.wrong[id] && S.qdue && S.qdue[id] && S.qdue[id] <= td; });
 }
 function dueQuestionCount() { return dueQuestions().length; }
+function taskHours(t) {
+  const m = /(\d{1,2}):(\d{2})\s*[-\u2013\u2014]\s*(\d{1,2}):(\d{2})/.exec(t || "");
+  if (!m) return 2;
+  const a = Number(m[1]) + Number(m[2]) / 60, b = Number(m[3]) + Number(m[4]) / 60;
+  return b > a ? b - a : 2;
+}
+function todayDeferred() {
+  const td = todayStr();
+  if (!(S.defer && S.defer[td])) return false;
+  const p = planOf(td); if (!p) return false;
+  const c = S.check[td] || [];
+  return p.b.some((b, i) => !c[i] && b.s !== "exam");
+}
 function overdueTasks() {
-  const td = todayStr(), out = [];
+  const td = todayStr(), out = [], def = todayDeferred();
   DB.plan.forEach(p => {
-    if (p.d >= td) return;
+    if (p.d > td) return;
+    if (p.d === td && !def) return;
     const arr = S.check[p.d] || [];
     p.b.forEach((b, i) => { if (!arr[i] && b.s !== "exam") out.push({d: p.d, i, b}); });
   });
   return out;
 }
+function replanDeadline(s) {
+  const td = todayStr();
+  if (s === "any") {
+    const dates = DB.subjects.map(x => x.exam.slice(0, 10)).sort();
+    return dates.find(x => x > td) || "";
+  }
+  return SUB[s] ? SUB[s].exam.slice(0, 10) : "";
+}
+function buildReplan() {
+  const td = todayStr();
+  const od = overdueTasks();
+  const def = todayDeferred();
+  const res = { enabled: S.settings.replan !== false, deferred: def, byDay: {}, assigned: [], unscheduled: [], optional: [], count: od.length };
+  if (!res.enabled || !od.length) return res;
+  const days = DB.plan.filter(p => p.d >= td && !(def && p.d === td));
+  const capB = {}, capH = {};
+  days.forEach(p => {
+    capB[p.d] = Math.max(0, 4 - p.b.length);
+    capH[p.d] = Math.max(0, 9 - p.b.reduce((a, b) => a + taskHours(b.t), 0));
+  });
+  const items = od.map(x => Object.assign({}, x, { deadline: replanDeadline(x.b.s), hours: taskHours(x.b.t) }));
+  res.optional = items.filter(x => x.b.s === "any");
+  const work = items.filter(x => x.b.s !== "any").sort((a, b) =>
+    (a.deadline < b.deadline ? -1 : a.deadline > b.deadline ? 1 : 0)
+    || (a.d < b.d ? -1 : a.d > b.d ? 1 : a.i - b.i));
+  work.forEach(x => {
+    let placed = false;
+    if (x.deadline) {
+      for (const p of days) {
+        if (p.d >= x.deadline) break;
+        if (capB[p.d] > 0 && x.hours <= capH[p.d] + 0.01) {
+          capB[p.d]--;
+          capH[p.d] -= x.hours;
+          (res.byDay[p.d] = res.byDay[p.d] || []).push(x);
+          res.assigned.push(x);
+          placed = true;
+          break;
+        }
+      }
+    }
+    if (!placed) res.unscheduled.push(x);
+  });
+  return res;
+}
+function replanShort(d) {
+  const md = d.slice(5).split("-");
+  return Number(md[0]) + "/" + Number(md[1]);
+}
+function replanTaskRow(x, kind) {
+  const c = S.check[x.d] || [];
+  const col = subColor(x.b.s);
+  return `<div class="task ${c[x.i] ? "done" : ""}">
+    <button class="tick ${c[x.i] ? "on" : ""}" data-check="${x.i}" data-date="${x.d}" aria-label="补课打卡">${c[x.i] ? ico("check", 14) : ""}</button>
+    <div class="tt"><div class="tm"><span class="schip" style="background:${rgba(col, .15)};color:${col};border-color:${rgba(col, .35)}">${subName(x.b.s)}</span><span>${kind || "补课"} · 原 ${x.d.slice(5).replace("-", "月")}日 ${x.b.t}</span></div><div class="tp">${h(x.b.n)}</div></div>
+  </div>`;
+}
+function replanDayLabel(d) {
+  const p = planOf(d), md = d.slice(5).split("-");
+  return Number(md[0]) + "月" + Number(md[1]) + "日" + (p ? " · 周" + p.w : "");
+}
+
+
 function weakChapter() {
   let best = null;
   DB.subjects.forEach(s => {
@@ -790,12 +921,19 @@ function continueTarget() {
 function coachPanelHtml() {
   const d = todayStr(), p = planOf(d), ne = nextExam();
   const dc = dueCardCount(), dq = dueQuestionCount(), wc = weakChapter(), od = overdueTasks().length;
+  const rp = buildReplan();
   const tg = continueTarget(), bits = [];
   if (ne) { const days = Math.max(0, Math.ceil((new Date(ne.s.exam) - Date.now()) / 86400000)); bits.push(`距 <b>${ne.s.name}</b> 考试 <b>${days}</b> 天`); }
   if (p) { const c = S.check[d] || []; bits.push(`今日计划 <b>${p.b.filter((_, i) => c[i]).length}/${p.b.length}</b> 块`); }
   if (dc || dq) bits.push(`到期 <b>${dc}</b> 张卡 · <b>${dq}</b> 道错题`);
   if (wc) bits.push(`薄弱：<b>${h(wc.ch)}</b>（${wc.pct}%）`);
-  if (od) bits.push(`逾期 <b>${od}</b> 块`);
+  if (od) {
+    if (rp.enabled) {
+      const need = rp.assigned.length + rp.unscheduled.length;
+      if (need) bits.push(rp.unscheduled.length ? `补课已排 <b>${rp.assigned.length}/${need}</b> 块` : `补课已排期 <b>${need}</b> 块`);
+      if (rp.optional.length) bits.push(`其他待办 <b>${rp.optional.length}</b> 块`);
+    } else bits.push(`逾期 <b>${od}</b> 块`);
+  }
   return `<div class="panel coach">
     <div class="ptitle"><div><div class="kicker">STUDY COACH · LOCAL</div><h3>今日建议</h3></div><span class="cnt">本地智能</span></div>
     <div class="coach-line">${bits.join(" · ")}</div>
@@ -809,14 +947,31 @@ function coachPanelHtml() {
 function overduePanelHtml() {
   const od = overdueTasks();
   if (!od.length) return "";
-  const list = od.slice(0, 12).map(x => {
-    const c = S.check[x.d] || [];
-    return `<div class="task ${c[x.i] ? "done" : ""}">
-      <button class="tick ${c[x.i] ? "on" : ""}" data-check="${x.i}" data-date="${x.d}" aria-label="补课打卡">${c[x.i] ? ico("check", 14) : ""}</button>
-      <div class="tt"><div class="tm"><span class="schip" style="background:${rgba(subColor(x.b.s), .15)};color:${subColor(x.b.s)};border-color:${rgba(subColor(x.b.s), .35)}">${subName(x.b.s)}</span><span>${x.d.slice(5).replace("-", "月")}日 · ${x.b.t}</span></div><div class="tp">${h(x.b.n)}</div></div>
-    </div>`;
-  }).join("");
-  return `<details class="panel overdue"><summary>${ico("timer", 15)} 逾期任务 ${od.length} 块 · 点击补课</summary><div class="planlist">${list}${od.length > 12 ? `<p class="muted">还有 ${od.length - 12} 块，见“全程计划”。</p>` : ""}</div></details>`;
+  const rp = buildReplan();
+  if (!rp.enabled) {
+    const list = od.slice(0, 12).map(x => {
+      const c = S.check[x.d] || [];
+      return `<div class="task ${c[x.i] ? "done" : ""}">
+        <button class="tick ${c[x.i] ? "on" : ""}" data-check="${x.i}" data-date="${x.d}" aria-label="补课打卡">${c[x.i] ? ico("check", 14) : ""}</button>
+        <div class="tt"><div class="tm"><span class="schip" style="background:${rgba(subColor(x.b.s), .15)};color:${subColor(x.b.s)};border-color:${rgba(subColor(x.b.s), .35)}">${subName(x.b.s)}</span><span>${x.d.slice(5).replace("-", "月")}日 · ${x.b.t}</span></div><div class="tp">${h(x.b.n)}</div></div>
+      </div>`;
+    }).join("");
+    return `<details class="panel overdue"><summary>${ico("timer", 15)} 逾期任务 ${od.length} 块 · 点击补课</summary><div class="planlist">${list}${od.length > 12 ? `<p class="muted">还有 ${od.length - 12} 块，见“全程计划”。</p>` : ""}</div><div class="row" style="margin-top:8px"><button class="btn ghost btn-mini" data-replan="1">开启自动补课排期</button><button class="btn ghost btn-mini" data-to="replan">打开补课安排</button></div></details>`;
+  }
+  const td = todayStr();
+  const todayItems = rp.byDay[td] || [];
+  const futureDays = Object.keys(rp.byDay).filter(d => d !== td).sort();
+  const futureCount = futureDays.reduce((a, d) => a + rp.byDay[d].length, 0);
+  const def = todayDeferred();
+  return `<div class="panel overdue replan" id="replanPanel">
+    <div class="ptitle"><div><div class="kicker">AUTO CATCH-UP · LIVE</div><h3 style="font-family:var(--fd);font-size:18px;margin:2px 0 0">${def ? "今日已顺延" : "今日补课安排"}</h3></div><span class="cnt">已排 ${rp.assigned.length} 块</span></div>
+    <p class="muted rplan-note">按考试先后、每天最多 4 块 / 约 9 小时，把漏掉的任务自动排进剩余天数；每次勾选、顺延或跨天都会重算。</p>
+    ${todayItems.length ? `<div class="rplan-day"><div class="rplan-date">今天 · 先补这些</div>${todayItems.map(replanTaskRow).join("")}</div>` : `<div class="muted" style="margin:8px 0">今天没有补课任务${futureDays.length ? "；已排到后续日期。" : "。"}</div>`}
+    ${futureDays.length ? `<div class="rplan-next">后续 ${futureCount} 块已排到 ${futureDays.map(replanShort).join("、")}。</div>` : ""}
+    ${rp.unscheduled.length ? `<div class="rplan-next warn">有 ${rp.unscheduled.length} 块排不进考前，打开补课安排查看。</div>` : ""}
+    ${rp.optional.length ? `<div class="rplan-next">其他待办 ${rp.optional.length} 块（非考试任务，不占补课额度）。</div>` : ""}
+    <div class="row" style="margin-top:10px"><button class="btn primary btn-mini" data-to="replan">查看完整补课安排 →</button><button class="btn ghost btn-mini" data-replan="0">关闭自动重排</button></div>
+  </div>`;
 }
 function startDueCards() {
   memoDueOnly = true; memoSub = "all"; memoChap = "all"; memoSearch = "";
@@ -931,6 +1086,7 @@ function render() {
   app.className = "page";
   if (tab === "today") app.innerHTML = viewToday();
   else if (tab === "memo") app.innerHTML = viewMemo();
+  else if (tab === "replan") app.innerHTML = viewReplan();
   else if (tab === "quiz") app.innerHTML = viewQuiz();
   else if (tab === "wrong") app.innerHTML = viewWrong();
   else app.innerHTML = viewMe();
@@ -938,6 +1094,7 @@ function render() {
   document.querySelectorAll("nav.tabbar button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
   const sn = document.getElementById("streakNum"); if (sn) sn.textContent = streak();
   bind();
+  renderedDay = todayStr();
   if (tab === "today") updateCountdown();
 }
 
@@ -973,14 +1130,19 @@ function viewToday() {
     const c = S.check[d] || [];
     const done = p.b.filter((_, i) => c[i]).length;
     const complete = dayComplete(d);
+    const remainToday = p.b.filter((b, i) => !c[i] && b.s !== "exam").length;
+    const deferredNow = todayDeferred();
+    const canDefer = S.settings.replan !== false && remainToday > 0;
     todayHtml = `<div class="panel today-panel">
       <div class="ptitle"><div><div class="kicker">TODAY'S PLAN</div><h3>${d.slice(5).replace("-", "月")}日 · 周${p.w}</h3></div><div class="cnt">${done}/${p.b.length} 块</div></div>
       ${complete ? `<div class="done-banner">${ico("check", 15)} 今日打卡完成 · 连续 ${streak()} 天</div>` : ""}
+      ${deferredNow ? `<div class="defer-banner">${ico("timer", 14)} 今日剩余 ${remainToday} 块已顺延，补课从明天开始排；原任务仍保留在这里。<button class="btn ghost btn-mini" data-undefer="1">取消顺延</button></div>` : ""}
       ${p.b.map((b, i) => `<div class="task ${c[i] ? "done" : ""}">
         <button class="tick ${c[i] ? "on" : ""}" data-check="${i}" aria-label="完成任务">${c[i] ? ico("check", 14) : ""}</button>
         <div class="tt"><div class="tm"><span class="schip" style="background:${rgba(subColor(b.s), .15)};color:${subColor(b.s)};border-color:${rgba(subColor(b.s), .35)}">${subName(b.s)}</span><span>${b.t}</span></div><div class="tp">${h(b.n)}</div></div>
         ${b.s !== "exam" ? `<button class="go" data-learn="${b.s}" aria-label="去学">${ico("arrow", 15)}</button>` : ""}
       </div>`).join("")}
+      ${(!deferredNow && canDefer) ? `<div class="defer-row"><button class="btn ghost btn-mini" data-defer="1">今天实在没空？顺延今日剩余 ${remainToday} 块</button></div>` : ""}
     </div>`;
   } else if (DB.plan.length && d < DB.plan[0].d) {
     todayHtml = `<div class="panel"><div class="kicker">BEFORE START</div><h3 style="font-family:var(--fd);margin:3px 0 0;font-size:18px">计划从 ${DB.plan[0].d.slice(5).replace("-", "月")}日 开始</h3><p class="muted" style="margin:6px 0 0">今天是 ${d.slice(5)}。先熟悉一下：翻几张卡，随机做 10 题。</p></div>`;
@@ -1096,12 +1258,15 @@ function updateCountdown() {
   if (a) a.textContent = dd; if (b) b.textContent = hh;
 }
 function allPlanHtml() {
+  const rp = buildReplan();
   return `<details class="panel allplan"><summary><span>${ico("calendar", 16)} 查看全部 ${DB.plan.length} 天计划</span><span class="chev">${ico("chevron", 15)}</span></summary>
   <div class="planlist">${DB.plan.map(p => {
     const c = S.check[p.d] || [];
     const done = p.b.filter((_, i) => c[i]).length;
-    return `<div class="planrow"><div class="prh"><span>${p.d.slice(5).replace("-", "月")}日 · 周${p.w}</span><span class="muted">${done}/${p.b.length}</span></div>
-      <div class="prb">${p.b.map((b, i) => `<div style="margin-top:2px"><span class="schip" style="background:${rgba(subColor(b.s), .15)};color:${subColor(b.s)};border-color:${rgba(subColor(b.s), .35)}">${subName(b.s)}</span>${b.t} ${h(b.n)}</div>`).join("")}</div>
+    const extra = rp.enabled ? (rp.byDay[p.d] || []) : [];
+    return `<div class="planrow"><div class="prh"><span>${p.d.slice(5).replace("-", "月")}日 · 周${p.w}</span><span class="muted">${done}/${p.b.length}${extra.length ? ` · 补课 ${extra.length}` : ""}</span></div>
+      <div class="prb">${p.b.map((b, i) => `<div style="margin-top:2px"><span class="schip" style="background:${rgba(subColor(b.s), .15)};color:${subColor(b.s)};border-color:${rgba(subColor(b.s), .35)}">${subName(b.s)}</span>${b.t} ${h(b.n)}</div>`).join("")}
+      ${extra.map(x => `<div class="plan-extra"><span class="pb">补</span><span class="schip" style="background:${rgba(subColor(x.b.s), .15)};color:${subColor(x.b.s)};border-color:${rgba(subColor(x.b.s), .35)}">${subName(x.b.s)}</span>${x.b.t} ${h(x.b.n)}<span class="muted">（原 ${x.d.slice(5).replace("-", "/")}）</span></div>`).join("")}</div>
     </div>`;
   }).join("")}</div></details>`;
 }
@@ -1112,6 +1277,79 @@ function chapterList(sub) {
   DB.questions.forEach(q => { if ((sub === "all" || q.s === sub) && !out.includes(q.c)) out.push(q.c); });
   return out;
 }
+function viewReplan() {
+  const td = todayStr(), rp = buildReplan(), od = overdueTasks();
+  const now = new Date();
+  const timeStr = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+  if (!rp.enabled) {
+    return `<div class="wrap">
+      <div class="panel replan-hero">
+        <div class="ptitle"><div><div class="kicker">ADAPTIVE CATCH-UP</div><h3>补课安排</h3></div><span class="cnt">已关闭</span></div>
+        <p class="muted" style="margin:8px 0 10px;font-size:12px;line-height:1.75">自动补课排期已关闭。开启后，漏掉的考试任务会按考试先后、剩余天数自动分摊到每天。</p>
+        <div class="row"><button class="btn primary" data-replan="1">开启自动补课排期</button></div>
+      </div>
+      ${overduePanelHtml()}
+      <p class="muted" style="font-size:12px;line-height:1.8;margin:12px 2px">也可以到“我的 → 设置”打开。</p>
+    </div>`;
+  }
+  const p = planOf(td), c = S.check[td] || [];
+  const doneToday = p ? p.b.filter((_, i) => c[i]).length : 0;
+  const remainToday = p ? p.b.filter((b, i) => !c[i] && b.s !== "exam").length : 0;
+  const def = todayDeferred();
+  const dayKeys = Object.keys(rp.byDay).sort();
+  const todayItems = rp.byDay[td] || [];
+  const totalWork = rp.assigned.length + rp.unscheduled.length;
+  const dayCards = dayKeys.map(d => {
+    const dp = planOf(d), items = rp.byDay[d];
+    const baseH = dp ? dp.b.reduce((a, b) => a + taskHours(b.t), 0) : 0;
+    const extraH = items.reduce((a, x) => a + taskHours(x.b.t), 0);
+    return `<div class="rplan-card ${d === td ? "today" : ""}">
+      <div class="rplan-cardhead"><div><b>${replanDayLabel(d)}</b>${d === td ? `<span class="rtag">今天</span>` : ""}</div><span class="muted">原 ${dp ? dp.b.length : 0} 块 ${baseH.toFixed(1)}h + 补 ${items.length} 块 ${extraH.toFixed(1)}h</span></div>
+      ${items.map(replanTaskRow).join("")}
+    </div>`;
+  }).join("");
+  const loadRows = DB.plan.filter(dp => dp.d >= td).map(dp => {
+    const ex = rp.byDay[dp.d] || [];
+    const baseH = dp.b.reduce((a, b) => a + taskHours(b.t), 0);
+    const exH = ex.reduce((a, x) => a + taskHours(x.b.t), 0);
+    const totalH = baseH + exH;
+    const pct = Math.min(100, Math.round(totalH / 9 * 100));
+    const isExam = dp.b.some(b => b.s === "exam");
+    return `<div class="loadrow ${dp.d === td ? "today" : ""} ${totalH >= 8.5 ? "heavy" : ""}">
+      <div class="ldate"><b>${replanShort(dp.d)}</b><span>周${dp.w}${isExam ? " · 考试" : ""}${dp.d === td ? " · 今天" : ""}${def && dp.d === td ? " · 已顺延" : ""}</span></div>
+      <div class="lbar"><i style="width:${pct}%"></i></div>
+      <div class="lval"><b>${totalH.toFixed(1)}h</b><span>${dp.b.length + ex.length} 块${ex.length ? ` · 补${ex.length}` : ""}</span></div>
+    </div>`;
+  }).join("");
+  const unsHtml = rp.unscheduled.length ? `<div class="panel replan-warn"><div class="kicker">CAN'T FIT</div><h3 style="font-family:var(--fd);font-size:17px;margin:2px 0 4px">排不进考前的 ${rp.unscheduled.length} 块</h3><p class="muted" style="font-size:12px;line-height:1.7;margin:0 0 6px">剩余每日容量不足。优先完成它们，或放弃低优先级任务；勾选后剩余排期会实时重算。</p>${rp.unscheduled.map(replanTaskRow).join("")}</div>` : "";
+  const optHtml = rp.optional.length ? `<div class="panel"><div class="kicker">OTHER</div><h3 style="font-family:var(--fd);font-size:17px;margin:2px 0 4px">其他未完成 · ${rp.optional.length} 块</h3><p class="muted" style="font-size:12px;line-height:1.7;margin:0 0 6px">非考试内容，不占补课额度，也不自动排期；可自行补看。</p>${rp.optional.map(x => replanTaskRow(x, "其他")).join("")}</div>` : "";
+  return `<div class="wrap">
+    <div class="panel replan-hero">
+      <div class="ptitle"><div><div class="kicker">ADAPTIVE CATCH-UP · LIVE</div><h3>补课安排</h3></div><span class="muted" style="font-size:10px;white-space:nowrap" id="replanUpdated">更新于 ${timeStr}</span></div>
+      <p class="muted" style="font-size:12px;line-height:1.75;margin:8px 0 2px">按考试先后，把漏掉的任务排进剩余天数。每天最多 4 块、总时长约 9 小时；勾选任务、顺延今日或跨天后都会自动重排。</p>
+      <div class="stat-grid replan-stats">
+        <div class="cell"><b>${totalWork}</b><span>待补考试任务</span></div>
+        <div class="cell"><b>${rp.assigned.length}</b><span>已排入</span></div>
+        <div class="cell"><b>${rp.unscheduled.length}</b><span>排不下</span></div>
+        <div class="cell"><b>${todayItems.length}</b><span>今日补课</span></div>
+      </div>
+      <div class="replan-meta">${p ? `今日原计划 <b>${doneToday}/${p.b.length}</b> 块` : "今日无原计划"}${def ? " · 今日剩余已顺延" : ""}${rp.optional.length ? ` · 其他待办 <b>${rp.optional.length}</b> 块` : ""}</div>
+      ${def ? `<div class="defer-banner">${ico("timer", 14)} 今日剩余 ${remainToday} 块已顺延，补课从明天开始排；原任务仍留在今日计划里。<button class="btn ghost btn-mini" data-undefer="1">取消顺延</button></div>` : (remainToday > 0 ? `<div class="defer-row"><button class="btn ghost" data-defer="1">今天实在没空？顺延今日剩余 ${remainToday} 块</button></div>` : "")}
+    </div>
+    ${!od.length ? `<div class="panel replan-empty"><div class="kicker">ALL CLEAR</div><h3 style="font-family:var(--fd);font-size:17px;margin:2px 0 6px">目前没有漏掉的任务</h3><p class="muted" style="font-size:12px;line-height:1.75;margin:0">按时完成当天计划，这里会自动出现补课安排。今天如果实在没空，也可以直接点上面的“顺延今日剩余”。</p><div class="row" style="margin-top:10px"><button class="btn primary btn-mini" data-to="today">回今日计划</button></div></div>` : ""}
+    ${dayCards ? `<div class="panel"><div class="ptitle"><div><div class="kicker">DAY BY DAY</div><h3 style="font-family:var(--fd);font-size:17px;margin:2px 0 0">补课日程</h3></div><span class="muted" style="font-size:10px">以天为单位</span></div><div class="rplan-cards">${dayCards}</div></div>` : ""}
+    ${unsHtml}
+    ${optHtml}
+    <div class="panel">
+      <div class="ptitle"><div><div class="kicker">DAILY LOAD</div><h3 style="font-family:var(--fd);font-size:17px;margin:2px 0 0">每日负荷</h3></div><span class="muted" style="font-size:10px">原计划 + 补课 · 含考试</span></div>
+      <p class="muted" style="font-size:11px;margin:6px 0 4px">按天安排；上限约 9 小时 / 4 块，达到 8.5 小时会标成重负荷。</p>
+      <div class="loadlist">${loadRows}</div>
+    </div>
+    <details class="panel"><summary style="cursor:pointer;display:block">排期规则</summary><div class="muted" style="font-size:12px;line-height:1.8;margin-top:8px">① 只排过去未完成的任务；今天未完成默认从明天开始排，也可点“顺延今日剩余”立即加入。② 考试早的先补，同科越早的逾期越先，绝不排到该科考试当天或之后。③ 每天最多 4 块、总学习时长约 9 小时（含考试）。④ 排不下的单独列出，不假装排完。⑤ 综合/非考试任务不占额度。⑥ 全部为本地自动计算，不联网。</div></details>
+    <div class="row" style="margin:10px 0 0"><button class="btn ghost btn-mini" data-to="today">回今日计划</button><button class="btn ghost btn-mini" data-replan="0">关闭自动补课排期</button></div>
+  </div>`;
+}
+
 function viewMemo() {
   const list = memoCards();
   const done = list.filter(c => S.memo[cardId(c)]).length;
@@ -1516,6 +1754,7 @@ function viewMe() {
       <div class="switch"><span>重播开场封面</span><button class="btn ghost" id="replayCover">重播</button></div>
       <div class="switch"><span>阅读字号</span><div class="seg"><button class="${(S.settings.font || 0) === 0 ? "on" : ""}" data-font="0">标准</button><button class="${S.settings.font === 1 ? "on" : ""}" data-font="1">大</button><button class="${S.settings.font === 2 ? "on" : ""}" data-font="2">特大</button></div></div>
       <div class="switch"><span>专注模式（关极光/流星/彩纸）</span><div class="tg ${S.settings.focus ? "on" : ""}" id="tgFocus"></div></div>
+      <div class="switch"><span>自动补课排期（每天≤4块 / 约9h）</span><div class="tg ${S.settings.replan !== false ? "on" : ""}" id="tgReplan"></div></div>
       <div class="switch"><span>音效</span><div class="tg ${S.settings.sound ? "on" : ""}" id="tgSound"></div></div>
       <div class="switch"><span>震动反馈</span><div class="tg ${S.settings.vibrate ? "on" : ""}" id="tgVib"></div></div>
       <div class="switch"><span>浏览器通知（需授权）</span><div class="tg ${S.settings.notif ? "on" : ""}" id="tgNotif"></div></div>
@@ -1607,7 +1846,7 @@ function importSyncCode(code) {
   const m = unpackBits(obj.m, DB.cards.length), se = unpackBits(obj.s, DB.questions.length);
   const ri = unpackBits(obj.r, DB.questions.length), wr = unpackBits(obj.w, DB.questions.length);
   const cb = unpackBits(obj.c, DB.plan.length * 3);
-  const ns = {memo: {}, wrong: {}, seen: {}, right: {}, check: {}, cs: {}, qdue: {}, pomo: {count: obj.p || 0}, settings: {sound: true, vibrate: true, notif: false, font: 0, focus: false}};
+  const ns = {memo: {}, wrong: {}, seen: {}, right: {}, check: {}, defer: {}, cs: {}, qdue: {}, pomo: {count: obj.p || 0}, settings: {sound: true, vibrate: true, notif: false, font: 0, focus: false, replan: true}};
   DB.cards.forEach((c, i) => { if (m[i]) ns.memo[cardId(c)] = 1; });
   DB.questions.forEach((q, i) => {
     const id = qid(q.q);
@@ -1806,6 +2045,7 @@ function goTab(next) {
 
 function bind() {
   document.querySelectorAll("nav.tabbar button").forEach(btn => { btn.onclick = () => goTab(btn.dataset.tab); });
+  document.querySelectorAll("[data-to]").forEach(b => { b.onclick = () => goTab(b.dataset.to); });
   document.querySelectorAll("[data-goto]").forEach(el => {
     el.onclick = () => { memoSub = el.dataset.goto; memoChap = "all"; goTab("memo"); };
     let tf = 0, te = null;
@@ -1835,8 +2075,8 @@ function bind() {
     el.onclick = () => {
       const d = el.dataset.date || todayStr(), p = planOf(d); if (!p) return;
       const i = Number(el.dataset.check);
-      const arr = S.check[d] || []; arr[i] = !arr[i]; S.check[d] = arr; save();
       const was = dayComplete(d);
+      const arr = S.check[d] || []; arr[i] = !arr[i]; S.check[d] = arr; save();
       render();
       if (!was && dayComplete(d)) { soundDone(); confetti(); } else if (arr[i]) beep(700, .07);
     };
@@ -1894,7 +2134,7 @@ function bind() {
     quizOrder = []; resetQ(); render();
   };
   const cw = document.getElementById("clearWrong"); if (cw) cw.onclick = () => { if (confirm("清空错题本？")) { S.wrong = {}; save(); render(); } };
-  const ra = document.getElementById("resetAll"); if (ra) ra.onclick = () => { if (confirm("清空全部学习记录？")) { S = {memo: {}, wrong: {}, seen: {}, right: {}, check: {}, cs: {}, qdue: {}, pomo: {count: 0}, settings: {sound: true, vibrate: true, notif: false, font: 0, focus: false}}; save(); render(); } };
+  const ra = document.getElementById("resetAll"); if (ra) ra.onclick = () => { if (confirm("清空全部学习记录？")) { S = {memo: {}, wrong: {}, seen: {}, right: {}, check: {}, defer: {}, cs: {}, qdue: {}, pomo: {count: 0}, settings: {sound: true, vibrate: true, notif: false, font: 0, focus: false, replan: true}}; save(); render(); } };
   const ps = document.getElementById("pomoStart"); if (ps) ps.onclick = pomoToggle;
   const pr = document.getElementById("pomoReset"); if (pr) pr.onclick = pomoReset;
   const rc = document.getElementById("replayCover"); if (rc) rc.onclick = () => { try { sessionStorage.removeItem("coverShown"); } catch (e) {} location.reload(); };
@@ -1938,11 +2178,15 @@ function bind() {
   const cp = document.getElementById("copyPromo");
   if (cp) cp.onclick = () => {
     const link = location.href.split("#")[0];
-    const text = "期末周自救产物：把这学期马原、警察行政法学、毛概、道交设的重点和题整理成了一个网页复习站。108 张背诵卡、267 道题、21 天计划，错题本、间隔复习、模拟考、大题自测和挖空都有。个人整理，非学校官方，不收费、不注册；有错题欢迎直接告诉我。\n" + link;
+    const text = "期末周自救产物：把这学期马原、警察行政法学、毛概、道交设的重点和题整理成了一个网页复习站。108 张背诵卡、267 道题、21 天计划，漏学实时补课安排，错题本、间隔复习、模拟考、大题自测和挖空都有。个人整理，非学校官方，不收费、不注册；有错题欢迎直接告诉我。\n" + link;
     copyPlain(text, ok => toast(ok ? "推荐语已复制" : "复制失败"));
   };
   document.querySelectorAll("[data-font]").forEach(b => { b.onclick = () => { S.settings.font = Number(b.dataset.font); save(); render(); }; });
   const tgf = document.getElementById("tgFocus"); if (tgf) tgf.onclick = () => { S.settings.focus = !S.settings.focus; save(); render(); };
+  const tgr = document.getElementById("tgReplan"); if (tgr) tgr.onclick = () => { S.settings.replan = S.settings.replan === false; save(); render(); };
+  document.querySelectorAll("[data-replan]").forEach(b => { b.onclick = () => { S.settings.replan = b.dataset.replan === "1"; save(); render(); }; });
+  document.querySelectorAll("[data-defer]").forEach(b => { b.onclick = () => { S.defer = S.defer || {}; S.defer[todayStr()] = true; S.settings.replan = true; save(); render(); toast("今日剩余任务已顺延到补课排期"); }; });
+  document.querySelectorAll("[data-undefer]").forEach(b => { b.onclick = () => { if (S.defer) delete S.defer[todayStr()]; save(); render(); toast("已取消今日顺延"); }; });
   const tgs = document.getElementById("tgSound"); if (tgs) tgs.onclick = () => { S.settings.sound = !S.settings.sound; save(); render(); };
   const tgv = document.getElementById("tgVib"); if (tgv) tgv.onclick = () => { S.settings.vibrate = !S.settings.vibrate; save(); render(); };
   const tgn = document.getElementById("tgNotif");
@@ -1989,7 +2233,19 @@ window.addEventListener("scroll", () => {
   const max = document.documentElement.scrollHeight - window.innerHeight;
   sb.style.width = (max > 0 ? Math.min(100, window.scrollY / max * 100) : 0) + "%";
 }, {passive: true});
-setInterval(() => { if (tab === "today") updateCountdown(); const cv = document.getElementById("cover"); if (cv && cv.classList.contains("show")) updateCoverCountdown(); }, 30000);
+function checkDayRollover() {
+  if (!renderedDay || todayStr() === renderedDay) return;
+  if (quizMock || document.getElementById("ov") || document.getElementById("res") || document.querySelector(".modal.show")) return;
+  renderedDay = todayStr(); render();
+}
+setInterval(() => {
+  if (tab === "today") updateCountdown();
+  const cv = document.getElementById("cover"); if (cv && cv.classList.contains("show")) updateCoverCountdown();
+  checkDayRollover();
+  const ru = document.getElementById("replanUpdated");
+  if (ru) ru.textContent = "更新于 " + new Date().toTimeString().slice(0, 5);
+}, 30000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) checkDayRollover(); });
 setInterval(checkNotif, 30000);
 if (_q.get("startcover") === "1") setTimeout(startCover, 700);
 if (_q.get("syncexport") === "1") setTimeout(() => openSync("export"), 400);
@@ -2022,7 +2278,7 @@ if (_q.get("testsync") === "1") setTimeout(() => {
   rateCard(cardId(DB.cards[0]), 2);
   S.qdue[qid(DB.questions[1].q)] = todayStr();
   const code = makeSyncCode();
-  S = {memo: {}, wrong: {}, seen: {}, right: {}, check: {}, cs: {}, qdue: {}, pomo: {count: 0}, settings: {sound: true, vibrate: true, notif: false, font: 0, focus: false}};
+  S = {memo: {}, wrong: {}, seen: {}, right: {}, check: {}, defer: {}, cs: {}, qdue: {}, pomo: {count: 0}, settings: {sound: true, vibrate: true, notif: false, font: 0, focus: false, replan: true}};
   importSyncCode(code);
   const ok = !!S.memo[cardId(DB.cards[0])] && !!S.seen[qid(DB.questions[0].q)] && !!S.right[qid(DB.questions[0].q)] && S.wrong[qid(DB.questions[1].q)] === 2 && !!(S.check[DB.plan[1].d] || [])[0] && S.pomo.count === 3 && !!(S.cs[cardId(DB.cards[0])] && S.cs[cardId(DB.cards[0])].lv === 1) && S.qdue[qid(DB.questions[1].q)] === todayStr();
   document.title = "SYNCTEST:" + (ok ? "OK" : "FAIL") + ":len=" + code.length;
