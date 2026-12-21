@@ -7,9 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="期末复习站">
-<meta name="description" content="四门期末复习站：马原、警察行政法学、毛概、道交设。108 张背诵卡、267 道题、21 天计划，漏学实时补课安排，间隔复习、错题本、学习教练、模拟考、大题自测和挖空。">
+<meta name="description" content="四门期末复习站：马原、警察行政法学、毛概、道交设。108 张背诵卡、267 道题、21 天计划，漏学实时补课安排，间隔复习、错题本、学习教练、全屏番茄钟、模拟考、大题自测和挖空。">
 <meta property="og:title" content="期末复习站 · 四门期末冲刺">
-<meta property="og:description" content="108 张背诵卡、267 道题、21 天计划，漏学实时补课安排，间隔复习、错题本、学习教练、模拟考、大题自测和挖空。">
+<meta property="og:description" content="108 张背诵卡、267 道题、21 天计划，漏学实时补课安排，间隔复习、错题本、学习教练、全屏番茄钟、模拟考、大题自测和挖空。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://monitor322.github.io/final-review/">
 <meta property="og:site_name" content="期末复习站">
@@ -487,7 +487,7 @@ body.reveal nav.tabbar{animation:tabIn .9s .5s both}
 @keyframes tabIn{from{opacity:0;transform:translate(-50%,26px)}to{opacity:1;transform:translate(-50%,0)}}
 @media (max-height:620px){.cover-title{font-size:34px;letter-spacing:5px}.seal-wrap{width:132px;height:132px;margin:8px 0 2px}.seal-img{width:112px}.seal-badge{width:44px}.seal-ring{width:138px;height:138px}.cover-quote{display:none}.cover-foot{margin-top:12px}}@media (max-width:600px){.bg-aurora{filter:blur(28px)}.panel,.subcard{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(15,22,38,.82)}}
 @media (max-width:420px){.wrap{padding:10px}.cd b{font-size:48px}.face{padding:18px 16px}.face .t{font-size:23px}.big{font-size:22px}.subcard{padding:11px}.t2{display:none}nav.tabbar button em{font-size:9px}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){html:not(.pomo-motion-on) *{animation:none!important;transition:none!important}}
 
 
 /* 自动补课排期 */
@@ -589,6 +589,162 @@ body.fx-lite .panel,
 body.fx-lite .subcard { animation: none !important; }
 body.fx-lite .subcard { will-change: auto; }
 
+/* ===== v10 番茄钟 · 专注空间 ===== */
+html.pomo-open, body.pomo-open { overflow: hidden; }
+.pomo-overlay {
+  position: fixed; inset: 0; z-index: 96; display: none; overflow-y: auto; overscroll-behavior: contain;
+  color: #f3eddf; -webkit-overflow-scrolling: touch;
+  background:
+    radial-gradient(80% 55% at 50% 8%, rgba(233,196,106,.10), transparent 62%),
+    radial-gradient(55% 45% at 88% 92%, rgba(42,84,160,.16), transparent 70%),
+    radial-gradient(50% 45% at 8% 86%, rgba(28,103,100,.13), transparent 70%),
+    linear-gradient(180deg, #05070d 0%, #070b13 45%, #05070c 100%);
+  --pa: #e9c46a; --pa-lt: #f6e3ae; --pa-soft: rgba(233,196,106,.16); --pa-line: rgba(233,196,106,.38); --pa-ink: #1a1408;
+}
+.pomo-overlay.show { display: block; }
+.pomo-overlay { scrollbar-width: none; -ms-overflow-style: none; }
+.pomo-overlay::-webkit-scrollbar { display: none; }
+.pomo-overlay.mode-short { --pa: #8ecdb6; --pa-lt: #c7ebde; --pa-soft: rgba(142,205,182,.15); --pa-line: rgba(142,205,182,.4); --pa-ink: #081814; }
+.pomo-overlay.mode-long { --pa: #a9bcf2; --pa-lt: #d6e0fb; --pa-soft: rgba(169,188,242,.15); --pa-line: rgba(169,188,242,.4); --pa-ink: #0d1426; }
+.pomo-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.pomo-orb { position: absolute; border-radius: 50%; background: radial-gradient(circle, var(--pa-soft), transparent 68%); animation: pomoFloat 20s ease-in-out infinite alternate; }
+.pomo-orb.o1 { width: 55vmax; height: 55vmax; left: -22vmax; top: -25vmax; }
+.pomo-orb.o2 { width: 60vmax; height: 60vmax; right: -28vmax; bottom: -34vmax; animation-delay: -7s; animation-duration: 25s; }
+.pomo-orb.o3 { width: 34vmax; height: 34vmax; left: 35%; top: 37%; opacity: .55; animation-delay: -12s; animation-duration: 28s; }
+@keyframes pomoFloat { from { transform: translate3d(0,0,0) scale(.94); opacity: .55; } to { transform: translate3d(3vmax,-2.5vmax,0) scale(1.06); opacity: .95; } }
+.pomo-stars { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.pomo-stars i { position: absolute; left: var(--x); top: var(--y); width: var(--sz, 2px); height: var(--sz, 2px); border-radius: 50%; background: #fff3d0; opacity: .25; box-shadow: 0 0 6px rgba(255,240,200,.7); animation: pomoTwinkle var(--d, 4s) ease-in-out infinite alternate; animation-delay: var(--dl, 0s); }
+@keyframes pomoTwinkle { from { opacity: .10; transform: scale(.72); } to { opacity: .9; transform: scale(1.18); } }
+.pomo-shoot { position: absolute; top: 12%; left: -20%; width: 140px; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,244,214,.9)); transform: rotate(18deg); box-shadow: 0 0 8px rgba(255,230,170,.55); opacity: 0; animation: pomoShoot 13s ease-in infinite; pointer-events: none; }
+.pomo-shoot.s2 { top: 29%; left: -24%; animation-delay: 6.5s; animation-duration: 17s; }
+@keyframes pomoShoot { 0% { opacity: 0; transform: translate(-80px,-20px) rotate(18deg); } 7% { opacity: .7; } 18% { opacity: 0; transform: translate(640px,170px) rotate(18deg); } 100% { opacity: 0; transform: translate(640px,170px) rotate(18deg); } }
+.pomo-shell {
+  position: relative; z-index: 1; width: 100%; max-width: 860px; margin: 0 auto;
+  min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
+  padding: calc(16px + env(safe-area-inset-top)) 20px calc(12px + env(safe-area-inset-bottom));
+}
+.pomo-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 2px 2px 0; }
+.pomo-brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.pomo-mark { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--pa-line); background: var(--pa-soft); color: var(--pa); display: grid; place-items: center; flex: none; }
+.pomo-brand b { display: block; font-family: var(--fd); font-size: 15px; letter-spacing: 1.5px; color: #f2e7cf; line-height: 1.25; }
+.pomo-brand span { display: block; font-size: 8px; letter-spacing: 2.8px; color: #91855f; margin-top: 1px; }
+.pomo-tools { display: flex; gap: 7px; flex: none; }
+.pomo-tool { width: 36px; height: 36px; padding: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.11); background: rgba(255,255,255,.035); color: #c9c1ae; display: grid; place-items: center; font-family: var(--fb); font-size: 20px; line-height: 1; cursor: pointer; transition: background .2s, border-color .2s, color .2s, transform .15s; }
+.pomo-tool:hover { background: rgba(255,255,255,.08); border-color: var(--pa-line); color: var(--pa-lt); }
+.pomo-tool:active { transform: scale(.92); }
+.pomo-tool.pomo-text { width: auto; padding: 0 12px; border-radius: 999px; font-size: 11px; letter-spacing: .6px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+.pomo-tool.pomo-text svg { flex: none; }
+.pomo-main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 13px; padding: 14px 0 10px; min-height: 0; }
+.pomo-modes { display: inline-flex; gap: 3px; padding: 4px; border-radius: 999px; border: 1px solid rgba(255,255,255,.08); background: rgba(5,8,14,.45); }
+.pomo-modes button { border: 0; background: transparent; color: #9d9a8d; font-family: var(--fb); font-size: 12px; letter-spacing: .6px; padding: 7px 17px; border-radius: 999px; cursor: pointer; transition: background .25s, color .25s; }
+.pomo-modes button.on { background: var(--pa); color: var(--pa-ink); font-weight: 800; box-shadow: 0 5px 18px -8px var(--pa); }
+.pomo-cycle { display: flex; align-items: center; gap: 10px; font-size: 10.5px; color: #b3aa94; letter-spacing: .8px; min-height: 16px; }
+.pomo-dots { display: flex; gap: 5px; }
+.pomo-dots i { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,.15); transition: background .3s, box-shadow .3s; }
+.pomo-dots i.on { background: var(--pa); box-shadow: 0 0 9px var(--pa-soft); }
+.pomo-stage { position: relative; width: min(72vw, 310px); aspect-ratio: 1/1; display: grid; place-items: center; margin: 1px 0; flex: none; }
+.pomo-halo { position: absolute; inset: -15%; border-radius: 50%; background: radial-gradient(circle, var(--pa-soft), transparent 68%); animation: pomoBreathe 10s ease-in-out infinite; pointer-events: none; z-index: 0; }
+.pomo-overlay.mode-short .pomo-halo { animation-duration: 7s; }
+.pomo-overlay.mode-long .pomo-halo { animation-duration: 11s; }
+@keyframes pomoBreathe { 0%, 100% { transform: scale(.94); opacity: .62; } 50% { transform: scale(1.05); opacity: 1; } }
+.pomo-halo::after { content: ""; position: absolute; inset: 14%; border-radius: 50%; border: 1px solid var(--pa-line); opacity: 0; animation: pomoRipple 7s ease-out infinite; }
+@keyframes pomoRipple { 0% { transform: scale(.82); opacity: .48; } 62% { opacity: .14; } 100% { transform: scale(1.24); opacity: 0; } }
+.pomo-comet { position: absolute; inset: 0; z-index: 2; pointer-events: none; animation: pomoComet 22s linear infinite; }
+.pomo-comet i { position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #fff6df; box-shadow: 0 0 15px 5px var(--pa), 0 0 32px 12px var(--pa-soft); }
+@keyframes pomoComet { to { transform: rotate(360deg); } }
+.pomo-ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); z-index: 1; overflow: visible; }
+.pomo-track { fill: none; stroke: rgba(255,255,255,.075); stroke-width: 3.5; }
+.pomo-prog { fill: none; stroke: var(--pa); stroke-width: 4; stroke-linecap: round; transition: stroke-dashoffset .5s linear; filter: drop-shadow(0 0 7px var(--pa-soft)); }
+.pomo-center { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 4px; transform: translateY(2px); }
+.pomo-state { font-size: 10px; font-weight: 800; letter-spacing: 4px; color: var(--pa); text-indent: 4px; }
+.pomo-time { font-family: var(--fd); font-size: clamp(58px, 15vw, 90px); line-height: 1; font-weight: 900; letter-spacing: 2px; color: #f8efdd; font-variant-numeric: tabular-nums; text-shadow: 0 2px 32px var(--pa-soft); }
+.pomo-round { font-size: 10px; letter-spacing: 1.5px; color: #99917d; margin-top: 3px; }
+.pomo-intent-wrap { width: min(100%, 360px); display: flex; flex-direction: column; align-items: center; gap: 3px; border-bottom: 1px solid rgba(255,255,255,.11); padding: 2px 8px 6px; transition: border-color .25s; }
+.pomo-intent-wrap:focus-within { border-color: var(--pa-line); }
+.pomo-intent-wrap span { font-size: 8.5px; letter-spacing: 2.6px; color: #8b826a; }
+.pomo-intent { width: 100%; border: 0; outline: 0; background: transparent; color: #ede5d4; font-family: var(--fb); font-size: 13px; line-height: 1.5; text-align: center; padding: 0; }
+.pomo-intent::placeholder { color: #6e695b; }
+.pomo-breath { font-size: 11.5px; color: #b9b19d; letter-spacing: 1px; padding: 3px 0 1px; text-align: center; animation: pomoBreathText 7s ease-in-out infinite; }
+@keyframes pomoBreathText { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.pomo-actions { display: flex; flex-direction: column; align-items: center; gap: 7px; margin-top: 4px; }
+.pomo-mainbtn { min-width: 200px; height: 52px; padding: 0 28px; border: 0; border-radius: 999px; background: linear-gradient(135deg, var(--pa), var(--pa-lt)); color: var(--pa-ink); font-family: var(--fb); font-weight: 900; font-size: 15px; letter-spacing: 1px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; box-shadow: 0 14px 38px -16px var(--pa), inset 0 1px 0 rgba(255,255,255,.5); transition: transform .15s, box-shadow .25s; }
+.pomo-mainbtn:active { transform: scale(.96); }
+.pomo-mainbtn { animation: pomoBtnPulse 5.6s ease-in-out infinite; }
+@keyframes pomoBtnPulse { 0%, 100% { box-shadow: 0 14px 38px -16px var(--pa), inset 0 1px 0 rgba(255,255,255,.5); } 50% { box-shadow: 0 18px 50px -13px var(--pa), inset 0 1px 0 rgba(255,255,255,.62); } }
+.pomo-subrow { display: flex; gap: 14px; }
+.pomo-softbtn { border: 0; background: transparent; color: #98917f; font-family: var(--fb); font-size: 11.5px; letter-spacing: .5px; padding: 5px 8px; cursor: pointer; }
+.pomo-softbtn:hover { color: var(--pa-lt); }
+.pomo-note { font-family: var(--fd); font-size: 13.5px; color: #c7bda6; letter-spacing: .5px; text-align: center; min-height: 22px; margin-top: 1px; }
+.pomo-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 10px; color: #757062; padding: 8px 2px 2px; border-top: 1px solid rgba(255,255,255,.055); }
+.pomo-foot #pomoStats { letter-spacing: .3px; }
+.pomo-foot #pomoWake { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; }
+.pomo-dot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,.18); flex: none; }
+.pomo-dot.on { background: #8ecdb6; box-shadow: 0 0 8px #8ecdb6; }
+.pomo-key { opacity: .6; }
+.pomo-sheet { position: fixed; inset: 0; z-index: 5; display: none; align-items: flex-end; justify-content: center; padding: 14px; background: rgba(2,4,9,.8); }
+.pomo-sheet.show { display: flex; }
+.pomo-sheet-box { width: 100%; max-width: 560px; max-height: 86dvh; overflow-y: auto; border-radius: 24px; border: 1px solid rgba(233,196,106,.17); background: linear-gradient(180deg, #0d1320, #080c14); padding: 17px 17px 15px; box-shadow: 0 30px 70px -20px #000; }
+.pomo-sheet-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 7px; }
+.pomo-sheet-head h3 { font-family: var(--fd); font-size: 23px; margin: 2px 0 0; color: #f2e8d3; }
+.pomo-set-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px dashed rgba(255,255,255,.075); }
+.pomo-set-row:last-child { border-bottom: 0; }
+.pomo-set-row b { display: block; font-size: 13px; font-weight: 600; color: #e6e1d6; }
+.pomo-set-row small { display: block; font-size: 10px; line-height: 1.45; color: #8a877c; margin-top: 2px; }
+.pomo-stepper { display: flex; align-items: center; gap: 7px; flex: none; }
+.pomo-stepper span { min-width: 50px; text-align: center; font-size: 12.5px; color: #e8d7ae; font-variant-numeric: tabular-nums; }
+.pomo-stepbtn { width: 36px; height: 36px; padding: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.055); color: #efe3c5; font-family: var(--fb); font-size: 20px; line-height: 1; display: grid; place-items: center; cursor: pointer; }
+.pomo-set-row.pomo-dur { flex-wrap: wrap; row-gap: 7px; }
+.pomo-presets { width: 100%; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 9px; letter-spacing: .5px; color: #858176; }
+.pomo-presets button { min-width: 38px; height: 27px; padding: 0 8px; border-radius: 999px; border: 1px solid rgba(255,255,255,.11); background: rgba(255,255,255,.035); color: #bdb6a4; font-family: var(--fb); font-size: 10.5px; cursor: pointer; }
+.pomo-presets button.on { background: var(--pa); border-color: var(--pa); color: var(--pa-ink); font-weight: 800; }
+.pomo-time { cursor: pointer; }
+.pomo-stepbtn:disabled { opacity: .25; cursor: default; }
+.pomo-set-row.ptoggle { padding: 12px 0; }
+.pomo-set-row.ptoggle .tg { transform: scale(.88); transform-origin: right center; }
+.pomo-set-note { font-size: 11px; line-height: 1.75; margin: 8px 0 10px; }
+.pomo-sheet .row { display: flex; gap: 8px; justify-content: flex-end; }
+.pomo-sheet-actions { position: sticky; bottom: -1px; padding: 10px 0 2px; background: linear-gradient(180deg, rgba(8,12,20,0), #080c14 32%); z-index: 2; }
+.pomo-overlay.pomo-nomotion,
+.pomo-overlay.pomo-nomotion * { animation: none !important; transition: none !important; }
+#pomoBtn { position: relative; }
+#pomoBtn.running::after { content: ""; position: absolute; right: 7px; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: #e9c46a; box-shadow: 0 0 8px #e9c46a; animation: pomoDot 2.6s ease-in-out infinite; }
+@keyframes pomoDot { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+body.fx-lite .pomo-orb { display: none; }
+/* 今日页的专注空间入口 */
+.pomo-entry { position: relative; overflow: hidden; padding: 15px 15px 14px; border-color: rgba(233,196,106,.22); background: linear-gradient(145deg, rgba(22,35,57,.93), rgba(8,13,22,.96)); cursor: pointer; }
+.pomo-entry-glow { position: absolute; right: -50px; top: -70px; width: 210px; height: 210px; border-radius: 50%; background: radial-gradient(circle, rgba(233,196,106,.19), transparent 65%); pointer-events: none; }
+.pomo-entry-top { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.pomo-entry h3 { font-family: var(--fd); font-size: 20px; margin: 2px 0 3px; }
+.pomo-entry-top p { font-size: 11px; line-height: 1.6; margin: 0; max-width: 310px; }
+.pomo-entry-state { flex: none; font-size: 9.5px; letter-spacing: .5px; color: #e9d59f; background: rgba(233,196,106,.1); border: 1px solid rgba(233,196,106,.25); border-radius: 999px; padding: 4px 9px; white-space: nowrap; }
+.pomo-entry-row { position: relative; display: flex; align-items: center; gap: 14px; margin-top: 11px; }
+.pomo-entry-ring { width: 82px; height: 82px; flex: none; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--gold) calc(var(--p,0)*1%), rgba(255,255,255,.08) 0); box-shadow: 0 0 26px -10px rgba(233,196,106,.5); }
+.pomo-entry-ring span { width: 68px; height: 68px; border-radius: 50%; background: #09101c; display: grid; place-items: center; font-family: var(--fd); font-weight: 900; font-size: 18px; color: #f2e6c6; font-variant-numeric: tabular-nums; box-shadow: inset 0 0 0 1px rgba(233,196,106,.14); }
+.pomo-entry-side { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.pomo-entry-stats { font-size: 10.5px; color: #9f987f; line-height: 1.6; }
+.pomo-entry .btn { min-height: 38px; padding: 9px 16px; font-size: 12.5px; }
+@media (max-width: 600px) {
+  .pomo-shell { padding: calc(12px + env(safe-area-inset-top)) 14px calc(8px + env(safe-area-inset-bottom)); }
+  .pomo-main { gap: 10px; padding: 8px 0 8px; }
+  .pomo-stage { width: min(70vw, 280px); }
+  .pomo-modes button { padding: 7px 14px; font-size: 11.5px; }
+  .pomo-time { font-size: clamp(56px, 16vw, 80px); }
+  .pomo-intent-wrap { width: min(100%, 310px); }
+  .pomo-mainbtn { min-width: 190px; height: 50px; font-size: 14px; }
+  .pomo-key { display: none; }
+  .pomo-foot { font-size: 9.5px; }
+  .pomo-sheet { padding: 10px; }
+  .pomo-sheet-box { padding: 14px 14px 12px; border-radius: 22px; }
+}
+@media (max-height: 720px) {
+  .pomo-main { gap: 7px; padding: 4px 0 5px; }
+  .pomo-stage { width: min(58vh, 260px); }
+  .pomo-note { display: none; }
+  .pomo-intent-wrap { padding-bottom: 4px; }
+  .pomo-foot { padding-top: 5px; }
+}
+@media (pointer: coarse) { .pomo-key { display: none; } }
+
 </style>
 </head>
 <body>
@@ -631,6 +787,7 @@ body.fx-lite .subcard { will-change: auto; }
   <button data-tab="wrong"><span class="ico" data-icon="alert"></span><em>错题</em></button>
   <button data-tab="me"><span class="ico" data-icon="award"></span><em>我的</em></button>
 </nav>
+<div class="pomo-overlay" id="pomoOverlay" aria-hidden="true"></div>
 <div class="modal" id="feedbackModal">
   <div class="modal-box">
     <div class="kicker" id="fbKicker">CONTENT FEEDBACK</div>
@@ -668,7 +825,8 @@ const MOCK_LIMIT = 20, MOCK_SECONDS = 20 * 60;
 let quizMock = false, quizMockPrompt = false, mockEndAt = 0, mockTimer = null, mockAnswers = [];
 let flip = {list: [], idx: 0, flipped: false, cloze: false};
 let selfTest = {list: [], idx: 0, revealed: false, draft: ""};
-let pomo = {sec: 25 * 60, total: 25 * 60, running: false, mode: "work", timer: null};
+const BASE_TITLE = document.title;
+let pomo = {open: false, settingsOpen: false, mode: "work", sec: 1500, total: 1500, running: false, endAt: 0, timer: null, cycle: 0, task: ""};
 
 const ICON = {
   home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>',
@@ -681,6 +839,8 @@ const ICON = {
   road: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15"/><path d="M15 6v15"/>',
   flame: '<path d="M12 2c1.5 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2.3-4.6.2 2 1.2 3.1 2.2 3.1 0-3-1.2-5.5.5-8.5z"/>',
   timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+
   sound: '<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/>',
   mute: '<path d="M11 5 6 9H2v6h4l5 4z"/><path d="M22 9l-6 6"/><path d="M16 9l6 6"/>',
   search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
@@ -703,7 +863,7 @@ function rgba(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${(n 
 function load() {
   let x = {};
   try { x = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
-  const base = {memo: {}, wrong: {}, seen: {}, right: {}, check: {}, defer: {}, cs: {}, qdue: {}, pomo: {count: 0}, settings: {sound: true, vibrate: true, notif: false, font: 0, focus: false, replan: true}};
+  const base = {memo: {}, wrong: {}, seen: {}, right: {}, check: {}, defer: {}, cs: {}, qdue: {}, pomo: {count: 0}, pomoCfg: {focus: 25, short: 5, long: 15, interval: 4, autoBreak: true, autoFocus: false, ambient: false}, settings: {sound: true, vibrate: true, notif: false, font: 0, focus: false, replan: true}};
   if (!x.memo) {
     try {
       const old = JSON.parse(localStorage.getItem("police-study-v1") || "{}");
@@ -1159,12 +1319,7 @@ function viewToday() {
     <div class="subgrid">${cards}</div>
     ${allPlanHtml()}
     <div class="panel quote"><div class="qt">${quoteToday()}</div><div class="qtag">今日一句</div></div>
-    <div class="panel">
-      <div class="ptitle"><div><div class="kicker">FOCUS TIMER</div><h3 style="font-family:var(--fd);font-size:18px;margin:2px 0 0">番茄钟</h3></div><div class="cnt">${S.pomo.count || 0} 次</div></div>
-      <div class="pomo"><div class="pring" id="pring" style="--p:0"><div class="pin" id="pomoTime">25:00</div></div>
-        <div class="pbody"><div class="muted" id="pomoStat">25 分钟一个，完成会响铃。</div><div class="row" style="margin-top:10px"><button class="btn primary" id="pomoStart">开始</button><button class="btn ghost" id="pomoReset">重置</button></div></div>
-      </div>
-    </div>
+    ${pomoEntryHtml()}
   </div>`;
 }
 function fillCoverChips() {
@@ -1189,7 +1344,7 @@ function makeStars() {
 }
 function coverSkipped() {
   if (_q.get("skipcover") === "1") return true;
-  const dbg = ["tab", "auto", "res", "card", "flip", "ans", "check", "msub", "plan"];
+  const dbg = ["tab", "auto", "res", "card", "flip", "ans", "check", "msub", "plan", "pomo"];
   if (dbg.some(k => _q.has(k))) return true;
   try { if (sessionStorage.getItem("coverShown") === "1") return true; } catch (e) {}
   return false;
@@ -1846,7 +2001,7 @@ function importSyncCode(code) {
   const m = unpackBits(obj.m, DB.cards.length), se = unpackBits(obj.s, DB.questions.length);
   const ri = unpackBits(obj.r, DB.questions.length), wr = unpackBits(obj.w, DB.questions.length);
   const cb = unpackBits(obj.c, DB.plan.length * 3);
-  const ns = {memo: {}, wrong: {}, seen: {}, right: {}, check: {}, defer: {}, cs: {}, qdue: {}, pomo: {count: obj.p || 0}, settings: {sound: true, vibrate: true, notif: false, font: 0, focus: false, replan: true}};
+  const ns = {memo: {}, wrong: {}, seen: {}, right: {}, check: {}, defer: {}, cs: {}, qdue: {}, pomo: {count: obj.p || 0}, pomoCfg: {focus: 25, short: 5, long: 15, interval: 4, autoBreak: true, autoFocus: false, ambient: false}, settings: {sound: true, vibrate: true, notif: false, font: 0, focus: false, replan: true}};
   DB.cards.forEach((c, i) => { if (m[i]) ns.memo[cardId(c)] = 1; });
   DB.questions.forEach((q, i) => {
     const id = qid(q.q);
@@ -1905,6 +2060,7 @@ function copySync() {
   }
 }
 function toast(msg) {
+  document.querySelectorAll(".toast").forEach(x => x.remove());
   const el = document.createElement("div"); el.className = "toast"; el.textContent = msg;
   document.body.appendChild(el);
   setTimeout(() => el.classList.add("hide"), 1500);
@@ -1969,34 +2125,556 @@ function openFeedback(title, text, hint) {
   modal.classList.add("show");
 }
 
-function pomoRender() {
-  const t = document.getElementById("pomoTime"), r = document.getElementById("pring");
-  if (!t) return;
-  const mm = Math.floor(pomo.sec / 60), ss = pomo.sec % 60;
-  t.textContent = String(mm).padStart(2, "0") + ":" + String(ss).padStart(2, "0");
-  if (r) r.style.setProperty("--p", Math.round((pomo.total - pomo.sec) / pomo.total * 100));
-  const st = document.getElementById("pomoStat");
-  if (st) st.textContent = (pomo.mode === "work" ? "专注中" : "休息中") + " · 完成次数 " + (S.pomo.count || 0);
-  const b = document.getElementById("pomoStart");
-  if (b) b.textContent = pomo.running ? "暂停" : (pomo.mode === "work" ? "开始" : "休息");
+/* ===== v10 番茄钟 · 专注空间 ===== */
+const POMO_RUN_KEY = "studyhub-pomo-run-v1";
+const POMO_DEFAULTS = {focus: 25, short: 5, long: 15, interval: 4, autoBreak: true, autoFocus: false, ambient: false, motion: true};
+let pomoWakeLock = null, pomoAmb = null;
+
+function ensurePomoCfg() {
+  const c = Object.assign({}, POMO_DEFAULTS, S.pomoCfg || {});
+  const cl = (v, a, b, d) => { v = Number(v); return isFinite(v) ? Math.min(b, Math.max(a, v)) : d; };
+  c.focus = Math.round(cl(c.focus, 5, 90, 25) / 5) * 5;
+  c.short = Math.round(cl(c.short, 1, 30, 5));
+  c.long = Math.round(cl(c.long, 5, 60, 15) / 5) * 5;
+  c.interval = Math.round(cl(c.interval, 2, 8, 4));
+  c.autoBreak = c.autoBreak !== false;
+  c.autoFocus = !!c.autoFocus;
+  c.ambient = !!c.ambient;
+  c.motion = c.motion !== false;
+  S.pomoCfg = c;
+  return c;
 }
-function pomoTick() {
-  if (!pomo.running) return;
-  pomo.sec--;
-  if (pomo.sec <= 0) {
-    pomo.running = false;
-    if (pomo.mode === "work") { S.pomo.count = (S.pomo.count || 0) + 1; save(); soundDone(); confetti(); pomo.mode = "break"; pomo.total = 300; pomo.sec = 300; }
-    else { pomo.mode = "work"; pomo.total = 1500; pomo.sec = 1500; }
-    pomoRender(); return;
+function ensurePomoDay() {
+  const td = todayStr();
+  if (!S.pomo) S.pomo = {count: 0};
+  let changed = false;
+  if (S.pomo.day !== td) { S.pomo.day = td; S.pomo.dayCount = 0; S.pomo.dayMins = 0; changed = true; }
+  if (typeof S.pomo.cycle !== "number") { S.pomo.cycle = 0; changed = true; }
+  if (typeof S.pomo.task !== "string") { S.pomo.task = ""; changed = true; }
+  if (changed) save();
+}
+function pomoTotalFor(mode) {
+  const c = ensurePomoCfg();
+  return (mode === "work" ? c.focus : mode === "short" ? c.short : c.long) * 60;
+}
+function pomoFmt(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
+}
+function pomoModeName(mode) { return mode === "work" ? "专注" : mode === "short" ? "短休息" : "长休息"; }
+function pomoModeHint(mode) {
+  return mode === "work" ? "只做这一件事，其他先放一放。" : mode === "short" ? "起身，喝口水，看看远处。" : "离开屏幕，让眼睛和脑子都休息一下。";
+}
+function pomoStateText() {
+  if (pomo.running) return pomo.mode === "work" ? "正在专注" : "正在休息";
+  if (pomo.sec < pomo.total) return "已暂停";
+  return pomo.mode === "work" ? "准备开始" : "准备休息";
+}
+function pomoRoundText() {
+  const c = ensurePomoCfg();
+  return pomo.mode === "work" ? `第 ${Math.min(pomo.cycle + 1, c.interval)} / ${c.interval} 轮` : `已完成 ${Math.min(pomo.cycle, c.interval)} / ${c.interval} 轮`;
+}
+function pomoEntryState() {
+  if (pomo.running) return pomo.mode === "work" ? "专注进行中" : "休息中";
+  if (pomo.sec < pomo.total) return "已暂停";
+  return pomo.mode === "work" ? "准备开始" : "准备休息";
+}
+function pomoTone(freq, dur, vol) {
+  if (!S.settings.sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === "suspended") AC.resume();
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = "sine"; o.frequency.value = freq;
+    const t = AC.currentTime;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.06, t + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.8));
+    o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + (dur || 0.8) + 0.05);
+  } catch (e) {}
+}
+function pomoBell(workDone) {
+  if (S.settings.sound) {
+    const notes = workDone ? [523.25, 659.25, 783.99] : [783.99, 659.25, 523.25];
+    notes.forEach((f, i) => setTimeout(() => pomoTone(f, 0.9, 0.06), i * 190));
   }
+  vib(workDone ? [35, 70, 35] : [25, 55, 25]);
+}
+function pomoNotify(finishedMode) {
+  if (!S.settings.notif || !("Notification" in window) || Notification.permission !== "granted") return;
+  if (!document.hidden) return;
+  try {
+    new Notification(finishedMode === "work" ? "专注结束" : "休息结束", {
+      body: finishedMode === "work" ? "起来走走，喝口水，休息一下。" : "回到专注空间，开始下一轮。"
+    });
+  } catch (e) {}
+}
+function pomoSaveRun() {
+  try {
+    localStorage.setItem(POMO_RUN_KEY, JSON.stringify({
+      mode: pomo.mode, total: pomo.total, sec: pomo.sec, running: pomo.running,
+      endAt: pomo.endAt, cycle: pomo.cycle, task: pomo.task
+    }));
+  } catch (e) {}
+}
+function pomoLoadRun() {
+  try { return JSON.parse(localStorage.getItem(POMO_RUN_KEY) || "null"); } catch (e) { return null; }
+}
+function pomoEnsureTimer() {
+  if (pomo.timer) return;
+  pomo.timer = setInterval(pomoTimerTick, 500);
+}
+function pomoTimerTick() {
+  if (!pomo.running) return;
+  const left = Math.max(0, Math.ceil((pomo.endAt - Date.now()) / 1000));
+  if (left !== pomo.sec) { pomo.sec = left; pomoRender(); }
+  if (left <= 0) pomoFinishPhase();
+}
+async function pomoRequestWake() {
+  if (!pomo.running || !("wakeLock" in navigator) || document.visibilityState !== "visible") { pomoUpdateWake(); return; }
+  if (pomoWakeLock) { pomoUpdateWake(); return; }
+  try {
+    pomoWakeLock = await navigator.wakeLock.request("screen");
+    pomoWakeLock.addEventListener("release", () => { pomoWakeLock = null; pomoUpdateWake(); });
+  } catch (e) {}
+  pomoUpdateWake();
+}
+function pomoReleaseWake() {
+  try { if (pomoWakeLock) pomoWakeLock.release(); } catch (e) {}
+  pomoWakeLock = null;
+  pomoUpdateWake();
+}
+function pomoUpdateWake() {
+  const el = document.getElementById("pomoWake"); if (!el) return;
+  if (pomoWakeLock) el.innerHTML = '<i class="pomo-dot on"></i>屏幕常亮中';
+  else if (!("wakeLock" in navigator)) el.innerHTML = '<i class="pomo-dot"></i>浏览器不支持屏幕常亮';
+  else if (pomo.running) el.innerHTML = '<i class="pomo-dot"></i>正在保持亮屏';
+  else el.innerHTML = '<i class="pomo-dot"></i>开始后保持亮屏';
+}
+function startPomoAmbient() {
+  if (pomoAmb || !pomo.open || !pomo.running || !S.pomoCfg.ambient || !S.settings.sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    if (AC.state === "suspended") AC.resume();
+    if (!AC._pomoNoise) {
+      const len = Math.floor(AC.sampleRate * 3);
+      const buf = AC.createBuffer(1, len, AC.sampleRate), d = buf.getChannelData(0);
+      let last = 0;
+      for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = last * 3.2; }
+      AC._pomoNoise = buf;
+    }
+    const src = AC.createBufferSource(); src.buffer = AC._pomoNoise; src.loop = true;
+    const lp = AC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 540;
+    const g = AC.createGain(); g.gain.setValueAtTime(0.0001, AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.035, AC.currentTime + 1.2);
+    const lfo = AC.createOscillator(); lfo.type = "sine"; lfo.frequency.value = 0.08;
+    const lfoG = AC.createGain(); lfoG.gain.value = 0.022;
+    lfo.connect(lfoG); lfoG.connect(g.gain); lfo.start();
+    src.connect(lp); lp.connect(g); g.connect(AC.destination); src.start();
+    pomoAmb = {src, g, lfo};
+  } catch (e) {}
+}
+function stopPomoAmbient() {
+  try {
+    if (pomoAmb) {
+      const a = pomoAmb; pomoAmb = null;
+      a.g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime + 0.2);
+      setTimeout(() => { try { a.src.stop(); a.lfo.stop(); } catch (e) {} }, 240);
+    }
+  } catch (e) { pomoAmb = null; }
+}
+function pomoApplyAudio() {
+  if (pomo.open && pomo.running && S.pomoCfg.ambient && S.settings.sound) startPomoAmbient();
+  else stopPomoAmbient();
+}
+function pomoRender() {
+  const c = ensurePomoCfg(); ensurePomoDay();
+  const ov = document.getElementById("pomoOverlay");
+  if (ov) {
+    ov.classList.toggle("show", pomo.open);
+    ov.classList.remove("mode-work", "mode-short", "mode-long");
+    ov.classList.add("mode-" + pomo.mode);
+  }
+  const mmss = pomoFmt(pomo.sec);
+  const t = document.getElementById("pomoTime"); if (t) t.textContent = mmss;
+  const stt = document.getElementById("pomoState"); if (stt) stt.textContent = pomoStateText();
+  const pr = document.getElementById("pomoProg");
+  if (pr) {
+    const C = 929.91;
+    pr.style.strokeDashoffset = (C * (1 - Math.max(0, Math.min(1, pomo.sec / pomo.total)))).toFixed(1);
+  }
+  const rt = document.getElementById("pomoRound"); if (rt) rt.textContent = pomoRoundText();
+  const mb = document.getElementById("pomoMain");
+  if (mb) {
+    const lbl = pomo.running ? "暂停" : (pomo.sec < pomo.total ? (pomo.mode === "work" ? "继续专注" : "继续休息") : (pomo.mode === "work" ? "开始专注" : pomo.mode === "short" ? "开始休息" : "开始长休"));
+    mb.innerHTML = (pomo.running ? ico("pause", 18) : ico("play", 18)) + " " + lbl;
+  }
+  const et = document.getElementById("pomoEntryTime"); if (et) et.textContent = mmss;
+  const es = document.getElementById("pomoEntryState"); if (es) es.textContent = pomoEntryState();
+  const er = document.getElementById("pomoEntryRing"); if (er) er.style.setProperty("--p", Math.round(pomo.sec / pomo.total * 100));
+  const est = document.getElementById("pomoEntryStats"); if (est) est.textContent = `今日 ${S.pomo.dayCount || 0} 次 · ${S.pomo.dayMins || 0} 分钟 · 累计 ${S.pomo.count || 0} 次`;
+  const eh = document.getElementById("pomoEntryHint"); if (eh) eh.textContent = `${c.focus} 分钟专注 · ${c.short} 分钟短休 · 每 ${c.interval} 轮长休 ${c.long} 分钟 · 可调整`;
+  const eb = document.getElementById("pomoEntryBtn"); if (eb) eb.innerHTML = (pomo.running ? "回到专注空间" : pomo.sec < pomo.total ? (pomo.mode === "work" ? "继续专注" : "继续休息") : "进入专注空间") + " " + ico("arrow", 15);
+  const pb = document.getElementById("pomoBtn"); if (pb) pb.classList.toggle("running", pomo.running);
+  const st = document.getElementById("pomoStats"); if (st) st.textContent = `今日 ${S.pomo.dayCount || 0} 次 · ${S.pomo.dayMins || 0} 分钟 · 累计 ${S.pomo.count || 0} 次`;
+  if (pomo.running) document.title = mmss + " · " + (pomo.mode === "work" ? "专注" : pomo.mode === "short" ? "短休息" : "长休息") + " | 期末复习站";
+  else if (pomo.open) document.title = "专注空间 · 期末复习站";
+  else document.title = BASE_TITLE;
+  pomoUpdateWake();
+  pomoApplyMotion();
+}
+function pomoStepBtn(key, d, label) {
+  const c = ensurePomoCfg();
+  const ranges = {focus: [5, 90], short: [1, 30], long: [5, 60], interval: [2, 8]};
+  const r = ranges[key] || [0, 0];
+  const dis = (d < 0 && c[key] <= r[0]) || (d > 0 && c[key] >= r[1]);
+  return `<button class="pomo-stepbtn" data-pcfg="${key}" data-pd="${d}" ${dis ? "disabled" : ""} aria-label="${label}">${d < 0 ? "−" : "+"}</button>`;
+}
+function pomoAdvice(mode) {
+  return mode === "work" ? "把手机放远一点，只打开这一份资料。" : mode === "short" ? "站起来，喝口水，看看远处。" : "离开屏幕走一走，让脑子真正休息。";
+}
+function pomoPresetRow(key, vals) {
+  const c = ensurePomoCfg();
+  return `<div class="pomo-presets"><span>快捷</span>${vals.map(v => `<button type="button" data-pset="${key}" data-pv="${v}" class="${c[key] === v ? "on" : ""}">${v}</button>`).join("")}</div>`;
+}
+function pomoStars() {
+  let out = "";
+  for (let i = 0; i < 30; i++) {
+    const x = (i * 37 + 11) % 100, y = (i * 53 + 9) % 100;
+    const sz = (0.8 + ((i * 7) % 4) * 0.45).toFixed(1);
+    const dur = (3.2 + ((i * 11) % 26) / 10).toFixed(1);
+    const dl = (-((i * 13) % 40) / 10).toFixed(1);
+    out += `<i style="--x:${x}%;--y:${y}%;--sz:${sz}px;--d:${dur}s;--dl:${dl}s"></i>`;
+  }
+  return out;
+}
+function pomoApplyMotion() {
+  const c = ensurePomoCfg();
+  const ov = document.getElementById("pomoOverlay");
+  if (ov) ov.classList.toggle("pomo-nomotion", !c.motion);
+  document.documentElement.classList.toggle("pomo-motion-on", !!(pomo.open && c.motion));
+}
+function pomoOverlayHtml() {
+  const c = ensurePomoCfg();
+  const dots = Array.from({length: c.interval}).map((_, i) => `<i class="${i < Math.min(pomo.cycle, c.interval) ? "on" : ""}"></i>`).join("");
+  const modes = [["work", "专注"], ["short", "短休息"], ["long", "长休息"]].map(([k, n]) => `<button data-pmode="${k}" class="${pomo.mode === k ? "on" : ""}" role="tab" aria-selected="${pomo.mode === k}">${n}</button>`).join("");
+  const maintxt = pomo.running ? "暂停" : (pomo.sec < pomo.total ? (pomo.mode === "work" ? "继续专注" : "继续休息") : (pomo.mode === "work" ? "开始专注" : pomo.mode === "short" ? "开始休息" : "开始长休"));
+  const skipLabel = pomo.mode === "work" ? "跳过本轮" : "跳过休息";
+  const taskVal = String(pomo.task || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  return `<div class="pomo-bg" aria-hidden="true"><i class="pomo-orb o1"></i><i class="pomo-orb o2"></i><i class="pomo-orb o3"></i><div class="pomo-stars">${pomoStars()}</div><i class="pomo-shoot s1"></i><i class="pomo-shoot s2"></i></div>
+    <div class="pomo-shell">
+      <header class="pomo-top">
+        <div class="pomo-brand"><span class="pomo-mark">${ico("timer", 16)}</span><div><b>专注空间</b><span>FOCUS ROOM</span></div></div>
+        <div class="pomo-tools">
+          <button class="pomo-tool" id="pomoSound" aria-label="提示音" title="提示音">${ico(S.settings.sound ? "sound" : "mute", 18)}</button>
+          <button class="pomo-tool pomo-text" id="pomoSettingsBtn" aria-label="调整专注与休息时间" title="调整专注与休息时间">${ico("gear", 14)} 时长</button>
+          <button class="pomo-tool pomo-text" id="pomoClose" aria-label="收起专注空间" title="收起（计时继续）">收起</button>
+        </div>
+      </header>
+      <main class="pomo-main">
+        <div class="pomo-modes" role="tablist" aria-label="计时模式">${modes}</div>
+        <div class="pomo-cycle"><div class="pomo-dots">${dots}</div><span>${pomoRoundText()}</span></div>
+        <div class="pomo-stage">
+          <div class="pomo-halo"></div>
+          <div class="pomo-comet" aria-hidden="true"><i></i></div>
+          <svg class="pomo-ring" viewBox="0 0 320 320" aria-hidden="true">
+            <circle class="pomo-track" cx="160" cy="160" r="148"></circle>
+            <circle class="pomo-prog" id="pomoProg" cx="160" cy="160" r="148" stroke-dasharray="929.91" stroke-dashoffset="0"></circle>
+          </svg>
+          <div class="pomo-center">
+            <div class="pomo-state" id="pomoState">${pomoStateText()}</div>
+            <div class="pomo-time" id="pomoTime" title="点击调整专注与休息时间">${pomoFmt(pomo.sec)}</div>
+            <div class="pomo-round" id="pomoRound">${pomoRoundText()}</div>
+          </div>
+        </div>
+        ${pomo.mode === "work" ? `<label class="pomo-intent-wrap"><span>本轮目标</span><input class="pomo-intent" id="pomoTask" maxlength="40" autocomplete="off" placeholder="这一轮，只想完成什么？" value="${taskVal}"></label>` : `<div class="pomo-breath">慢慢呼吸，让注意力慢慢落下来。</div>`}
+        <div class="pomo-actions">
+          <button class="pomo-mainbtn" id="pomoMain">${pomo.running ? ico("pause", 19) : ico("play", 19)} ${maintxt}</button>
+          <div class="pomo-subrow"><button class="pomo-softbtn" id="pomoReset">重置本轮</button><button class="pomo-softbtn" id="pomoSkip">${skipLabel}</button></div>
+        </div>
+        <div class="pomo-note">${pomoAdvice(pomo.mode)}</div>
+      </main>
+      <footer class="pomo-foot">
+        <span id="pomoStats">今日 ${S.pomo.dayCount || 0} 次 · ${S.pomo.dayMins || 0} 分钟 · 累计 ${S.pomo.count || 0} 次</span>
+        <span id="pomoWake"><i class="pomo-dot"></i>开始后保持亮屏</span>
+        <span class="pomo-key">空格 开始/暂停 · Esc 收起</span>
+      </footer>
+    </div>
+    <div class="pomo-sheet ${pomo.settingsOpen ? "show" : ""}" id="pomoSheet" role="dialog" aria-modal="true" aria-label="专注设置">
+      <div class="pomo-sheet-box">
+        <div class="pomo-sheet-head">
+          <div><div class="kicker">POMODORO SETTINGS · v12</div><h3>专注设置</h3></div>
+          <button class="pomo-tool" id="pomoSheetClose" aria-label="关闭设置">×</button>
+        </div>
+        <div class="pomo-set">
+          <div class="pomo-set-row pomo-dur"><div><b>专注时长</b><small>5–90 分钟 · 点 +/− 或选快捷值</small></div><div class="pomo-stepper">${pomoStepBtn("focus", -5, "减少专注时长")}<span>${c.focus} 分</span>${pomoStepBtn("focus", 5, "增加专注时长")}</div>${pomoPresetRow("focus", [25, 45, 60, 90])}</div>
+          <div class="pomo-set-row pomo-dur"><div><b>短休息</b><small>1–30 分钟 · 点 +/− 或选快捷值</small></div><div class="pomo-stepper">${pomoStepBtn("short", -1, "减少短休息")}<span>${c.short} 分</span>${pomoStepBtn("short", 1, "增加短休息")}</div>${pomoPresetRow("short", [5, 10, 15, 20])}</div>
+          <div class="pomo-set-row pomo-dur"><div><b>长休息</b><small>5–60 分钟 · 点 +/− 或选快捷值</small></div><div class="pomo-stepper">${pomoStepBtn("long", -5, "减少长休息")}<span>${c.long} 分</span>${pomoStepBtn("long", 5, "增加长休息")}</div>${pomoPresetRow("long", [15, 20, 30, 45])}</div>
+          <div class="pomo-set-row pomo-dur"><div><b>长休息间隔</b><small>每完成几轮专注后长休 · 默认 4</small></div><div class="pomo-stepper">${pomoStepBtn("interval", -1, "减少长休息间隔")}<span>${c.interval} 轮</span>${pomoStepBtn("interval", 1, "增加长休息间隔")}</div>${pomoPresetRow("interval", [2, 4, 6, 8])}</div>
+          <div class="pomo-set-row ptoggle"><div><b>自动开始休息</b><small>专注结束后直接进入休息</small></div><button class="tg ${c.autoBreak ? "on" : ""}" data-ptoggle="autoBreak" aria-label="自动开始休息"></button></div>
+          <div class="pomo-set-row ptoggle"><div><b>自动开始下一轮</b><small>休息结束后直接进入专注</small></div><button class="tg ${c.autoFocus ? "on" : ""}" data-ptoggle="autoFocus" aria-label="自动开始下一轮"></button></div>
+          <div class="pomo-set-row ptoggle"><div><b>动态效果</b><small>星点闪烁、流星、环形光点、呼吸光晕；关闭后完全静止</small></div><button class="tg ${c.motion ? "on" : ""}" data-ptoggle="motion" aria-label="动态效果"></button></div>
+          <div class="pomo-set-row ptoggle"><div><b>提示音</b><small>结束时的轻柔提示音与震动</small></div><button class="tg ${S.settings.sound ? "on" : ""}" data-ptoggle="sound" aria-label="提示音"></button></div>
+          <div class="pomo-set-row ptoggle"><div><b>环境白噪音</b><small>低音量“海浪”声 · 仅专注空间内播放</small></div><button class="tg ${c.ambient ? "on" : ""}" data-ptoggle="ambient" aria-label="环境白噪音"></button></div>
+        </div>
+        <p class="muted pomo-set-note">${pomo.running ? "计时中：时长改动会在下一轮生效；间隔、自动开始等即时生效。" : "时长改动会立即应用到当前这一轮（已暂停的剩余时间会保留）；会自动保存。"}</p>
+        <div class="row pomo-sheet-actions"><button class="btn ghost btn-mini" id="pomoCfgDefaults">恢复 25/5/15</button><button class="btn primary btn-mini" id="pomoSheetDone">保存并关闭</button></div>
+      </div>
+    </div>`;
+}
+function pomoBindOverlay() {
+  const $ = id => document.getElementById(id);
+  const task = $("pomoTask");
+  if (task) task.oninput = () => { pomo.task = task.value.slice(0, 40); S.pomo.task = pomo.task; save(); pomoSaveRun(); };
+  const main = $("pomoMain"); if (main) main.onclick = pomoStartPause;
+  const reset = $("pomoReset"); if (reset) reset.onclick = pomoResetRound;
+  const skip = $("pomoSkip"); if (skip) skip.onclick = pomoSkip;
+  document.querySelectorAll("[data-pmode]").forEach(b => { b.onclick = () => pomoSetMode(b.dataset.pmode); });
+  const snd = $("pomoSound"); if (snd) snd.onclick = pomoToggleSound;
+  const setB = $("pomoSettingsBtn"); if (setB) setB.onclick = () => { pomo.settingsOpen = true; pomoRebuild(); };
+  const close = $("pomoClose"); if (close) close.onclick = closePomo;
+  const sc = $("pomoSheetClose"); if (sc) sc.onclick = () => { pomo.settingsOpen = false; pomoRebuild(); };
+  const sd = $("pomoSheetDone"); if (sd) sd.onclick = () => { pomo.settingsOpen = false; pomoRebuild(); toast("专注设置已保存"); };
+  const sheet = $("pomoSheet"); if (sheet) sheet.onclick = e => { if (e.target === sheet) { pomo.settingsOpen = false; pomoRebuild(); } };
+  const defs = $("pomoCfgDefaults"); if (defs) defs.onclick = () => {
+    const c = ensurePomoCfg(); Object.assign(c, POMO_DEFAULTS);
+    S.pomoCfg = c;
+    if (!pomo.running) { pomo.total = pomoTotalFor(pomo.mode); pomo.sec = pomo.total; }
+    pomo.cycle = Math.min(c.interval, pomo.cycle); S.pomo.cycle = pomo.cycle;
+    save(); pomoSaveRun(); pomoApplyAudio(); pomoRebuild(); toast("已恢复默认：25 / 5 / 15");
+  };
+  document.querySelectorAll("[data-pcfg]").forEach(b => { b.onclick = () => pomoStep(b.dataset.pcfg, Number(b.dataset.pd)); });
+  document.querySelectorAll("[data-pset]").forEach(b => { b.onclick = () => pomoSetPreset(b.dataset.pset, Number(b.dataset.pv)); });
+  document.querySelectorAll("[data-ptoggle]").forEach(b => { b.onclick = () => pomoToggleCfg(b.dataset.ptoggle); });
+  const tm = $("pomoTime"); if (tm) tm.onclick = () => { pomo.settingsOpen = true; pomoRebuild(); };
+}
+function pomoRebuild() {
+  const ov = document.getElementById("pomoOverlay"); if (!ov) return;
+  ensurePomoCfg(); ensurePomoDay();
+  ov.innerHTML = pomoOverlayHtml();
+  ov.classList.toggle("show", pomo.open);
+  ov.classList.remove("mode-work", "mode-short", "mode-long");
+  ov.classList.add("mode-" + pomo.mode);
+  ov.setAttribute("aria-hidden", pomo.open ? "false" : "true");
+  pomoBindOverlay();
   pomoRender();
 }
-function pomoToggle() {
-  pomo.running = !pomo.running;
-  if (pomo.running) { if (!pomo.timer) pomo.timer = setInterval(pomoTick, 1000); if (!pomo.sec) pomo.sec = pomo.total; beep(660, .06); }
-  pomoRender();
+function pomoSetValue(key, val) {
+  const c = ensurePomoCfg();
+  const rng = {focus: [5, 90], short: [1, 30], long: [5, 60], interval: [2, 8]}[key];
+  if (!rng) return;
+  const next = Math.min(rng[1], Math.max(rng[0], Number(val)));
+  if (next === c[key]) return;
+  c[key] = next;
+  if (key === "interval") { pomo.cycle = Math.min(pomo.cycle, c.interval); S.pomo.cycle = pomo.cycle; }
+  if (!pomo.running) {
+    const nt = pomoTotalFor(pomo.mode), wasFull = pomo.sec >= pomo.total;
+    pomo.total = nt;
+    pomo.sec = wasFull ? nt : Math.min(pomo.sec, nt);
+  }
+  save(); pomoSaveRun(); pomoRebuild();
+  const labels = {focus: "专注时长", short: "短休息", long: "长休息", interval: "长休息间隔"};
+  const unit = key === "interval" ? " 轮" : " 分钟";
+  const tail = pomo.running && key !== "interval" ? "（下一轮生效）" : "";
+  toast("已保存：" + labels[key] + " " + c[key] + unit + tail);
 }
-function pomoReset() { pomo.running = false; pomo.mode = "work"; pomo.total = 1500; pomo.sec = 1500; pomoRender(); }
+function pomoStep(key, d) {
+  const c = ensurePomoCfg();
+  pomoSetValue(key, (Number(c[key]) || 0) + d);
+}
+function pomoSetPreset(key, val) {
+  pomoSetValue(key, Number(val));
+}
+function pomoToggleCfg(key) {
+  const c = ensurePomoCfg();
+  if (key === "sound") {
+    S.settings.sound = !S.settings.sound;
+    if (!S.settings.sound) stopPomoAmbient();
+    save();
+    if (S.settings.sound) pomoTone(660, 0.12, 0.03);
+  } else if (key === "autoBreak" || key === "autoFocus" || key === "ambient" || key === "motion") {
+    c[key] = !c[key]; S.pomoCfg = c; save();
+    if (key === "motion") { pomoApplyMotion(); toast(c.motion ? "动态效果已开启" : "动态效果已关闭"); }
+  }
+  pomoApplyAudio();
+  pomoRebuild();
+}
+function pomoToggleSound() {
+  S.settings.sound = !S.settings.sound;
+  save();
+  if (!S.settings.sound) stopPomoAmbient();
+  else if (pomo.open && pomo.running) startPomoAmbient();
+  pomoRebuild();
+}
+function pomoStartPause() { if (pomo.running) pomoPause(); else pomoStart(); }
+function pomoStart() {
+  ensurePomoCfg(); ensurePomoDay();
+  if (pomo.sec <= 0) pomo.sec = pomo.total;
+  if (!pomo.total || pomo.total <= 0) pomo.total = pomoTotalFor(pomo.mode);
+  pomo.running = true;
+  pomo.endAt = Date.now() + pomo.sec * 1000;
+  pomoEnsureTimer();
+  pomoRequestWake();
+  pomoApplyAudio();
+  pomoSaveRun();
+  pomoTone(440, 0.14, 0.025);
+  pomoRebuild();
+}
+function pomoPause() {
+  if (!pomo.running) return;
+  pomo.sec = Math.max(0, Math.ceil((pomo.endAt - Date.now()) / 1000));
+  pomo.running = false; pomo.endAt = 0;
+  if (pomo.timer) { clearInterval(pomo.timer); pomo.timer = null; }
+  pomoReleaseWake(); stopPomoAmbient(); pomoSaveRun(); pomoRebuild();
+  if (pomo.sec <= 0) pomoFinishPhase();
+}
+function pomoFinishPhase(silent, noAuto) {
+  const finished = pomo.mode;
+  const c = ensurePomoCfg();
+  if (pomo.timer) { clearInterval(pomo.timer); pomo.timer = null; }
+  pomo.running = false; pomo.endAt = 0;
+  if (finished === "work") {
+    ensurePomoDay();
+    S.pomo.count = (S.pomo.count || 0) + 1;
+    S.pomo.dayCount = (S.pomo.dayCount || 0) + 1;
+    S.pomo.dayMins = (S.pomo.dayMins || 0) + c.focus;
+    pomo.cycle = Math.min(c.interval, (pomo.cycle || 0) + 1);
+    S.pomo.cycle = pomo.cycle;
+    pomo.mode = pomo.cycle >= c.interval ? "long" : "short";
+  } else {
+    if (finished === "long") { pomo.cycle = 0; S.pomo.cycle = 0; }
+    pomo.mode = "work";
+  }
+  save();
+  pomo.total = pomoTotalFor(pomo.mode); pomo.sec = pomo.total;
+  const auto = !noAuto && (finished === "work" ? c.autoBreak : c.autoFocus);
+  if (auto) { pomo.running = true; pomo.endAt = Date.now() + pomo.sec * 1000; pomoEnsureTimer(); pomoRequestWake(); }
+  else pomoReleaseWake();
+  pomoSaveRun(); pomoRebuild(); pomoApplyAudio();
+  if (!silent) { pomoBell(finished === "work"); pomoNotify(finished); }
+}
+function pomoResetRound() {
+  if (pomo.timer) { clearInterval(pomo.timer); pomo.timer = null; }
+  pomo.running = false; pomo.endAt = 0;
+  pomo.total = pomoTotalFor(pomo.mode); pomo.sec = pomo.total;
+  pomoReleaseWake(); stopPomoAmbient(); pomoSaveRun(); pomoRebuild();
+}
+function pomoSkip() {
+  if (pomo.timer) { clearInterval(pomo.timer); pomo.timer = null; }
+  pomo.running = false; pomo.endAt = 0;
+  const was = pomo.mode;
+  if (was === "work") pomo.mode = "short";
+  else {
+    if (was === "long") { pomo.cycle = 0; S.pomo.cycle = 0; save(); }
+    pomo.mode = "work";
+  }
+  pomo.total = pomoTotalFor(pomo.mode); pomo.sec = pomo.total;
+  pomoReleaseWake(); stopPomoAmbient(); pomoSaveRun(); pomoRebuild();
+}
+function pomoSetMode(mode) {
+  if (!["work", "short", "long"].includes(mode) || mode === pomo.mode) return;
+  if (pomo.running && !confirm("切换模式会停止当前计时，继续吗？")) return;
+  if (pomo.timer) { clearInterval(pomo.timer); pomo.timer = null; }
+  pomo.running = false; pomo.endAt = 0;
+  pomo.mode = mode; pomo.total = pomoTotalFor(mode); pomo.sec = pomo.total;
+  pomoReleaseWake(); stopPomoAmbient(); pomoSaveRun(); pomoRebuild();
+}
+function pomoHardReset() {
+  if (pomo.timer) { clearInterval(pomo.timer); pomo.timer = null; }
+  pomo.running = false; pomo.endAt = 0; pomo.open = false; pomo.settingsOpen = false;
+  pomo.mode = "work"; pomo.total = 1500; pomo.sec = 1500; pomo.cycle = 0; pomo.task = "";
+  pomoReleaseWake(); stopPomoAmbient();
+  try { localStorage.removeItem(POMO_RUN_KEY); } catch (e) {}
+  const ov = document.getElementById("pomoOverlay");
+  if (ov) { ov.classList.remove("show"); ov.innerHTML = ""; }
+  document.body.classList.remove("pomo-open");
+  document.documentElement.classList.remove("pomo-open", "pomo-motion-on");
+  document.title = BASE_TITLE;
+}
+function openPomo() {
+  ensurePomoCfg(); ensurePomoDay();
+  pomo.open = true; pomo.settingsOpen = false;
+  document.body.classList.add("pomo-open");
+  document.documentElement.classList.add("pomo-open");
+  pomoRebuild();
+  pomoApplyAudio();
+  if (pomo.running) pomoRequestWake();
+}
+function closePomo() {
+  pomo.open = false; pomo.settingsOpen = false;
+  const ov = document.getElementById("pomoOverlay");
+  if (ov) { ov.classList.remove("show"); ov.setAttribute("aria-hidden", "true"); }
+  document.body.classList.remove("pomo-open");
+  document.documentElement.classList.remove("pomo-open");
+  stopPomoAmbient();
+  pomoRender();
+  if (pomo.running) toast("计时继续在后台运行，点右上角时钟可回到专注空间");
+}
+function restorePomoRun() {
+  const r = pomoLoadRun();
+  if (!r || !r.mode) return;
+  const c = ensurePomoCfg();
+  pomo.mode = ["work", "short", "long"].includes(r.mode) ? r.mode : "work";
+  pomo.cycle = Math.min(c.interval, Math.max(0, Number(r.cycle) || 0));
+  pomo.task = String(r.task || S.pomo.task || "").slice(0, 40);
+  const curTotal = pomoTotalFor(pomo.mode);
+  if (r.running && Number(r.endAt) > Date.now()) {
+    pomo.total = Number(r.total) || curTotal;
+    pomo.endAt = Number(r.endAt);
+    pomo.sec = Math.max(0, Math.ceil((pomo.endAt - Date.now()) / 1000));
+    pomo.running = true;
+    pomoEnsureTimer(); pomoRequestWake();
+  } else if (r.running) {
+    pomo.total = Number(r.total) || curTotal;
+    pomo.sec = 0; pomo.endAt = 0; pomo.running = false;
+    pomoFinishPhase(true, true);
+  } else {
+    pomo.total = Number(r.total) || curTotal;
+    pomo.sec = Math.max(0, Math.min(pomo.total, Number(r.sec) || pomo.total));
+    pomo.running = false;
+  }
+}
+function pomoEntryHtml() {
+  const c = ensurePomoCfg(); ensurePomoDay();
+  return `<div class="panel pomo-entry" data-open-pomo>
+    <div class="pomo-entry-glow" aria-hidden="true"></div>
+    <div class="pomo-entry-top">
+      <div><div class="kicker">FOCUS ROOM</div><h3>番茄钟 · 专注空间</h3><p class="muted" id="pomoEntryHint">${c.focus} 分钟专注 · ${c.short} 分钟短休 · 每 ${c.interval} 轮长休 ${c.long} 分钟</p></div>
+      <span class="pomo-entry-state" id="pomoEntryState">${pomoEntryState()}</span>
+    </div>
+    <div class="pomo-entry-row">
+      <div class="pomo-entry-ring" id="pomoEntryRing" style="--p:${Math.round(pomo.sec / pomo.total * 100)}"><span id="pomoEntryTime">${pomoFmt(pomo.sec)}</span></div>
+      <div class="pomo-entry-side">
+        <div class="pomo-entry-stats" id="pomoEntryStats">今日 ${S.pomo.dayCount || 0} 次 · ${S.pomo.dayMins || 0} 分钟 · 累计 ${S.pomo.count || 0} 次</div>
+        <button class="btn primary" id="pomoEntryBtn" data-open-pomo>${pomo.running ? "回到专注空间" : pomo.sec < pomo.total ? (pomo.mode === "work" ? "继续专注" : "继续休息") : "进入专注空间"} ${ico("arrow", 15)}</button>
+      </div>
+    </div>
+  </div>`;
+}
+function pomoInit() {
+  ensurePomoCfg(); ensurePomoDay();
+  pomo.cycle = Math.min(S.pomoCfg.interval, Math.max(0, Number(S.pomo.cycle) || 0));
+  pomo.task = String(S.pomo.task || "").slice(0, 40);
+  pomo.mode = "work"; pomo.total = pomoTotalFor("work"); pomo.sec = pomo.total;
+  restorePomoRun();
+  pomoRender();
+  document.addEventListener("keydown", e => {
+    if (!pomo.open) return;
+    if (e.key === "Escape") {
+      if (pomo.settingsOpen) { pomo.settingsOpen = false; pomoRebuild(); } else closePomo();
+      return;
+    }
+    if (e.code === "Space" && !pomo.settingsOpen) {
+      const t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "BUTTON" || t.isContentEditable)) return;
+      e.preventDefault(); pomoStartPause();
+    }
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopPomoAmbient();
+    else { if (pomo.running) pomoRequestWake(); if (pomo.open && pomo.running) pomoApplyAudio(); }
+  });
+}
 
 function checkNotif() {
   if (!S.settings.notif || !("Notification" in window) || Notification.permission !== "granted") return;
@@ -2046,6 +2724,7 @@ function goTab(next) {
 function bind() {
   document.querySelectorAll("nav.tabbar button").forEach(btn => { btn.onclick = () => goTab(btn.dataset.tab); });
   document.querySelectorAll("[data-to]").forEach(b => { b.onclick = () => goTab(b.dataset.to); });
+  document.querySelectorAll("[data-open-pomo]").forEach(el => { el.onclick = e => { e.stopPropagation(); openPomo(); }; });
   document.querySelectorAll("[data-goto]").forEach(el => {
     el.onclick = () => { memoSub = el.dataset.goto; memoChap = "all"; goTab("memo"); };
     let tf = 0, te = null;
@@ -2134,9 +2813,7 @@ function bind() {
     quizOrder = []; resetQ(); render();
   };
   const cw = document.getElementById("clearWrong"); if (cw) cw.onclick = () => { if (confirm("清空错题本？")) { S.wrong = {}; save(); render(); } };
-  const ra = document.getElementById("resetAll"); if (ra) ra.onclick = () => { if (confirm("清空全部学习记录？")) { S = {memo: {}, wrong: {}, seen: {}, right: {}, check: {}, defer: {}, cs: {}, qdue: {}, pomo: {count: 0}, settings: {sound: true, vibrate: true, notif: false, font: 0, focus: false, replan: true}}; save(); render(); } };
-  const ps = document.getElementById("pomoStart"); if (ps) ps.onclick = pomoToggle;
-  const pr = document.getElementById("pomoReset"); if (pr) pr.onclick = pomoReset;
+  const ra = document.getElementById("resetAll"); if (ra) ra.onclick = () => { if (confirm("清空全部学习记录？")) { S = {memo: {}, wrong: {}, seen: {}, right: {}, check: {}, defer: {}, cs: {}, qdue: {}, pomo: {count: 0}, pomoCfg: {focus: 25, short: 5, long: 15, interval: 4, autoBreak: true, autoFocus: false, ambient: false}, settings: {sound: true, vibrate: true, notif: false, font: 0, focus: false, replan: true}}; pomoHardReset(); save(); render(); } };
   const rc = document.getElementById("replayCover"); if (rc) rc.onclick = () => { try { sessionStorage.removeItem("coverShown"); } catch (e) {} location.reload(); };
   const sx = document.getElementById("syncExport"); if (sx) sx.onclick = () => openSync("export");
   document.querySelectorAll(".wx-sync").forEach(b => { b.onclick = () => openSync(b.dataset.sync); });
@@ -2178,7 +2855,7 @@ function bind() {
   const cp = document.getElementById("copyPromo");
   if (cp) cp.onclick = () => {
     const link = location.href.split("#")[0];
-    const text = "期末周自救产物：把这学期马原、警察行政法学、毛概、道交设的重点和题整理成了一个网页复习站。108 张背诵卡、267 道题、21 天计划，漏学实时补课安排，错题本、间隔复习、模拟考、大题自测和挖空都有。个人整理，非学校官方，不收费、不注册；有错题欢迎直接告诉我。\n" + link;
+    const text = "期末周自救产物：把这学期马原、警察行政法学、毛概、道交设的重点和题整理成了一个网页复习站。108 张背诵卡、267 道题、21 天计划，漏学实时补课安排，错题本、间隔复习、全屏番茄钟、模拟考、大题自测和挖空都有。个人整理，非学校官方，不收费、不注册；有错题欢迎直接告诉我。\n" + link;
     copyPlain(text, ok => toast(ok ? "推荐语已复制" : "复制失败"));
   };
   document.querySelectorAll("[data-font]").forEach(b => { b.onclick = () => { S.settings.font = Number(b.dataset.font); save(); render(); }; });
@@ -2219,15 +2896,17 @@ document.addEventListener("click", e => {
 injectIcons();
 const sb = document.getElementById("soundBtn");
 sb.onclick = () => { S.settings.sound = !S.settings.sound; save(); sb.innerHTML = ico(S.settings.sound ? "sound" : "mute"); if (S.settings.sound) beep(880, .08); };
-document.getElementById("pomoBtn").onclick = () => goTab("today");
+document.getElementById("pomoBtn").onclick = openPomo;
 document.getElementById("streakPill").onclick = () => goTab("me");
 
 initPerfTier();
 ensureSrs();
 fillCoverChips();
 render();
+pomoInit();
 initCover();
 detectHighRefresh();
+if (_q.get("pomo") === "1") setTimeout(openPomo, 700);
 window.addEventListener("scroll", () => {
   const sb = document.getElementById("scrollbar"); if (!sb) return;
   const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -2278,7 +2957,7 @@ if (_q.get("testsync") === "1") setTimeout(() => {
   rateCard(cardId(DB.cards[0]), 2);
   S.qdue[qid(DB.questions[1].q)] = todayStr();
   const code = makeSyncCode();
-  S = {memo: {}, wrong: {}, seen: {}, right: {}, check: {}, defer: {}, cs: {}, qdue: {}, pomo: {count: 0}, settings: {sound: true, vibrate: true, notif: false, font: 0, focus: false, replan: true}};
+  S = {memo: {}, wrong: {}, seen: {}, right: {}, check: {}, defer: {}, cs: {}, qdue: {}, pomo: {count: 0}, pomoCfg: {focus: 25, short: 5, long: 15, interval: 4, autoBreak: true, autoFocus: false, ambient: false}, settings: {sound: true, vibrate: true, notif: false, font: 0, focus: false, replan: true}};
   importSyncCode(code);
   const ok = !!S.memo[cardId(DB.cards[0])] && !!S.seen[qid(DB.questions[0].q)] && !!S.right[qid(DB.questions[0].q)] && S.wrong[qid(DB.questions[1].q)] === 2 && !!(S.check[DB.plan[1].d] || [])[0] && S.pomo.count === 3 && !!(S.cs[cardId(DB.cards[0])] && S.cs[cardId(DB.cards[0])].lv === 1) && S.qdue[qid(DB.questions[1].q)] === todayStr();
   document.title = "SYNCTEST:" + (ok ? "OK" : "FAIL") + ":len=" + code.length;
